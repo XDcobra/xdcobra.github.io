@@ -7,6 +7,7 @@
 <meta name="description" content="Edit video, sound and voices on your phone. VoiceLab writes captions, translates them, speaks them in a new voice and splits speech from music. The AI runs offline. 14 voice tools included.">
 <meta name="theme-color" content="#0B2118">
 <link rel="canonical" href="https://xdcobra.github.io/voice-lab-offline-tools/">
+<link rel="describedby" type="text/markdown" href="https://xdcobra.github.io/voice-lab-offline-tools/llms.txt">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/icon/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
@@ -20,6 +21,7 @@
 <meta property="og:image:alt" content="VoiceLab editor on a phone with captions, voice and music on the timeline">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/wix-madefor-display.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "VoiceLab", "url": "https://xdcobra.github.io/voice-lab-offline-tools/", "operatingSystem": "iOS, iPadOS, Android", "applicationCategory": "MultimediaApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "installUrl": ["https://apps.apple.com/app/id6761100598", "https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"]}</script>
 <script>document.documentElement.className='js'</script>
 <style>
 @font-face{font-family:"Wix Madefor Display";src:url(assets/fonts/wix-madefor-display.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -162,6 +164,8 @@ header,main,footer{position:relative;z-index:1}
 .foot .box{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding-block:14px;font-size:1rem;color:var(--mute)}
 .foot a{display:inline-flex;align-items:center;min-height:44px}
 .foot span{margin-right:auto}
+.foot nav{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:0 26px;align-items:center}
+.foot nav b{font-weight:450}
 
 @media (min-width:900px){
   .js .kit{--rh:clamp(33px,4.6vh,43px);--fan:clamp(84px,calc(84px + (100vw - 1024px)*.33),190px);--list:clamp(256px,22vw,280px);--gap:clamp(28px,5vw,84px)}
@@ -213,11 +217,14 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
   .parts li .star{left:3px;top:.62em;width:13px;height:13px}
   .bar nav{display:none}
   .stores img{height:46px}
+  .foot nav{display:grid;grid-template-columns:repeat(2,max-content);gap:0 28px;padding-bottom:6px}
+  .foot nav b{grid-column:1/-1;padding-top:8px}
   .facts dl>div{grid-template-columns:100px minmax(0,1fr);gap:12px}
   .plans th,.plans td{padding:11px 8px}
   .plans tbody th{width:28%}
   .plans thead th:first-child,.plans tbody th{padding-left:0}
 }
+@media (max-width:359px){.foot nav{gap:0 12px;font-size:.9375rem}}
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
   .js .out>div{animation:out .9s var(--ease) backwards;animation-delay:calc(.45s + var(--n)*70ms)}
@@ -459,6 +466,7 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
 </main>
 <footer class="foot">
   <div class="box">
+    <nav aria-label="Guides"><b>Guides</b><a href="add-captions-to-video-offline/">Add captions offline</a><a href="translate-video-offline/">Translate a video</a><a href="separate-vocals-and-music-on-phone/">Separate vocals</a><a href="clone-voice-on-phone/">Clone a voice</a><a href="transcribe-audio-offline/">Transcribe audio</a><a href="text-to-speech-offline/">Text to speech</a></nav>
     <span>VoiceLab by XDcobra</span>
     <a href="privacy-policy.html">Privacy policy</a>
     <a href="terms-of-use.html">Terms of use</a>

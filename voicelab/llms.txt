@@ -3,6 +3,7 @@
 > VoiceLab is an app for iPhone, iPad and Android: a video and sound editor with AI for captions, translation and voices, plus 14 single tools for speech, voices and audio. The AI runs on the device. Free to start, with Pro for no limits.
 
 Base URL: https://xdcobra.github.io/voicelab/
+Website languages: English https://xdcobra.github.io/voicelab/, English https://xdcobra.github.io/doclab/
 
 - Offline: after the first start, the built-in models work without internet. Voice cloning, vocal separation and translation into Spanish, German or French need a model download first.
 - Privacy: recordings, videos and texts are not uploaded, and no account is needed. The app goes online for model downloads, purchases, ads, and usage and crash reports.

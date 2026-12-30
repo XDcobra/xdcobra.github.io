@@ -88,18 +88,20 @@ html[data-lang=zh] [data-l]:not([data-l=zh]){display:none!important}
 </style>
 <script>
 // ?lang=de first, then the languages of the browser, then English
-var titles={"en": "VoiceLab - Terms of Use"},picks={"en": "Language"},root=document.documentElement;
+var titles={"en": "VoiceLab - Terms of Use", "de": "VoiceLab - Nutzungsbedingungen"},picks={"en": "Language", "de": "Sprache"},root=document.documentElement;
 function show(l){root.lang=l;root.dataset.lang=l;document.title=titles[l];var s=document.getElementById('lang');if(s){s.value=l;s.setAttribute('aria-label',picks[l])}}
 show([new URLSearchParams(location.search).get('lang')].concat(navigator.languages||[navigator.language]).map(function(x){return String(x||'').toLowerCase().split(/[-_]/)[0]}).filter(function(x){return titles.hasOwnProperty(x)})[0]||'en');
 </script>
 </head>
 <body>
 <a class="skip" href="#main" lang="en" data-l="en">Skip to the text</a>
+<a class="skip" href="#main" lang="de" data-l="de">Zum Text springen</a>
 <header class="bar">
 <div class="box">
 <a class="brand" href="./"><img src="assets/icon/icon.svg" width="34" height="34" alt="">VoiceLab</a>
-<div class="pick"><select id="lang" autocomplete="off"><option value="en" lang="en">English</option></select><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></div>
+<div class="pick"><select id="lang" autocomplete="off"><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option></select><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></div>
 <a class="other" href="privacy-policy.html?lang=en" lang="en" data-l="en">Privacy policy</a>
+<a class="other" href="privacy-policy.html?lang=de" lang="de" data-l="de">Datenschutzerklärung</a>
 </div>
 </header>
 <main id="main">
@@ -161,7 +163,7 @@ Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
 <section id="pro">
 <h2>Free and Pro</h2>
 <div class="text">
-<p>The free version limits how much audio and text you can use in one go, each month and in one editor project. The app shows what you have left. We may change these limits if our costs or ad income change. We tell you in the app before we lower them. Pro removes these limits, the ads and the “Made with VoiceLab” mark on videos, and adds more formats and functions. The app lists them before you buy.</p>
+<p>The free version limits how much audio and text you can use in one go, each month and in one editor project. The app shows what you have left. We may change these limits if our costs or ad income change significantly. We tell you in the app before we lower them. Pro removes these limits, the ads and the “Made with VoiceLab” mark on videos, and adds more formats and functions. The app lists them before you buy.</p>
 <dl>
 <div><dt>Plans</dt><dd>A monthly subscription or a one-time purchase called Lifetime. The app shows price and period before you buy, and how long an introductory price lasts.</dd></div>
 <div><dt>Renewal</dt><dd>Subscriptions renew for the same period until you cancel. Lifetime is paid once and has no end date.</dd></div>
@@ -181,14 +183,14 @@ Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
 <h2>Changes to VoiceLab</h2>
 <div class="text">
 <p>You get the updates the law requires. We may also change VoiceLab for a good reason: security, a change in the law, new devices and systems, technical progress, or a service we depend on that changes or ends. This costs you nothing extra, and we tell you clearly what changes.</p>
-<p>If a change makes VoiceLab more than slightly worse for you, we tell you in good time beforehand, and you can end the contract free of charge within 30 days.</p>
+<p>If a change makes VoiceLab more than slightly worse for you, we tell you in good time beforehand, and you can end the contract free of charge. You have 30 days from that notice or, if the change comes later, from the change.</p>
 </div>
 </section>
 <section id="liability">
 <h2>Liability</h2>
 <div class="text">
-<p>We are fully liable for intent and gross negligence, for injury to life, body or health, under product liability law, and where we have given a guarantee or concealed a defect.</p>
-<p>For slight negligence we are liable only if we breach an essential duty. That is a duty that makes the contract possible in the first place and that you can rely on. In this case our liability is limited to the damage that is typical and foreseeable for this kind of contract.</p>
+<p>We are fully liable for intent and gross negligence, for injury to life, body or health, under product liability law, and where we have given a guarantee or fraudulently concealed a defect.</p>
+<p>Otherwise, we are liable for slight negligence only if we breach an essential duty. That is a duty that makes the contract possible in the first place and that you can rely on us to keep. In this case our liability is limited to the damage that is typical and foreseeable for this kind of contract.</p>
 <p>Your legal rights if VoiceLab is faulty stay as they are.</p>
 </div>
 </section>
@@ -212,12 +214,122 @@ Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
 </section>
 </div>
 </article>
+<article lang="de" data-l="de">
+<div class="top">
+<div class="box">
+<h1>Nutzungs&shy;bedingungen von VoiceLab</h1>
+<p class="date">Stand: 30. Dezember 2026</p>
+<ul class="short" aria-label="Kurz gesagt">
+<li>Was du mit VoiceLab machst, gehört dir.</li>
+<li>Klone eine Stimme nur, wenn es deine ist oder ihr Inhaber zugestimmt hat.</li>
+<li>Abos verlängern sich, bis du sie im Store kündigst. Lebenslang zahlst du einmal.</li>
+<li>Deine gesetzlichen Rechte als Verbraucher gelten immer.</li>
+</ul>
+</div>
+</div>
+<div class="box parts">
+<section id="de-contract">
+<h2>Zwischen wem diese Bedingungen gelten</h2>
+<div class="text">
+<p>Diese Bedingungen gelten zwischen dir und dem Anbieter von VoiceLab, das in den Stores „Voice Lab: STT, TTS &amp; More“ heißt:</p>
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, Deutschland<br>
+E-Mail: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+<p>Außerdem gelten die Regeln des Stores, aus dem du VoiceLab hast: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">die Standard-EULA von Apple</a> für den App Store und die <a href="https://play.google.com/about/play-terms/">Nutzungsbedingungen von Google Play</a> für Google Play. Für VoiceLab sind wir verantwortlich, nicht Apple oder Google. Weichen deren Regeln von diesen Bedingungen ab, gelten zwischen dir und uns diese Bedingungen.</p>
+</div>
+</section>
+<section id="de-use">
+<h2>VoiceLab nutzen</h2>
+<div class="text">
+<p>Du darfst VoiceLab auf Geräten installieren und nutzen, die dir gehören oder über die du bestimmst. Du darfst die App nicht kopieren, verändern, verkaufen oder zurückentwickeln, außer das Gesetz oder eine Open-Source-Lizenz erlaubt es.</p>
+<p>Was VoiceLab kann, hängt von deinem Gerät, den geladenen KI-Modellen und deinem Tarif ab. Wir können nicht versprechen, dass jede Datei, jedes Gerät und jedes Modell funktioniert.</p>
+</div>
+</section>
+<section id="de-content">
+<h2>Deine Inhalte</h2>
+<div class="text">
+<p>Deine Aufnahmen, Videos, Texte und Ergebnisse gehören dir, soweit dir das Gesetz Rechte daran gibt. Wir erhalten keine Rechte daran und können sie nicht sehen. Was gesendet wird und warum, steht in der <a href="privacy-policy.html?lang=de">Datenschutzerklärung</a>.</p>
+<p>Nimm nur auf, bearbeite, übersetze und teile nur, was du darfst. Hol dir die Erlaubnis, bevor du andere aufnimmst, und nutze VoiceLab nicht, um gegen Gesetze zu verstoßen.</p>
+<p>Deine Projekte und Ergebnisse sind nur auf deinem Gerät gespeichert. Sicherungen deines Geräts enthalten keine Projekte und unter Android auch keine Ergebnisse. Exportiere, was dir wichtig ist, und bewahre eine Kopie auf. Wir können nichts davon wiederherstellen.</p>
+</div>
+</section>
+<section id="de-voices">
+<h2>Geklonte Stimmen und KI-Stimmen</h2>
+<div class="text">
+<ul>
+<li><strong>Erlaubnis:</strong> Klone eine Stimme nur, wenn es deine ist oder ihr Inhaber zugestimmt hat.</li>
+<li><strong>Keine Täuschung:</strong> Gib dich mit VoiceLab nicht als jemand anderes aus und nutze es nicht für Betrug oder irreführende Deepfakes.</li>
+<li><strong>Offenheit:</strong> Wenn du eine KI-Stimme veröffentlichst, sag dazu, dass es eine ist, wo immer das Gesetz es verlangt.</li>
+</ul>
+</div>
+</section>
+<section id="de-results">
+<h2>Ergebnisse prüfen</h2>
+<div class="text">
+<p>KI macht Fehler. In einem Transkript können Wörter fehlen, eine Übersetzung kann den Sinn ändern, und Sprecher können verwechselt werden. Prüfe das Ergebnis, bevor du dich darauf verlässt oder es veröffentlichst.</p>
+</div>
+</section>
+<section id="de-pro">
+<h2>Free und Pro</h2>
+<div class="text">
+<p>In der Gratisversion ist begrenzt, wie viel Audio und Text du auf einmal, pro Monat und in einem Editorprojekt nutzen kannst. Die App zeigt, was noch übrig ist. Wir dürfen diese Grenzen ändern, wenn sich unsere Kosten oder Werbeeinnahmen wesentlich ändern. Bevor wir sie senken, sagen wir es dir in der App. Pro hebt diese Grenzen auf, hat keine Werbung und keinen Schriftzug „Made with VoiceLab“ auf Videos und bietet mehr Formate und Funktionen. Die App führt sie vor dem Kauf auf.</p>
+<dl>
+<div><dt>Angebote</dt><dd>Ein Monatsabo oder der einmalige Kauf „Lebenslang“. Preis und Laufzeit zeigt die App vor dem Kauf, ebenso, wie lange ein Einführungspreis gilt.</dd></div>
+<div><dt>Verlängerung</dt><dd>Abos verlängern sich um dieselbe Laufzeit, bis du kündigst. Lebenslang zahlst du einmal, und es hat kein Enddatum.</dd></div>
+<div><dt>Kündigung</dt><dd>In deinem Apple Account mindestens 24 Stunden vor der nächsten Verlängerung oder in Google Play vor der nächsten Verlängerung. VoiceLab zu löschen kündigt kein Abo.</dd></div>
+<div><dt>Erstattung</dt><dd>Zahlungen und Erstattungen übernimmt Apple oder Google. Deine gesetzlichen Rechte, auch ein Widerrufsrecht, bleiben bestehen.</dd></div>
+<div><dt>Neues Gerät</dt><dd>Melde dich mit demselben Store-Konto an und wähle <strong>Käufe wiederherstellen</strong>. Käufe lassen sich nicht zwischen App Store und Google Play übertragen.</dd></div>
+</dl>
+</div>
+</section>
+<section id="de-others">
+<h2>Modelle und Lizenzen</h2>
+<div class="text">
+<p>KI-Modelle, Stimmen und Open-Source-Teile haben eigene Lizenzen. Manche schränken die geschäftliche Nutzung ein. Prüfe die Lizenz eines Modells, bevor du es beruflich nutzt, auch bei Modellen, die du selbst hinzufügst.</p>
+</div>
+</section>
+<section id="de-updates">
+<h2>Änderungen an VoiceLab</h2>
+<div class="text">
+<p>Du erhältst die Aktualisierungen, die das Gesetz verlangt. Darüber hinaus dürfen wir VoiceLab aus einem triftigen Grund ändern: für die Sicherheit, wegen einer Gesetzesänderung, für neue Geräte und Systeme, wegen des technischen Fortschritts oder wenn ein Dienst, auf den wir angewiesen sind, sich ändert oder endet. Das kostet dich nichts extra, und wir sagen dir klar, was sich ändert.</p>
+<p>Verschlechtert eine Änderung VoiceLab für dich mehr als nur unerheblich, informieren wir dich rechtzeitig vorher, und du kannst den Vertrag kostenlos beenden. Dafür hast du 30 Tage ab dieser Information oder, wenn die Änderung später kommt, ab der Änderung.</p>
+</div>
+</section>
+<section id="de-liability">
+<h2>Haftung</h2>
+<div class="text">
+<p>Wir haften unbeschränkt für Vorsatz und grobe Fahrlässigkeit, für Schäden an Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz und soweit wir eine Garantie übernommen oder einen Mangel arglistig verschwiegen haben.</p>
+<p>Im Übrigen haften wir bei leichter Fahrlässigkeit nur, wenn wir eine wesentliche Pflicht verletzen. Das ist eine Pflicht, deren Erfüllung den Vertrag überhaupt erst möglich macht und auf deren Einhaltung du vertrauen darfst. In diesem Fall ist die Haftung auf den Schaden begrenzt, der für einen solchen Vertrag typisch und vorhersehbar ist.</p>
+<p>Deine gesetzlichen Rechte bei Mängeln von VoiceLab bleiben unberührt.</p>
+</div>
+</section>
+<section id="de-ending">
+<h2>Beenden</h2>
+<div class="text">
+<p>Du kannst jederzeit aufhören, VoiceLab zu nutzen, indem du es löschst. Dann werden auch die Projekte und Ergebnisse darin gelöscht, außer dein Gerät bietet an, sie zu behalten, und du stimmst zu.</p>
+</div>
+</section>
+<section id="de-law">
+<h2>Anwendbares Recht</h2>
+<div class="text">
+<p>Es gilt deutsches Recht. Wenn du als Verbraucher in einem anderen Land lebst, behältst du auch den Schutz der zwingenden Gesetze dort und kannst dort vor Gericht gehen.</p>
+</div>
+</section>
+<section id="de-changes">
+<h2>Änderungen dieser Bedingungen</h2>
+<div class="text">
+<p>Neue Bedingungen veröffentlichen wir hier mit ihrem Datum. Für einen bestehenden Vertrag gelten sie nur, wenn du zustimmst.</p>
+</div>
+</section>
+</div>
+</article>
 </main>
 <footer class="foot">
 <div class="box">
 <span>VoiceLab by XDcobra</span>
 <a href="./">VoiceLab</a>
 <a href="privacy-policy.html?lang=en" lang="en" data-l="en">Privacy policy</a>
+<a href="privacy-policy.html?lang=de" lang="de" data-l="de">Datenschutzerklärung</a>
 <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
 </div>
 </footer>

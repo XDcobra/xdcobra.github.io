@@ -88,18 +88,20 @@ html[data-lang=zh] [data-l]:not([data-l=zh]){display:none!important}
 </style>
 <script>
 // ?lang=de first, then the languages of the browser, then English
-var titles={"en": "VoiceLab - Privacy Policy"},picks={"en": "Language"},root=document.documentElement;
+var titles={"en": "VoiceLab - Privacy Policy", "de": "VoiceLab - Datenschutzerklärung"},picks={"en": "Language", "de": "Sprache"},root=document.documentElement;
 function show(l){root.lang=l;root.dataset.lang=l;document.title=titles[l];var s=document.getElementById('lang');if(s){s.value=l;s.setAttribute('aria-label',picks[l])}}
 show([new URLSearchParams(location.search).get('lang')].concat(navigator.languages||[navigator.language]).map(function(x){return String(x||'').toLowerCase().split(/[-_]/)[0]}).filter(function(x){return titles.hasOwnProperty(x)})[0]||'en');
 </script>
 </head>
 <body>
 <a class="skip" href="#main" lang="en" data-l="en">Skip to the text</a>
+<a class="skip" href="#main" lang="de" data-l="de">Zum Text springen</a>
 <header class="bar">
 <div class="box">
 <a class="brand" href="./"><img src="assets/icon/icon.svg" width="34" height="34" alt="">VoiceLab</a>
-<div class="pick"><select id="lang" autocomplete="off"><option value="en" lang="en">English</option></select><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></div>
+<div class="pick"><select id="lang" autocomplete="off"><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option></select><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></div>
 <a class="other" href="terms-of-use.html?lang=en" lang="en" data-l="en">Terms of use</a>
+<a class="other" href="terms-of-use.html?lang=de" lang="de" data-l="de">Nutzungsbedingungen</a>
 </div>
 </header>
 <main id="main">
@@ -141,7 +143,7 @@ Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
 <div class="item" id="statistics"><h3>Usage statistics and crash reports</h3>
 <p>They show us which tools are used, how fast they run and what goes wrong. They contain technical details such as the tool, the AI model, the length of the input, the duration, and your device type and chip. Statistics use an installation ID, crash reports the device ID. They also include app starts, purchases and your approximate location. They never contain your audio, videos or texts. In rare cases an error message includes a file name. We use Google Analytics and Crashlytics from Firebase for this.</p>
 <p>In most countries VoiceLab asks you first and sends neither until you agree. In the United States, Australia, New Zealand, Japan, Singapore, Hong Kong, Macao and Taiwan both are on from the start, and Google may also use the statistics for ads there. VoiceLab goes by the time zone of your device.</p>
-<p>You can change both at any time under <strong>Settings → Privacy &amp; ads</strong>. When you turn them off, VoiceLab stops sending. It deletes reports it has not sent yet, at the latest when it next starts.</p></div>
+<p>You can change both at any time under <strong>Settings → Privacy &amp; ads</strong>. When you turn them off, VoiceLab stops sending them. It deletes reports it has not sent yet, at the latest when it next starts.</p></div>
 <div class="item" id="allowance"><h3>Free allowance</h3>
 <p>Google Firebase stores how many minutes and characters you use each month in the free version, together with the device ID. This way the allowance stays the same when you install VoiceLab again. VoiceLab also loads the current limits from there.</p></div>
 <div class="item" id="feedback"><h3>Feedback</h3>
@@ -168,7 +170,7 @@ Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
 <li><strong>our contract with you</strong> (Art. 6(1)(b)) for the features you use, the free allowance, downloads, purchases and support,</li>
 <li><strong>our legitimate interest</strong> (Art. 6(1)(f)) in a reliable website, in protecting the free allowance from misuse and, where we do not have to ask, in improving VoiceLab and paying for the free version with ads.</li>
 </ul>
-<p>You can withdraw your consent at any time under <strong>Settings → Privacy &amp; ads</strong>. This does not affect what happened before.</p>
+<p>You can withdraw your consent at any time under <strong>Settings → Privacy &amp; ads</strong>. What was done before stays lawful.</p>
 <p>You do not have to give us any data. Without the purchase data we cannot turn on Pro.</p>
 </div>
 </section>
@@ -220,12 +222,130 @@ Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
 </section>
 </div>
 </article>
+<article lang="de" data-l="de">
+<div class="top">
+<div class="box">
+<h1>Datenschutz&shy;erklärung von VoiceLab</h1>
+<p class="date">Stand: 30. Dezember 2026</p>
+<ul class="short" aria-label="Kurz gesagt">
+<li>Deine Audios, Videos und Texte bleiben auf deinem Gerät, solange du sie nicht selbst teilst.</li>
+<li>VoiceLab braucht kein Konto.</li>
+<li>Du entscheidest über Nutzungsstatistik und Absturzberichte.</li>
+<li>Die Gratisversion zeigt Werbung von Google. Pro hat keine.</li>
+</ul>
+</div>
+</div>
+<div class="box parts">
+<section id="de-responsible">
+<h2>Wer verantwortlich ist</h2>
+<div class="text">
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, Deutschland<br>
+E-Mail: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+<p>Diese Erklärung gilt für die App VoiceLab, die in den Stores „Voice Lab: STT, TTS &amp; More“ heißt.</p>
+</div>
+</section>
+<section id="de-content">
+<h2>Deine Audios, Videos und Texte</h2>
+<div class="text">
+<p>VoiceLab arbeitet auf deinem Gerät. Aufnahmen, Projekte, Ergebnisse, geklonte Stimmen und die Stimmabdrücke gespeicherter Sprecher bleiben dort, bis du sie löschst oder die App entfernst. Eine Kopie verlässt dein Gerät nur, wenn du sie teilst oder exportierst oder wenn eine Sicherung deines Geräts sie enthält. Wir trainieren mit deinen Inhalten nie eine KI.</p>
+<p>Mikrofon und Kamera nutzt VoiceLab nur, wenn du aufnimmst.</p>
+</div>
+</section>
+<section id="de-sent">
+<h2>Was gesendet wird und warum</h2>
+<div class="text">
+<div class="item" id="de-device-id"><h3>Eine Geräte-ID</h3>
+<p>VoiceLab erzeugt eine zufällige ID für dein Gerät. Sie ist weder dein Name noch die Werbe-ID. Wir nutzen sie für Absturzberichte, das Gratis-Kontingent, Feedback und Käufe, wie unten beschrieben. Die ID und dein Nutzungszähler können auf deinem Gerät oder in dessen Sicherung bleiben, nachdem du die App entfernt hast. So werden dein Gratis-Kontingent und dein Kauf wiedererkannt.</p></div>
+<div class="item" id="de-statistics"><h3>Nutzungsstatistik und Absturzberichte</h3>
+<p>Sie zeigen uns, welche Tools genutzt werden, wie schnell sie laufen und was schiefgeht. Sie enthalten technische Angaben wie das Tool, das KI-Modell, die Länge der Eingabe, die Dauer sowie Typ und Chip deines Geräts. Die Statistik nutzt eine Installations-ID, die Absturzberichte nutzen die Geräte-ID. Dazu kommen App-Starts, Käufe und dein ungefährer Standort. Deine Audios, Videos und Texte sind nie dabei. In seltenen Fällen steht in einer Fehlermeldung ein Dateiname. Wir nutzen dafür Google Analytics und Crashlytics von Firebase.</p>
+<p>In den meisten Ländern fragt VoiceLab dich zuerst und sendet beides erst, wenn du zustimmst. In den USA, Australien, Neuseeland, Japan, Singapur, Hongkong, Macau und Taiwan ist beides von Anfang an eingeschaltet, und Google darf die Statistik dort auch für Werbung nutzen. VoiceLab richtet sich dabei nach der Zeitzone deines Geräts.</p>
+<p>Du kannst beides jederzeit unter <strong>Einstellungen → Datenschutz &amp; Werbung</strong> ändern. Wenn du es ausschaltest, sendet VoiceLab nichts mehr davon. Noch nicht gesendete Berichte löscht es, spätestens beim nächsten Start.</p></div>
+<div class="item" id="de-allowance"><h3>Gratis-Kontingent</h3>
+<p>Google Firebase speichert zusammen mit der Geräte-ID, wie viele Minuten und Zeichen du in der Gratisversion pro Monat nutzt. So bleibt dein Kontingent gleich, wenn du VoiceLab neu installierst. Auch die aktuellen Grenzen lädt VoiceLab von dort.</p></div>
+<div class="item" id="de-feedback"><h3>Feedback</h3>
+<p>Wenn du ein Ergebnis bewertest oder uns in der App schreibst, erhalten wir deine Bewertung oder deinen Kommentar, die Geräte-ID, die App-Version, deine Sprache und technische Angaben wie das Tool und das Modell. Deine Audios, Videos und Texte hängen nicht an. Google Firebase speichert das Feedback.</p></div>
+<div class="item" id="de-ads"><h3>Werbung in der Gratisversion</h3>
+<p>Google AdMob zeigt Banner. Google erhält deine IP-Adresse, deinen ungefähren Standort, Angaben zum Gerät, wie du mit Werbung umgehst, technische Daten zu Tempo und Abstürzen und die Werbe-ID. Auf iPhone und iPad bekommt es die Werbe-ID nur, wenn du Tracking erlaubst. Für die eigene Nutzung dieser Daten ist Google selbst verantwortlich: <a href="https://www.google.com/policies/privacy/partners/">wie Google Daten aus Apps verwendet</a>.</p>
+<p>Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz wirst du zuerst gefragt. Anderswo kann die Werbung personalisiert sein. RevenueCat erhält zusammen mit der Geräte-ID, welche Banner gezeigt wurden und was sie eingebracht haben.</p></div>
+<div class="item" id="de-downloads"><h3>Laden von Modellen</h3>
+<p>KI-Modelle kommen aus dem App Store, von Google Play, Hugging Face, GitHub oder einer Adresse, die du eingibst. VoiceLab kann dort auch nach neuen Modellen sehen und fehlende oder neuere selbst laden. Der Anbieter sieht deine IP-Adresse und die angeforderte Datei. Ein Zugangsschlüssel, den du eingibst, wird auf deinem Gerät gespeichert und nur an den Dienst gesendet, für den du ihn eingegeben hast. Bilder von Flaggen kommen von flagcdn.com. Dort sind deine IP-Adresse und die Flagge sichtbar.</p></div>
+<div class="item" id="de-purchases"><h3>Käufe</h3>
+<p>Apple oder Google wickelt deine Zahlung ab. Deine Zahlungsdaten sehen wir nicht. RevenueCat sagt der App, ob Pro aktiv ist und welche Angebote es gibt, auch in der Gratisversion. Es erhält die Geräte-ID, deine Käufe in VoiceLab, deine IP-Adresse und einfache Angaben zum Gerät.</p></div>
+<div class="item" id="de-emails"><h3>E-Mails an uns</h3>
+<p>Wenn du uns schreibst, nutzen wir deine Adresse und deine Nachricht, um dir zu antworten.</p></div>
+<div class="item" id="de-website"><h3>Diese Website</h3>
+<p>GitHub stellt diese Seiten bereit und sieht deine IP-Adresse, wenn du sie öffnest. Wir verwenden hier keine Cookies und keine Statistik.</p></div>
+</div>
+</section>
+<section id="de-legal-basis">
+<h2>Rechtsgrundlage</h2>
+<div class="text">
+<p>Nach der DSGVO stützen wir uns auf:</p>
+<ul>
+<li><strong>deine Einwilligung</strong> (Art. 6 Abs. 1 Buchst. a) für Statistik, Absturzberichte und Werbung, wo wir dich zuerst fragen, und für Feedback, das du sendest,</li>
+<li><strong>unseren Vertrag mit dir</strong> (Art. 6 Abs. 1 Buchst. b) für die Funktionen, die du nutzt, für das Gratis-Kontingent, Downloads, Käufe und Hilfe,</li>
+<li><strong>unser berechtigtes Interesse</strong> (Art. 6 Abs. 1 Buchst. f) an einer zuverlässigen Website, am Schutz des Gratis-Kontingents vor Missbrauch und, wo wir nicht fragen müssen, daran, VoiceLab zu verbessern und die Gratisversion mit Werbung zu finanzieren.</li>
+</ul>
+<p>Du kannst deine Einwilligung jederzeit unter <strong>Einstellungen → Datenschutz &amp; Werbung</strong> widerrufen. Was davor geschehen ist, bleibt rechtmäßig.</p>
+<p>Du musst uns keine Daten geben. Ohne die Kaufdaten können wir Pro nicht freischalten.</p>
+</div>
+</section>
+<section id="de-recipients">
+<h2>Wer Daten erhält</h2>
+<div class="text">
+<p>Nur die oben genannten Anbieter, und Behörden, wenn das Gesetz es verlangt. Zusätzlich gelten die Erklärungen der Anbieter: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://huggingface.co/privacy">Hugging Face</a> und <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub</a>. Wir verkaufen deine Daten nicht für Geld.</p>
+<p>Manche Anbieter verarbeiten Daten in den USA oder in anderen Ländern. Grundlage für die Übermittlung aus Europa ist ein Angemessenheitsbeschluss oder die Standardvertragsklauseln der EU. Schreib uns, wenn du eine Kopie möchtest.</p>
+</div>
+</section>
+<section id="de-kept">
+<h2>Wie lange Daten bleiben</h2>
+<div class="text">
+<dl>
+<div><dt>Auf deinem Gerät</dt><dd>Bis du sie löschst. Der Verlauf entfernt die ältesten Einträge, wenn die von dir eingestellte Grenze erreicht ist.</dd></div>
+<div><dt>Absturzberichte</dt><dd>90 Tage bei Google.</dd></div>
+<div><dt>Nutzungsstatistik</dt><dd>Höchstens 14 Monate bei Google, danach nur noch als Summen.</dd></div>
+<div><dt>Gratis-Kontingent und Feedback</dt><dd>Bis wir sie nicht mehr brauchen oder du uns bittest, sie zu löschen.</dd></div>
+<div><dt>Werbung, Käufe, Downloads und diese Website</dt><dd>So lange, wie der Anbieter es festlegt.</dd></div>
+<div><dt>E-Mails</dt><dd>Bis dein Anliegen erledigt ist, oder länger, wenn das Gesetz es verlangt.</dd></div>
+</dl>
+</div>
+</section>
+<section id="de-object">
+<h2>Dein Recht auf Widerspruch</h2>
+<div class="text">
+<p><strong>Du kannst einer Verarbeitung, die auf unserem berechtigten Interesse beruht, jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben. Personalisierter Werbung kannst du ohne Angabe von Gründen widersprechen.</strong></p>
+</div>
+</section>
+<section id="de-rights">
+<h2>Deine weiteren Rechte</h2>
+<div class="text">
+<p>Du kannst von uns Auskunft über deine Daten verlangen, sie in einem gängigen Format erhalten und sie berichtigen, löschen oder einschränken lassen. Eine E-Mail genügt. Das ist kostenlos, bringt dir keine Nachteile, und wir antworten innerhalb eines Monats.</p>
+<p>Wer in bestimmten US-Bundesstaaten lebt, kann auch zielgerichteter Werbung und der Weitergabe von Daten dafür widersprechen. Öffne dazu <strong>Einstellungen → Datenschutz &amp; Werbung → Datenschutzoptionen</strong> oder nutze die Werbeeinstellungen deines Geräts.</p>
+<p>Du kannst dich per E-Mail bei uns beschweren oder bei einer Datenschutzbehörde, zum Beispiel bei <a href="https://www.baden-wuerttemberg.datenschutz.de/">der für uns zuständigen in Baden-Württemberg</a>, bei der an deinem Wohnort oder beim ICO im Vereinigten Königreich.</p>
+</div>
+</section>
+<section id="de-children">
+<h2>Kinder</h2>
+<div class="text">
+<p>VoiceLab richtet sich nicht an Kinder unter 13 Jahren, und wir erheben ihre Daten nicht wissentlich. Wenn du glaubst, dass ein Kind uns Daten geschickt hat, schreib uns bitte. Wenn du dort, wo du lebst, noch nicht selbst einwilligen darfst, müssen deine Eltern entscheiden.</p>
+</div>
+</section>
+<section id="de-changes">
+<h2>Änderungen</h2>
+<div class="text">
+<p>Wenn sich VoiceLab oder das Recht ändert, aktualisieren wir diese Seite und das Datum oben.</p>
+</div>
+</section>
+</div>
+</article>
 </main>
 <footer class="foot">
 <div class="box">
 <span>VoiceLab by XDcobra</span>
 <a href="./">VoiceLab</a>
 <a href="terms-of-use.html?lang=en" lang="en" data-l="en">Terms of use</a>
+<a href="terms-of-use.html?lang=de" lang="de" data-l="de">Nutzungsbedingungen</a>
 <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
 </div>
 </footer>

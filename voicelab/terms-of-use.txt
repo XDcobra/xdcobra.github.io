@@ -31,7 +31,7 @@ CHECK THE RESULTS
 AI makes mistakes. A transcript can miss words, a translation can change the meaning, and a speaker can be mixed up with another one. Check the result before you rely on it or publish it.
 
 FREE AND PRO
-The free version limits how much audio and text you can use in one go, each month and in one editor project. The app shows what you have left. We may change these limits if our costs or ad income change. We tell you in the app before we lower them. Pro removes these limits, the ads and the “Made with VoiceLab” mark on videos, and adds more formats and functions. The app lists them before you buy.
+The free version limits how much audio and text you can use in one go, each month and in one editor project. The app shows what you have left. We may change these limits if our costs or ad income change significantly. We tell you in the app before we lower them. Pro removes these limits, the ads and the “Made with VoiceLab” mark on videos, and adds more formats and functions. The app lists them before you buy.
 Plans: A monthly subscription or a one-time purchase called Lifetime. The app shows price and period before you buy, and how long an introductory price lasts.
 Renewal: Subscriptions renew for the same period until you cancel. Lifetime is paid once and has no end date.
 Cancelling: In your Apple Account at least 24 hours before the next renewal, or in Google Play before the next renewal. Deleting VoiceLab does not cancel a subscription.
@@ -43,11 +43,11 @@ AI models, voices and open-source parts have their own licences. Some limit comm
 
 CHANGES TO VOICELAB
 You get the updates the law requires. We may also change VoiceLab for a good reason: security, a change in the law, new devices and systems, technical progress, or a service we depend on that changes or ends. This costs you nothing extra, and we tell you clearly what changes.
-If a change makes VoiceLab more than slightly worse for you, we tell you in good time beforehand, and you can end the contract free of charge within 30 days.
+If a change makes VoiceLab more than slightly worse for you, we tell you in good time beforehand, and you can end the contract free of charge. You have 30 days from that notice or, if the change comes later, from the change.
 
 LIABILITY
-We are fully liable for intent and gross negligence, for injury to life, body or health, under product liability law, and where we have given a guarantee or concealed a defect.
-For slight negligence we are liable only if we breach an essential duty. That is a duty that makes the contract possible in the first place and that you can rely on. In this case our liability is limited to the damage that is typical and foreseeable for this kind of contract.
+We are fully liable for intent and gross negligence, for injury to life, body or health, under product liability law, and where we have given a guarantee or fraudulently concealed a defect.
+Otherwise, we are liable for slight negligence only if we breach an essential duty. That is a duty that makes the contract possible in the first place and that you can rely on us to keep. In this case our liability is limited to the damage that is typical and foreseeable for this kind of contract.
 Your legal rights if VoiceLab is faulty stay as they are.
 
 ENDING

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="de">
+<!-- localized by i18n.py -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocLab: Dokumente offline scannen, lesen und übersetzen</title>
+<meta name="description" content="Scanne Papier, Fotos, PDFs, Bücher und Comics und mach auf dem Handy Text daraus. DocLab liest Tabellen und Formeln, übersetzt, unterschreibt und schwärzt. Offline und ohne Konto.">
+<meta name="theme-color" content="#1A5BD0">
+<link rel="canonical" href="https://xdcobra.github.io/doclab/de/">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xdcobra.github.io/doclab/de/">
+<meta property="og:title" content="DocLab: Mach Papier zu Text, offline">
+<meta property="og:description" content="Scanne eine Seite und tippe auf den Teil, den du brauchst. Text, Tabellen und Formeln, gelesen auf deinem Handy.">
+<meta property="og:image" content="https://xdcobra.github.io/doclab/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ein Rezept auf Papier, dessen Wörter sich ablösen, daneben DocLab auf einem Handy">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/wix-madefor-display.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js'</script>
+<style>
+@font-face{font-family:"Wix Madefor Display";src:url(../assets/fonts/wix-madefor-display.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --blue:#1A5BD0;--navy:#0B1E48;--deep:#081737;--light:#DCE8FE;
+  --word:#0B4FBE;--soft:#A9C8FF;
+  --bg:var(--blue);--ink:#fff;--say:#E6EFFF;--mute:#DDE9FF;--line:#5F93EE;--edge:#8DB6FF;--focus:#fff;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --pad:clamp(20px,5vw,72px);--wide:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--deep);scroll-padding-top:84px;-webkit-text-size-adjust:100%;scrollbar-color:#8DB6FF #0B1E48}
+body{margin:0;background:var(--blue);color:var(--ink);font:450 1.0625rem/1.55 "Wix Madefor Display",system-ui,sans-serif;overflow-x:clip;position:relative;-webkit-font-smoothing:antialiased}
+::selection{background:#FFD84D;color:#2B2200}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.1vw,4.75rem)}
+h2{font-size:clamp(2rem,3.7vw,3.35rem)}
+h3{font-size:1.375rem;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:var(--edge)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit;background:none}
+.box{max-width:calc(var(--wide) + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.lead{color:var(--say);font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.5;max-width:58ch}
+.skip{position:absolute;left:12px;top:0;transform:translateY(-110%);z-index:20;background:#fff;color:var(--word);padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px;transform:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+section{position:relative}
+main{overflow-x:clip}
+/* the grounds of the page */
+.line,.facts,.plans,.foot{--ink:#fff;--say:#DDE9FF;--mute:#BFD5FF;--line:#2B4684;--edge:#5F8DE8;background:var(--navy);color:var(--ink)}
+.tools{--ink:#0B1E48;--say:#33477A;--mute:#33477A;--line:#A9C3F1;--edge:#86A9E8;--focus:#0B4FBE;background:var(--light);color:var(--ink)}
+
+/* words on their way: they cross every change of the ground */
+.way{position:absolute;left:0;right:0;top:0;height:0;z-index:3;pointer-events:none}
+.w{--k:1.9;--iw:calc(var(--h)*var(--k)*var(--a));position:absolute;left:clamp(calc(var(--iw)*.5 - 4px),calc(var(--x)*1%),calc(100% - var(--iw)*.5 + 10px));top:var(--y);transform:translate(-50%,-50%) rotate(var(--r));will-change:transform}
+.w img{height:calc(var(--h)*var(--k));width:auto;max-width:none}
+
+/* bar on top */
+.bar{position:sticky;top:0;z-index:10;background:var(--blue);border-bottom:1px solid transparent;transition:border-color .2s}
+.moved .bar{border-color:var(--line)}
+.bar .box{display:flex;align-items:center;gap:0 clamp(14px,2.6vw,34px);min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.1875rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px}
+.brand img{border-radius:8px;box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:clamp(4px,1.6vw,20px)}
+.bar nav a{display:flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;color:#fff;font-weight:550}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:#fff;color:var(--word);font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s}
+.btn:active,.stores a:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.bar nav a:hover{text-decoration:underline;text-decoration-color:#fff}.btn:hover{background:#E3EDFF}.stores a:hover{transform:translateY(-2px)}}
+
+.stores{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.stores a{display:block;border-radius:9px;transition:transform .16s var(--ease)}
+.stores img{height:50px;width:auto}
+.soon{font-weight:600;color:var(--ink);min-height:50px;display:flex;align-items:center;text-wrap:balance}
+
+/* the phone: a plain outline around the real screen */
+.phone{--u:calc(var(--pw)/720);width:var(--pw);position:relative;background:#081737;border-radius:calc(var(--u)*62);padding:0;box-shadow:0 0 0 calc(var(--u)*16) #081737,0 0 0 calc(var(--u)*16 + 1.5px) #8DB6FF,0 40px 60px -18px rgba(0,0,0,.5)}
+.phone img{width:100%;border-radius:calc(var(--u)*46)}
+
+/* hero: the paper, its words, the phone that has read it */
+.hero{padding:clamp(20px,4.6vh,48px) 0 clamp(64px,10vh,96px);overflow-x:clip}
+.hero .box{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(24px,3vw,56px);align-items:start}
+.stage{--pw:clamp(196px,min(24.5vw,calc((100svh - 236px)/2.08)),380px);position:relative;margin-top:14px;padding-left:calc(var(--pw)*.98);margin-right:16px}
+.sheet{position:absolute;left:calc(var(--pw)*-.14);top:calc(var(--pw)*-.09);width:calc(var(--pw)*1.72)}
+.sheet img{width:100%}
+.up{position:absolute;inset:0}
+.hero .say{display:grid;gap:clamp(16px,2.6vh,26px);padding-top:clamp(4px,3vh,36px);max-width:690px}
+.hero h1 span{display:block;width:max-content;margin:.13em 0 0 -.06em;padding:.03em .34em .1em;border-radius:1em;background:#fff;color:var(--word);transform:rotate(-2.5deg);box-shadow:inset 0 -.05em .02em #C5D8FB,0 .22em .34em -.08em rgba(0,0,0,.42)}
+.points{display:flex;flex-wrap:wrap;gap:12px clamp(16px,2.4vw,36px);margin:0;font-size:1.0625rem;font-weight:600}
+.points li:nth-child(odd){flex:0 1 13em}
+.points li{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.points svg{width:23px;height:23px;flex:none;color:#CFE0FF}
+@media (max-width:480px){.points{font-size:.9375rem;gap:11px 14px}.points li{gap:8px}.points svg{width:20px;height:20px}}
+
+/* tap a part */
+.core{padding:clamp(80px,12vh,112px) 0 clamp(84px,12vh,116px)}
+.head{display:grid;gap:18px;max-width:940px}
+.hang{display:grid;grid-template-columns:1.12fr 1fr 1.05fr .92fr;gap:clamp(20px,2.6vw,38px);margin-top:clamp(32px,5vh,56px);align-items:start}
+.hang li:nth-child(1){margin-top:56px}.hang li:nth-child(2){margin-top:0}.hang li:nth-child(3){margin-top:78px}.hang li:nth-child(4){margin-top:22px}
+.shot{border-radius:20px;overflow:hidden;background:#F1F2F4;border:1.5px solid var(--edge);box-shadow:0 30px 44px -22px rgba(0,0,0,.5);aspect-ratio:720/836}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% var(--at,0)}
+.hang h3{margin:22px 0 8px}
+.hang p{color:var(--say)}
+
+/* everything DocLab does, six quiet lists */
+.line>.box{padding-block:clamp(72px,10vh,96px) clamp(76px,11vh,104px)}
+.ruler{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;color:var(--mute)}
+.ruler .star{color:#A9C8FF;vertical-align:-1px}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,5vw,72px);margin-top:32px}
+.parts h3{margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;font-size:1.1875rem;font-weight:700;letter-spacing:-.01em}
+.parts h3 svg{flex:none;width:24px;height:24px;color:#7DB0FF}
+.parts li{position:relative;padding:4px 0 4px 35px;color:var(--say);text-wrap:balance}
+.parts li .star{position:absolute;left:5px;top:.72em;width:14px;height:14px;color:#A9C8FF}
+.line h2{color:var(--ink);font-size:clamp(1.625rem,2.7vw,2.375rem)}
+.star{width:15px;height:15px;flex:none}
+
+/* what it opens and does: a row to swipe; with a script and room, a list beside its screen. The chosen row is a lifted word. */
+.tools{padding:clamp(80px,12vh,112px) 0 clamp(84px,12vh,116px)}
+.kit{margin-top:28px}
+.kit ol{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 22px;scroll-padding-inline:var(--pad);scrollbar-width:thin;scrollbar-color:#6D93DC transparent;overscroll-behavior-x:contain}
+.kit li{flex:0 0 min(76vw,310px);scroll-snap-align:start;display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:22px;background:#fff;overflow:hidden}
+.kit li h3{display:flex;align-items:center;gap:11px;padding:16px 18px 6px;font-size:1.1875rem}
+.kit svg.i{width:24px;height:24px;flex:none;color:var(--word)}
+.kit .more{display:flex;flex-direction:column;flex:1}
+.kit .more p{padding:0 18px 16px;color:var(--say);font-size:1rem;line-height:1.45;flex:1}
+.kit .more .shot{border:0;border-top:1.5px solid var(--line);border-radius:0;box-shadow:none;aspect-ratio:720/900}
+.count{margin:2px var(--pad) 0;color:var(--say);font-variant-numeric:tabular-nums}
+
+/* private: the glass box with the pulled out cable */
+.facts{position:relative;z-index:1;padding:clamp(64px,8vh,80px) 0 clamp(40px,5vh,56px);overflow-x:clip}
+.facts .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.safe{margin-left:calc(-1*max(var(--pad),(100vw - var(--wide))/2))}
+.safe img{width:100%;margin:-15% 0 -7%}
+.facts .stay{display:grid;gap:18px}
+.facts .stay p{color:var(--say);max-width:58ch}
+.facts dl{display:grid;margin-top:14px}
+.facts dl>div{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid var(--line)}
+.facts dl>div:last-child{border-bottom:1px solid var(--line)}
+.facts dt{font-weight:700}
+.facts dd{color:var(--say)}
+.facts dd span{white-space:nowrap}
+.plans{padding:clamp(48px,6vh,64px) 0 clamp(92px,13vh,124px)}
+.plans table{width:100%;border-collapse:collapse;margin-top:28px;font-variant-numeric:tabular-nums}
+.plans th,.plans td{text-align:left;padding:13px 18px;border-top:1px solid var(--line);vertical-align:top}
+.plans tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+.plans thead th{font-size:1.25rem;border-top:0}
+.plans thead th:last-child{color:#A9C8FF}
+.plans tbody th{font-weight:550;color:var(--mute);width:32%}
+.plans td{width:34%}
+.get{padding:clamp(96px,15vh,150px) 0 clamp(64px,10vh,104px);text-align:center;background:var(--blue)}
+.get .box{display:grid;justify-items:center;gap:22px}
+.get img.icon{width:112px;height:112px;border-radius:26px;box-shadow:0 0 0 2px rgba(255,255,255,.5),0 22px 34px -14px rgba(0,0,0,.5)}
+.get .stores{justify-content:center}
+.foot{background:var(--deep)}
+.foot .box{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding-block:14px;font-size:1rem;color:var(--mute)}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+.foot span{margin-right:auto}
+
+@media (min-width:900px){
+  .js .kit{--rh:max(clamp(34px,4.6vh,46px),2rem);--list:clamp(270px,25vw,330px);--gap:clamp(36px,6vw,96px);--high:calc(var(--rh)*13.4)}
+  .js .kit .box{position:relative;height:var(--high)}
+  .js .kit ol{display:block;overflow:visible;padding:0;width:var(--list);position:relative}
+  .js .kit li{display:block;border:0;border-radius:0;background:none;overflow:visible}
+  .js .kit li h3{padding:0;font-size:1.0625rem;letter-spacing:-.005em}
+  .js .kit h3 button{position:relative;display:flex;align-items:center;gap:12px;width:100%;height:var(--rh);padding:0 18px 0 14px;border:0;border-radius:999px;background:none;text-align:left;font-weight:550;cursor:pointer;transition:background-color .16s,color .16s,transform .22s var(--ease),box-shadow .22s var(--ease)}
+  .js .kit li.on h3 button{background:#fff;color:var(--word);font-weight:700;transform:translateX(10px) rotate(-1deg);box-shadow:inset 0 -3px 1px #C5D8FB,0 12px 18px -6px rgba(11,30,72,.42)}
+  .js .kit .more{position:absolute;left:calc(var(--list) + var(--gap));top:0;width:calc(min(100vw,var(--wide) + 2*var(--pad)) - 2*var(--pad) - var(--list) - var(--gap));height:var(--high);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .24s var(--ease),visibility 0s .2s}
+  .js .kit li.on .more{visibility:visible;opacity:1;transform:none;transition:opacity .22s var(--ease),transform .26s var(--ease),visibility 0s}
+  .js .kit.key .more,.js .kit.key h3 button{transition:none!important}
+  .js .kit .more .shot{height:100%;width:auto;aspect-ratio:720/1450;border:1.5px solid var(--edge);border-radius:22px;order:-1;box-shadow:0 30px 44px -22px rgba(11,30,72,.5)}
+  .js .kit .more p{padding:0;font-size:clamp(1.125rem,1.9vw,1.625rem);line-height:1.4;color:var(--ink);max-width:17em}
+  .js .kit .more p::before{content:attr(data-name);content:attr(data-name)/"";display:block;margin-bottom:.3em;font-size:clamp(1.75rem,3vw,2.625rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+  .js .count{display:none}
+  .js #tools{scroll-margin-top:calc(-1*clamp(40px,8vh,64px))}
+}
+@media (min-width:900px) and (pointer:coarse){.js .kit{--rh:44px}}
+html:not(.js) .kit .box{max-width:none;padding:0}
+@media (min-width:1384px){html:not(.js) .kit ol{padding-inline:calc((100vw - 1240px)/2);scroll-padding-inline:calc((100vw - 1240px)/2)}}
+@media (hover:hover) and (pointer:fine){.js .kit li:not(.on) h3 button:hover{background:rgba(11,79,190,.10)}}
+@media (max-width:1100px) and (min-width:900px){.js .kit .more p{font-size:1.0625rem}}
+@media (max-width:1100px){.w.l{display:none}}
+@media (max-width:1199px),(max-height:819px){.w.b{display:none}}
+@media (max-width:899px){
+  .hang{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding:4px var(--pad) 18px;scroll-padding-inline:var(--pad);gap:18px;scrollbar-width:thin;scrollbar-color:#A9C8FF transparent}
+  .hang li{flex:0 0 min(74vw,300px);scroll-snap-align:start;margin-top:0!important}
+  .kit .box{padding:0}
+  .parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts .box{grid-template-columns:1fr;gap:8px}
+  .safe{max-width:460px}
+  .safe img{margin-bottom:0}
+}
+@media (max-width:899px){
+  .hero .box{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .stage{--pw:min(56vw,280px);justify-self:end;margin-right:8px;padding-left:0}
+  .sheet{left:calc(var(--pw)*-.875);width:calc(var(--pw)*1.36)}
+  .u2{inset:0 -16px 0 16px}   /* the third label starts at the edge of the paper: keep it inside the window */
+}
+@media (min-width:520px) and (max-width:899px){.stage{justify-self:center;left:18%}}
+@media (max-width:639px){
+  .w{--k:1.45}
+}
+@media (max-width:560px){
+  .parts{gap:30px 22px;margin-top:22px;font-size:.9375rem;line-height:1.4}
+  .parts h3{margin-bottom:8px;padding-bottom:10px;gap:9px;font-size:1.0625rem}
+  .parts h3 svg{width:21px;height:21px}
+  .parts li{padding:5px 0 5px 22px}
+  .parts li .star{left:3px;top:.62em;width:13px;height:13px}
+  .bar .box{gap:0 8px}.bar nav{gap:0}.bar nav a{padding:0 7px;font-size:1rem}
+  .get-on .bar nav{display:none}
+  .stores img{height:46px}
+  .facts dl>div{grid-template-columns:5.6em minmax(0,1fr);gap:12px}
+  .plans th,.plans td{padding:11px 8px}
+  .plans tbody th{width:38%}
+  .plans thead th:first-child,.plans tbody th{padding-left:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  /* the words leave their place on the paper */
+  .js .up{animation:up .8s var(--ease) backwards;animation-delay:.5s}
+  .js .u1{animation-delay:.62s}.js .u2{animation-delay:.74s}
+  @keyframes up{from{opacity:0;transform:translate(-1.2%,1.6%)}40%{opacity:1}}
+}
+@media (max-width:350px){.w{--k:1.28}}
+@media (max-width:339px){.bar nav a{padding:0 5px}}
+/* very large text (em: the reader's own font size): columns become lines */
+@media (min-width:900px){.hero .lead{max-width:calc(100% - 3em)}}
+@media (max-width:11em){h1{font-size:2rem}h2{font-size:1.75rem}.points li{white-space:normal}.facts dd,.foot a{overflow-wrap:anywhere;min-width:0}}
+@media (max-width:18em){
+  .parts{grid-template-columns:minmax(0,1fr)}
+  .facts dl>div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .plans table,.plans thead,.plans tbody{display:block}
+  .plans tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:11px 0;border-top:1px solid var(--line)}
+  .plans tr>*{width:auto!important;padding:0!important;border:0!important}
+  .plans tbody th{grid-column:1/-1}
+  .plans thead tr{border:0}.plans thead th:first-child{position:absolute}
+  .plans tbody tr:last-child{border-bottom:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+/* Language menu and one-view suggestion */
+.bar .box{height:auto;min-height:64px;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
+.bar nav{flex-wrap:wrap}
+.bar .btn{white-space:normal;max-width:100%;justify-content:center;text-align:center}
+.languages{position:relative;max-width:100%;font-weight:550}
+.languages summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 13px;min-height:44px;border:1.5px solid currentColor;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}
+.languages svg{flex:none}
+.languages[open] svg{transform:rotate(180deg)}
+.languages div{position:absolute;z-index:2;right:0;top:calc(100% + 4px);min-width:100%;width:max-content;max-width:calc(100vw - 32px);max-height:60dvh;overflow:auto;border-radius:10px;background:#fff;color:#112219;box-shadow:0 6px 24px #0005}
+.languages a{display:flex;align-items:center;min-height:44px;padding:6px 14px;text-decoration:none}
+.languages a[aria-current],.languages a:hover{background:#e7eee9;font-weight:700}
+.languages a:focus-visible{outline:3px solid #1359ad;outline-offset:-4px}
+.languages summary:focus-visible,.suggestion :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.languages summary:hover{background:#ffffff19}
+.suggestion:not([hidden]){display:flex;justify-content:center;align-items:center;background:#fff;color:#112219;padding-inline:12px;gap:8px}
+.suggestion a,.suggestion button{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:inherit}
+.suggestion button{border:0;background:none;font-size:1.5rem;cursor:pointer}
+body{overflow-wrap:anywhere}
+.hero h1 span{max-width:100%}
+.js .kit li.on h3 button{transform:none}
+@media(max-width:14rem){.hero h1{font-size:1.75rem}}
+@media(min-width:900px){
+  .js .kit h3 button{min-height:var(--rh);height:auto}
+  .js .kit h3 small{white-space:normal}
+}
+.points li,.all dt,.facts dd span,.nb{white-space:normal}
+main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
+html:lang(vi) body{font-family:system-ui,"Segoe UI",Arial,sans-serif}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
+@media(max-width:58rem){.bar nav{display:none}}
+@media(max-width:34rem){
+  html{scroll-padding-top:130px}
+  .bar .box{gap:6px 8px;padding-block:6px}
+  .bar .brand{gap:6px}
+  .bar .btn{padding:4px 12px}
+  .languages summary{padding-inline:9px;gap:7px}
+  .bar .brand img{display:none}
+  .bar .btn{margin-left:auto}
+  .bar .box:has(.btn) .languages{margin-left:auto}
+  .bar .box:has(.btn) .brand{margin-right:0}
+  .bar .box:has(.btn) .languages{position:static}
+  .bar .box:has(.btn) .languages div{right:var(--pad);top:100%}
+}
+@media(max-width:23rem){
+  .bar .box:has(.btn) .btn{width:100%}
+
+  .all dl>div{grid-template-columns:1fr;gap:0}
+  .chip ol>li{grid-template-columns:1fr}
+  .speed .bars div{flex-wrap:wrap}
+}
+@media print{.languages,.suggestion{display:none!important}}
+
+</style>
+<link rel="alternate" hreflang="en" href="https://xdcobra.github.io/doclab/">
+<link rel="alternate" hreflang="de" href="https://xdcobra.github.io/doclab/de/">
+<link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/doclab/">
+<meta property="og:locale" content="de_DE">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="suggestion" hidden><a></a><button type="button" aria-label="Schließen">×</button></div>
+<header class="bar">
+  <div class="box">
+    <a class="brand" href="./"><img src="../assets/icon/icon.svg" width="34" height="34" alt="">DocLab</a>
+    <nav aria-label="Hauptmenü">
+      <a href="#tools">Tools</a>
+      <a href="#private">Datenschutz</a>
+      <a href="#pro">Pro</a>
+    </nav>
+    <details class="languages">
+  <summary aria-label="Sprache · Deutsch">Deutsch<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
+  <div><a href="../" lang="en" hreflang="en">English</a><a href="./" lang="de" hreflang="de" aria-current="page">Deutsch</a></div>
+</details>
+    
+  </div>
+</header>
+<script>
+(() => {
+  const menu = document.querySelector('.languages')
+  const choices = [...menu.querySelectorAll('a')]
+  const hint = document.querySelector('.suggestion')
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen"}
+  const preferred = (navigator.languages || [navigator.language])
+    .map(code => code.toLowerCase().split(/[-_]/)[0])
+    .find(code => Object.hasOwn(messages, code))
+  const link = choices.find(a => a.lang === preferred)
+  const update = () => {
+    for (const a of choices) a.hash = location.hash
+    if (link) hint.querySelector('a').href = link.href
+  }
+  update()
+  addEventListener('hashchange', update)
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
+  hint.querySelector('button').onclick = () => { hint.hidden = true }
+  if (link && !link.hasAttribute('aria-current') &&
+      (!document.referrer || new URL(document.referrer).origin !== location.origin)) {
+    const a = hint.querySelector('a')
+    a.lang = preferred
+    a.textContent = messages[preferred]
+    hint.hidden = false
+  }
+})()
+
+</script>
+<main id="main">
+  <section class="hero">
+    <div class="box">
+      <div class="say">
+        <h1>Mach Papier zu Text. <span>Offline.</span></h1>
+        <p class="lead">Seite scannen, auf den richtigen Teil tippen, kopieren.</p>
+        <ul class="points"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Läuft im Flugmodus</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></svg>Kein Hochladen</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20M8.500 4.800A4 4 0 0 1 15.200 9.500M4 20c.8-4 3.700-6 7-6 .8 0 1.600.1 2.300.4M17 17.500c1.200.8 1.800 1.700 2 2.500"/></svg>Kein Konto</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>Gratis starten</li></ul>
+        <p class="soon">Bald im App Store und bei Google Play</p>
+      </div>
+      <div class="stage">
+        <div class="sheet" aria-hidden="true"><picture><source type="image/avif" srcset="../assets/art/paper.avif"><img src="../assets/art/paper.webp" width="900" height="1129" alt=""></picture><span class="up u0"><picture><source type="image/avif" srcset="../assets/art/word0.avif"><img src="../assets/art/word0.webp" width="900" height="1129" alt=""></picture></span><span class="up u1"><picture><source type="image/avif" srcset="../assets/art/word1.avif"><img src="../assets/art/word1.webp" width="900" height="1129" alt=""></picture></span><span class="up u2"><picture><source type="image/avif" srcset="../assets/art/word2.avif"><img src="../assets/art/word2.webp" width="900" height="1129" alt=""></picture></span></div>
+        <div class="phone"><picture><source type="image/avif" srcset="../assets/screens/hero-440.avif 440w, ../assets/screens/hero-720.avif 720w" sizes="(min-width:900px) 380px, 60vw"><img src="../assets/screens/hero-440.webp" srcset="../assets/screens/hero-440.webp 440w, ../assets/screens/hero-720.webp 720w" sizes="(min-width:900px) 380px, 60vw" width="720" height="1450" alt="Ein gescanntes Rezept in DocLab mit der ausgewählten Zeile 250 g flour und ihrem Text darunter" fetchpriority="high"></picture></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools" id="tools" aria-labelledby="h-tools">
+    <div class="way" aria-hidden="true"><span class="w b" style="--x:12;--y:-10px;--h:60px;--r:-5deg;--a:2.542" data-d="0.12"><picture><source type="image/avif" srcset="../assets/art/pill0.avif"><img src="../assets/art/pill0.webp" width="483" height="190" alt="" loading="lazy" decoding="async"></picture></span><span class="w " style="--x:43;--y:6px;--h:60px;--r:-2deg;--a:1.789" data-d="0.13"><picture><source type="image/avif" srcset="../assets/art/pill7.avif"><img src="../assets/art/pill7.webp" width="340" height="190" alt="" loading="lazy" decoding="async"></picture></span><span class="w l" style="--x:82;--y:12px;--h:46px;--r:3deg;--a:3.516" data-d="0.05"><picture><source type="image/avif" srcset="../assets/art/pill8.avif"><img src="../assets/art/pill8.webp" width="668" height="190" alt="" loading="lazy" decoding="async"></picture></span></div>
+    <div class="box">
+      <div class="head">
+        <h2 id="h-tools">Vom Kassenbon bis zum ganzen Buch</h2>
+      </div>
+    </div>
+    <div class="kit" id="kit">
+      <div class="box">
+      <ol aria-label="Was du öffnen und machen kannst">
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M8 4v2M6 6c0 4 3 7 6 8M10 6c-1 3-3 6-6 8M13 20l4-9 4 9M14.500 17h5"/></svg><span>Übersetzen</span></h3>
+          <div class="more">
+            <p data-name="Übersetzen">Übersetzt eine Seite in 33 Sprachen.</p>
+            <div class="shot" style="--at:0%"><picture><source type="image/avif" srcset="../assets/screens/tool-translate-440.avif 440w, ../assets/screens/tool-translate-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-translate-440.webp" srcset="../assets/screens/tool-translate-440.webp 440w, ../assets/screens/tool-translate-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="Eine deutsche Einladung mit der englischen Übersetzung unter jedem Absatz" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h4"/></svg><span>PDF</span></h3>
+          <div class="more">
+            <p data-name="PDF">Liest gescannte PDFs. Ein PDF mit Text öffnet sich sofort.</p>
+            <div class="shot" style="--at:0%"><picture><source type="image/avif" srcset="../assets/screens/tool-pdf-440.avif 440w, ../assets/screens/tool-pdf-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-pdf-440.webp" srcset="../assets/screens/tool-pdf-440.webp 440w, ../assets/screens/tool-pdf-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="Ein Jahresbericht mit 48 Seiten, Texte und Tabelle sind umrahmt" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 15c2-6 4-10 5-9s-2 9-1 9 2-4 3-4 0 4 1 4 2-3 3-3 0 3 4 2"/></svg><span>Unterschreiben</span></h3>
+          <div class="more">
+            <p data-name="Unterschreiben">Setzt deine Unterschrift dorthin, wo du sie brauchst.</p>
+            <div class="shot" style="--at:65%"><picture><source type="image/avif" srcset="../assets/screens/tool-sign-440.avif 440w, ../assets/screens/tool-sign-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-sign-440.webp" srcset="../assets/screens/tool-sign-440.webp 440w, ../assets/screens/tool-sign-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="Mietvertrag mit einer blauen Unterschrift unter dem Text" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4zM8 9h8M8 12h5"/></svg><span>Comic</span></h3>
+          <div class="more">
+            <p data-name="Comic">Liest die Sprechblase, auf die du tippst.</p>
+            <div class="shot" style="--at:100%"><picture><source type="image/avif" srcset="../assets/screens/tool-comic-440.avif 440w, ../assets/screens/tool-comic-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-comic-440.webp" srcset="../assets/screens/tool-comic-440.webp 440w, ../assets/screens/tool-comic-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="Comicseite mit einer markierten Sprechblase und ihrem Text darunter" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/></svg><span>Papier</span></h3>
+          <div class="more">
+            <p data-name="Papier">Macht aus deinen Scans ein sauberes Dokument.</p>
+            <div class="shot" style="--at:0%"><picture><source type="image/avif" srcset="../assets/screens/tool-paper-440.avif 440w, ../assets/screens/tool-paper-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-paper-440.webp" srcset="../assets/screens/tool-paper-440.webp 440w, ../assets/screens/tool-paper-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="Ein gescannter Bericht, Seite 1 von 3, Texte, Tabelle und Formel sind umrahmt" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 6-.6 8 1 2-1.600 5-2 8-1v13c-3-1-6-.6-8 1-2-1.600-5-2-8-1zM12 6v13"/></svg><span>E-Book</span></h3>
+          <div class="more">
+            <p data-name="E-Book">Öffnet EPUB, MOBI, AZW3 und FB2.</p>
+            <div class="shot" style="--at:0%"><picture><source type="image/avif" srcset="../assets/screens/tool-book-440.avif 440w, ../assets/screens/tool-book-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-book-440.webp" srcset="../assets/screens/tool-book-440.webp 440w, ../assets/screens/tool-book-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="Ein Kapitel aus The Time Machine im Buchleser" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13zM15.500 15.500L20 20"/></svg><span>Suchen</span></h3>
+          <div class="more">
+            <p data-name="Suchen">Findet ein Wort in allen Dokumenten, auch in Scans.</p>
+            <div class="shot" style="--at:0%"><picture><source type="image/avif" srcset="../assets/screens/tool-search-440.avif 440w, ../assets/screens/tool-search-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-search-440.webp" srcset="../assets/screens/tool-search-440.webp 440w, ../assets/screens/tool-search-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="Suche nach dem Wort Birkental mit Treffern in einer Karte, einem Vertrag und einer Rechnung" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 18h9M4 10h16v4H4z"/></svg><span>Schwärzen</span></h3>
+          <div class="more">
+            <p data-name="Schwärzen">Schneidet Privates aus einer Kopie heraus.</p>
+            <div class="shot" style="--at:65%"><picture><source type="image/avif" srcset="../assets/screens/tool-black-440.avif 440w, ../assets/screens/tool-black-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-black-440.webp" srcset="../assets/screens/tool-black-440.webp 440w, ../assets/screens/tool-black-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="Mietvertrag mit geschwärzter Kontonummer und geschwärzten E-Mail-Adressen" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM8 5v14M16 5v14M4 9.700h4M4 14.300h4M16 9.700h4M16 14.300h4"/></svg><span>Video</span></h3>
+          <div class="more">
+            <p data-name="Video">Findet die Folien in einem Vortrag und behält sie als Seiten.</p>
+            <div class="shot" style="--at:0%"><picture><source type="image/avif" srcset="../assets/screens/tool-video-440.avif 440w, ../assets/screens/tool-video-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-video-440.webp" srcset="../assets/screens/tool-video-440.webp 440w, ../assets/screens/tool-video-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="Vier Folien über den Mond, gefunden in einem Video" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-2.5h6L17 7h3v12H4zM12 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></svg><span>Foto</span></h3>
+          <div class="more">
+            <p data-name="Foto">Findet eine Seite im Foto und zieht sie gerade.</p>
+            <div class="shot" style="--at:38%"><picture><source type="image/avif" srcset="../assets/screens/tool-photo-440.avif 440w, ../assets/screens/tool-photo-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-photo-440.webp" srcset="../assets/screens/tool-photo-440.webp 440w, ../assets/screens/tool-photo-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="Foto einer Seite auf einem Tisch, die vier Ecken sind markiert" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM7.500 9.500a1.800 1.800 0 1 1 0 3.600 1.800 1.800 0 0 1 0-3.600zM13 10h5M13 14h4"/></svg><span>Karte</span></h3>
+          <div class="more">
+            <p data-name="Karte">Bringt beide Seiten in echter Größe auf ein Blatt.</p>
+            <div class="shot" style="--at:54%"><picture><source type="image/avif" srcset="../assets/screens/tool-card-440.avif 440w, ../assets/screens/tool-card-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-card-440.webp" srcset="../assets/screens/tool-card-440.webp 440w, ../assets/screens/tool-card-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="Vorder- und Rückseite einer Bibliothekskarte auf einem Blatt" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/></svg><span>Exportieren</span></h3>
+          <div class="more">
+            <p data-name="Exportieren">Sichert als PDF, Word, Tabelle oder reinen Text.</p>
+            <div class="shot" style="--at:100%"><picture><source type="image/avif" srcset="../assets/screens/tool-export-440.avif 440w, ../assets/screens/tool-export-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-export-440.webp" srcset="../assets/screens/tool-export-440.webp 440w, ../assets/screens/tool-export-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="Exportfenster mit PDF, Word, Text, Tabellen und Bildern" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v5H4zM6 9v11h12V9M9.500 13h5"/></svg><span>Sicherung</span></h3>
+          <div class="more">
+            <p data-name="Sicherung">Packt alle Dokumente in eine Datei mit Passwort.</p>
+            <div class="shot" style="--at:96%"><picture><source type="image/avif" srcset="../assets/screens/tool-backup-440.avif 440w, ../assets/screens/tool-backup-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-backup-440.webp" srcset="../assets/screens/tool-backup-440.webp 440w, ../assets/screens/tool-backup-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="Fenster „Alles sichern“ mit zehn Dokumenten, ihrer Größe und einem Feld für das Passwort" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+      </ol>
+      <p class="count" aria-hidden="true" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="line" aria-labelledby="h-all">
+    <div class="way" aria-hidden="true"><span class="w " style="--x:17;--y:-6px;--h:58px;--r:-4deg;--a:2.042" data-d="0.12"><picture><source type="image/avif" srcset="../assets/art/pill10.avif"><img src="../assets/art/pill10.webp" width="388" height="190" alt="" loading="lazy" decoding="async"></picture></span><span class="w l" style="--x:47;--y:14px;--h:44px;--r:2deg;--a:2.889" data-d="0.05"><picture><source type="image/avif" srcset="../assets/art/pill1.avif"><img src="../assets/art/pill1.webp" width="549" height="190" alt="" loading="lazy" decoding="async"></picture></span><span class="w " style="--x:80;--y:4px;--h:52px;--r:4deg;--a:2.058" data-d="0.08"><picture><source type="image/avif" srcset="../assets/art/pill11.avif"><img src="../assets/art/pill11.webp" width="391" height="190" alt="" loading="lazy" decoding="async"></picture></span></div>
+    <div class="box">
+      <div class="ruler"><h2 id="h-all">Was DocLab kann</h2><b><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg> macht die KI</b></div>
+      <div class="parts">
+          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/></svg>Scannen</h3><ul><li>Mehrere Seiten in einem Zug</li><li>Schiefes Foto gerade ziehen</li><li>Sauber, grau oder schwarz-weiß</li><li>Seiten sortieren, drehen und löschen</li></ul></div>
+          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h4"/></svg>Lesen</h3><ul><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Text in 51 Sprachen</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Tabellen</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Formeln und Code</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Sprechblasen</li><li>Ein Wort von Hand korrigieren</li><li>In VoiceLab anhören</li></ul></div>
+          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M8 4v2M6 6c0 4 3 7 6 8M10 6c-1 3-3 6-6 8M13 20l4-9 4 9M14.500 17h5"/></svg>Übersetzen</h3><ul><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Zwischen 33 Sprachen</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Eine Seite oder alle</li><li>Original und Übersetzung zusammen</li></ul></div>
+          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13zM15.500 15.500L20 20"/></svg>Finden</h3><ul><li>Alle Dokumente durchsuchen</li><li>Ordner</li><li>Dokumente zusammenfügen</li><li>Markierungen, Notizen und Lesezeichen</li></ul></div>
+          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 15c2-6 4-10 5-9s-2 9-1 9 2-4 3-4 0 4 1 4 2-3 3-3 0 3 4 2"/></svg>Unterschreiben und schwärzen</h3><ul><li>Mit dem Finger unterschreiben</li><li>Unterschrift aus einem Foto</li><li>Datum, Text und Häkchen</li><li>Kontonummern und E-Mails finden</li><li>Schwärzen, worauf du tippst</li></ul></div>
+          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/></svg>Sichern</h3><ul><li>PDF mit durchsuchbarem Text</li><li>Word mit bearbeitbaren Formeln</li><li>Tabellen als CSV</li><li>Text oder Markdown</li><li>Seiten als Bilder</li><li>Drucken</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="core" id="page" aria-labelledby="h-page">
+    <div class="way" aria-hidden="true"><span class="w " style="--x:13;--y:2px;--h:62px;--r:-4deg;--a:1.853" data-d="0.12"><picture><source type="image/avif" srcset="../assets/art/pill4.avif"><img src="../assets/art/pill4.webp" width="352" height="190" alt="" loading="lazy" decoding="async"></picture></span><span class="w l" style="--x:33;--y:16px;--h:44px;--r:3deg;--a:1.889" data-d="0.05"><picture><source type="image/avif" srcset="../assets/art/pill5.avif"><img src="../assets/art/pill5.webp" width="359" height="190" alt="" loading="lazy" decoding="async"></picture></span><span class="w " style="--x:84;--y:-8px;--h:54px;--r:4deg;--a:1.737" data-d="0.09"><picture><source type="image/avif" srcset="../assets/art/pill6.avif"><img src="../assets/art/pill6.webp" width="330" height="190" alt="" loading="lazy" decoding="async"></picture></span></div>
+    <div class="box">
+      <div class="head">
+        <h2 id="h-page">Tippe auf einen Teil der Seite</h2>
+        <p class="lead">DocLab findet Text, Tabellen und Formeln.</p>
+      </div>
+      <ul class="hang" aria-label="Was du aus einer Seite holen kannst">
+        <li><div class="shot"><picture><source type="image/avif" srcset="../assets/screens/text-440.avif 440w, ../assets/screens/text-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="../assets/screens/text-440.webp" srcset="../assets/screens/text-440.webp 440w, ../assets/screens/text-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="836" alt="Mietvertrag mit einem ausgewählten Absatz und darunter dessen Text" loading="lazy" decoding="async"></picture></div>
+          <h3>Text kopieren</h3><p>Oder korrigieren und übersetzen.</p></li>
+        <li><div class="shot"><picture><source type="image/avif" srcset="../assets/screens/table-440.avif 440w, ../assets/screens/table-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="../assets/screens/table-440.webp" srcset="../assets/screens/table-440.webp 440w, ../assets/screens/table-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="836" alt="Stromrechnung mit ausgewählter Tabelle und ihren Zellen darunter" loading="lazy" decoding="async"></picture></div>
+          <h3>Tabelle mitnehmen</h3><p>Zellen kopieren oder als CSV sichern.</p></li>
+        <li><div class="shot"><picture><source type="image/avif" srcset="../assets/screens/formula-440.avif 440w, ../assets/screens/formula-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="../assets/screens/formula-440.webp" srcset="../assets/screens/formula-440.webp 440w, ../assets/screens/formula-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="836" alt="Arbeitsblatt, die Formel eines Pendels ist ausgewählt und gelesen" loading="lazy" decoding="async"></picture></div>
+          <h3>Formel behalten</h3><p>Kopieren oder korrigieren.</p></li>
+        <li><div class="shot"><picture><source type="image/avif" srcset="../assets/screens/word-440.avif 440w, ../assets/screens/word-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="../assets/screens/word-440.webp" srcset="../assets/screens/word-440.webp 440w, ../assets/screens/word-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="836" alt="Fenster „Als Word sichern“ mit den Schaltern Bilder und Bearbeitbare Formeln über einem Arbeitsblatt" loading="lazy" decoding="async"></picture></div>
+          <h3>Ganze Seite mitnehmen</h3><p>Als Word sichern, mit Tabellen und Bildern.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="facts" id="private" aria-labelledby="h-private">
+    <div class="way" aria-hidden="true"><span class="w " style="--x:19;--y:-4px;--h:56px;--r:-3deg;--a:2.900" data-d="0.11"><picture><source type="image/avif" srcset="../assets/art/pill9.avif"><img src="../assets/art/pill9.webp" width="551" height="190" alt="" loading="lazy" decoding="async"></picture></span><span class="w l" style="--x:50;--y:16px;--h:44px;--r:3deg;--a:1.789" data-d="0.05"><picture><source type="image/avif" srcset="../assets/art/pill13.avif"><img src="../assets/art/pill13.webp" width="340" height="190" alt="" loading="lazy" decoding="async"></picture></span><span class="w " style="--x:82;--y:2px;--h:54px;--r:4deg;--a:1.653" data-d="0.08"><picture><source type="image/avif" srcset="../assets/art/pill12.avif"><img src="../assets/art/pill12.webp" width="314" height="190" alt="" loading="lazy" decoding="async"></picture></span></div>
+    <div class="box">
+      <div class="safe" aria-hidden="true"><picture><source type="image/avif" srcset="../assets/art/safe.avif"><img src="../assets/art/safe.webp" width="1040" height="1179" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="stay">
+        <h2 id="h-private">Deine Dokumente bleiben auf deinem Handy</h2>
+        <p>DocLab liest sie auf dem Gerät. Deine Seiten, Texte und Unterschriften werden nicht hochgeladen.</p>
+        <p class="fine">Online geht DocLab nur für Modell-Downloads, Käufe, Werbung sowie Nutzungs- und Absturzberichte. Nutzungs- und Absturzberichte kannst du ausschalten. Der Scanner von Google unter Android meldet Google sein Tempo und seine Nutzung. <a href="../privacy-policy.html?lang=de">Datenschutzerklärung</a></p>
+      <dl>
+        <div><dt>Schon dabei</dt><dd>Text lesen in 47 Sprachen</dd></div>
+        <div><dt>Zum Laden</dt><dd>4 weitere Sprachen, Tabellen, Formeln, Übersetzung</dd></div>
+        <div><dt>Schutz</dt><dd>App-Sperre und eine Sicherungsdatei mit deinem Passwort</dd></div>
+        <div><dt>App-Sprache</dt><dd lang="en">English, <span lang="de">Deutsch</span>, <span lang="es">Español</span>, <span lang="tr">Türkçe</span>, <span lang="vi">Tiếng Việt</span>, <span lang="ko">한국어</span>, <span lang="zh">中文</span></dd></div>
+      </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="plans" id="pro" aria-labelledby="h-plans">
+    <div class="box">
+      <h2 id="h-plans">Alle Tools in Free, keine Limits mit Pro</h2>
+      <table role="table">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader"><span class="vh">Was du bekommst</span></th><th scope="col" role="columnheader">Free</th><th scope="col" role="columnheader">Pro</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Tools</th><td role="cell">Alle</td><td role="cell">Alle</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Gelesene Seiten im Monat</th><td role="cell">60</td><td role="cell">Kein Limit</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Seiten in einem Zug</th><td role="cell">10</td><td role="cell">Kein Limit</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Übersetzte Seiten im Monat</th><td role="cell">20</td><td role="cell">Kein Limit</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Werbung</th><td role="cell">In der Dokumentenliste</td><td role="cell">Keine</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="get" id="get" aria-labelledby="h-get">
+    <div class="way" aria-hidden="true"><span class="w " style="--x:17;--y:-4px;--h:58px;--r:-4deg;--a:2.147" data-d="0.12"><picture><source type="image/avif" srcset="../assets/art/pill3.avif"><img src="../assets/art/pill3.webp" width="408" height="190" alt="" loading="lazy" decoding="async"></picture></span><span class="w l" style="--x:38;--y:18px;--h:42px;--r:3deg;--a:1.889" data-d="0.05"><picture><source type="image/avif" srcset="../assets/art/pill5.avif"><img src="../assets/art/pill5.webp" width="359" height="190" alt="" loading="lazy" decoding="async"></picture></span><span class="w l" style="--x:63;--y:12px;--h:46px;--r:-3deg;--a:1.737" data-d="0.07"><picture><source type="image/avif" srcset="../assets/art/pill6.avif"><img src="../assets/art/pill6.webp" width="330" height="190" alt="" loading="lazy" decoding="async"></picture></span><span class="w " style="--x:83;--y:-6px;--h:60px;--r:4deg;--a:1.668" data-d="0.1"><picture><source type="image/avif" srcset="../assets/art/pill2.avif"><img src="../assets/art/pill2.webp" width="317" height="190" alt="" loading="lazy" decoding="async"></picture></span></div>
+    <div class="box">
+      <img class="icon" src="../assets/icon/icon.svg" width="112" height="112" alt="">
+      <h2 id="h-get">Scanne deine erste Seite mit DocLab</h2>
+      <p class="soon">Bald im App Store und bei Google Play</p>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="box">
+    <span>DocLab von XDcobra</span>
+    <a href="../../voicelab/">VoiceLab, unsere Audio-App</a>
+    <a href="../privacy-policy.html?lang=de">Datenschutzerklärung</a>
+    <a href="../terms-of-use.html?lang=de">Nutzungsbedingungen</a>
+    <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+  </div>
+</footer>
+<script>
+(function(){
+  var d=document,root=d.documentElement;
+  addEventListener('scroll',function(){root.classList.toggle('moved',scrollY>8)},{passive:true});
+
+  /* what it opens and does: list beside its screen where there is room */
+  var kit=d.querySelector('.kit'),rows=[].slice.call(kit.querySelectorAll('li')),wide=matchMedia('(min-width:900px)');
+  function pick(n,byKey){
+    kit.classList.toggle('key',!!byKey);
+    rows.forEach(function(r,i){r.classList.toggle('on',i===n);var b=r.querySelector('button');if(b)b.setAttribute('aria-pressed',String(i===n))});
+  }
+  function shape(){
+    rows.forEach(function(r,i){
+      var h=r.querySelector('h3'),b=h.querySelector('button');
+      if(wide.matches&&!b){b=d.createElement('button');b.type='button';while(h.firstChild)b.appendChild(h.firstChild);h.appendChild(b);
+        b.addEventListener('click',function(e){pick(i,e.detail===0)});
+        b.addEventListener('keydown',function(e){var k={ArrowDown:1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();var n=(i+k+rows.length)%rows.length;pick(n,true);rows[n].querySelector('button').focus()});}
+      if(!wide.matches&&b){while(b.firstChild)h.appendChild(b.firstChild);b.remove()}
+    });
+    var on=rows.findIndex(function(r){return r.classList.contains('on')});pick(on<0?0:on,true);
+  }
+  shape();wide.addEventListener('change',shape);
+
+  /* thirteen screens lie behind one another right below the first view: the first is there early,
+     the others and the row further down are fetched when somebody scrolls or reaches for the list */
+  var held=[].slice.call(d.querySelectorAll('.kit li:nth-child(n+2) source,.kit li:nth-child(n+2) img,.hang source,.hang img')),wake=['scroll','pointerover','focusin','touchstart'];
+  held.forEach(function(e){e.dataset.set=e.srcset;e.removeAttribute('srcset');if(e.src){e.dataset.src=e.src;e.removeAttribute('src')}});
+  function fetchAll(){wake.forEach(function(t){(t==='scroll'?window:kit).removeEventListener(t,fetchAll)});
+    held.forEach(function(e){e.srcset=e.dataset.set;if(e.dataset.src)e.src=e.dataset.src})}
+  wake.forEach(function(t){(t==='scroll'?window:kit).addEventListener(t,fetchAll,{passive:true})});if(scrollY>0)fetchAll();
+  /* a tall window shows the list without scrolling */
+  var seen=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){seen.disconnect();fetchAll()}});seen.observe(kit);
+
+  /* how far the row goes, where it is swiped */
+  var ol=kit.querySelector('ol'),count=kit.querySelector('.count');
+  function tell(){var x=ol.scrollLeft+ol.clientWidth/2,n=0;if(ol.scrollLeft<8)n=0;else if(ol.scrollLeft+ol.clientWidth>ol.scrollWidth-8)n=rows.length-1;
+    else rows.forEach(function(r,i){if(r.offsetLeft-ol.offsetLeft<=x)n=i});count.textContent="{current} von {total}".replace('{current}',n+1).replace('{total}',rows.length)}
+  count.hidden=false;tell();ol.addEventListener('scroll',tell,{passive:true});
+
+  /* rows that scroll sideways can be reached with the keyboard */
+  var side=[].slice.call(d.querySelectorAll('.hang,.kit ol'));
+  function reach(){side.forEach(function(s){if(getComputedStyle(s).overflowX==='auto'&&s.scrollWidth>s.clientWidth+2)s.tabIndex=0;else s.removeAttribute('tabindex')})}
+  reach();addEventListener('resize',reach);
+
+  /* The words on their way down. Each drifts a little against the page while it is scrolled,
+     the higher ones more. Only words near the window move, and everything rests with the page. */
+  var still=matchMedia('(prefers-reduced-motion: reduce)'),W=[].slice.call(d.querySelectorAll('.w')).map(function(e){return{e:e,d:+e.dataset.d,r:getComputedStyle(e).getPropertyValue('--r'),y:0,p:0,near:false}}),raf=0;
+  function place(){var s=scrollY,m=innerHeight/2;W.forEach(function(w){w.p=w.e.parentNode.getBoundingClientRect().top+s-m})}
+  function step(){
+    raf=0;var more=false,s=scrollY;
+    W.forEach(function(w){if(!w.near)return;
+      var to=Math.max(-26,Math.min(26,(w.p-s)*w.d*-.5)),n=w.y+(to-w.y)*.16;if(Math.abs(to-n)<.1)n=to;else more=true;
+      if(n!==w.y){w.y=n;w.e.style.transform='translate(-50%,calc(-50% + '+n.toFixed(2)+'px)) rotate('+w.r+')'}});
+    if(more)go();
+  }
+  function go(){if(!raf&&!still.matches&&!d.hidden)raf=requestAnimationFrame(step)}
+  var see=new IntersectionObserver(function(es){es.forEach(function(x){W.forEach(function(w){if(w.e===x.target)w.near=x.isIntersecting})});go()},{rootMargin:'200px 0px'});
+  place();W.forEach(function(w){see.observe(w.e)});
+  addEventListener('scroll',go,{passive:true});
+  new ResizeObserver(function(){place();go()}).observe(d.body);
+  still.addEventListener('change',function(){if(still.matches)W.forEach(function(w){w.y=0;w.e.style.transform=''});else go()});
+})();
+</script>
+</body>
+</html>

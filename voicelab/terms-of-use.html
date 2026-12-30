@@ -70,14 +70,24 @@ dt{font-weight:700}
 @media (hover:hover) and (pointer:fine){.bar .other:hover{text-decoration:underline}.text a:hover,.foot a:hover{text-decoration-thickness:2px}}
 @media print{.bar,.foot,.skip{display:none}html,body,.top{background:#fff;color:#000}.date{color:#000}section{break-inside:avoid;grid-template-columns:1fr}section h2{position:static}}
 
-.pick{position:relative;display:flex;align-items:center;margin-left:auto}
-.pick select{appearance:none;-webkit-appearance:none;font:inherit;font-weight:550;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:10px;min-height:44px;padding:6px 38px 6px 14px;max-width:100%;cursor:pointer}
-.pick option{color:#111;background:#fff}
-.pick svg{position:absolute;right:13px;pointer-events:none}
-html:not([data-lang]) .pick{display:none}
+.languages{position:relative;max-width:100%;font-weight:550}
+.languages summary{display:flex;align-items:center;gap:10px;padding:6px 13px;min-height:44px;border:1.5px solid currentColor;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}
+.languages svg{flex:none;margin-left:auto}
+.languages .flag{flex:none;width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0003;object-fit:cover}
+.languages[open] svg{transform:rotate(180deg)}
+.languages div{position:absolute;z-index:2;right:0;top:calc(100% + 4px);min-width:100%;width:max-content;max-width:calc(100vw - 32px);max-height:60dvh;overflow:auto;border-radius:10px;background:#fff;color:#112219;box-shadow:0 6px 24px #0005}
+.languages a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;text-decoration:none}
+.languages a[aria-current],.languages a:hover{background:#e7eee9;font-weight:700}
+.languages a:focus-visible{outline:3px solid #1359ad;outline-offset:-4px}
+.languages summary:focus-visible,.suggestion :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.languages summary:hover{background:#ffffff19}
+.languages{margin-left:auto}
+.languages summary{white-space:nowrap}
+.languages summary .now{display:flex;align-items:center;gap:10px}
+html:not([data-lang]) .languages{display:none}
 section h2,.text,h1{overflow-wrap:break-word}
 @media (max-width:620px){.bar .other{display:none!important}}
-@media (hover:hover) and (pointer:fine){.pick select:hover{background:rgba(255,255,255,.14)}}
 html[data-lang=en] [data-l]:not([data-l=en]){display:none!important}
 html[data-lang=de] [data-l]:not([data-l=de]){display:none!important}
 html[data-lang=es] [data-l]:not([data-l=es]){display:none!important}
@@ -88,20 +98,30 @@ html[data-lang=zh] [data-l]:not([data-l=zh]){display:none!important}
 </style>
 <script>
 // ?lang=de first, then the languages of the browser, then English
-var titles={"en": "VoiceLab - Terms of Use", "de": "VoiceLab - Nutzungsbedingungen"},picks={"en": "Language", "de": "Sprache"},root=document.documentElement;
-function show(l){root.lang=l;root.dataset.lang=l;document.title=titles[l];var s=document.getElementById('lang');if(s){s.value=l;s.setAttribute('aria-label',picks[l])}}
+var titles={"en": "VoiceLab - Terms of Use", "de": "VoiceLab - Nutzungsbedingungen", "es": "VoiceLab - Condiciones de uso", "tr": "VoiceLab - Kullanım Koşulları", "vi": "VoiceLab - Điều khoản sử dụng", "ko": "VoiceLab - 이용약관", "zh": "VoiceLab - 使用条款"},picks={"en": "Language", "de": "Sprache", "es": "Idioma", "tr": "Dil", "vi": "Ngôn ngữ", "ko": "언어", "zh": "语言"},root=document.documentElement;
+function show(l){root.lang=l;root.dataset.lang=l;document.title=titles[l];var s=document.querySelector('.languages summary');if(s){s.setAttribute('aria-label',picks[l]+' · '+s.querySelector('[lang='+l+']').textContent);[].forEach.call(document.querySelectorAll('.languages a'),function(a){if(a.lang===l)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}}
 show([new URLSearchParams(location.search).get('lang')].concat(navigator.languages||[navigator.language]).map(function(x){return String(x||'').toLowerCase().split(/[-_]/)[0]}).filter(function(x){return titles.hasOwnProperty(x)})[0]||'en');
 </script>
 </head>
 <body>
 <a class="skip" href="#main" lang="en" data-l="en">Skip to the text</a>
 <a class="skip" href="#main" lang="de" data-l="de">Zum Text springen</a>
+<a class="skip" href="#main" lang="es" data-l="es">Ir al texto</a>
+<a class="skip" href="#main" lang="tr" data-l="tr">Metne geç</a>
+<a class="skip" href="#main" lang="vi" data-l="vi">Chuyển đến nội dung</a>
+<a class="skip" href="#main" lang="ko" data-l="ko">본문으로 건너뛰기</a>
+<a class="skip" href="#main" lang="zh" data-l="zh">跳到正文</a>
 <header class="bar">
 <div class="box">
 <a class="brand" href="./"><img src="assets/icon/icon.svg" width="34" height="34" alt="">VoiceLab</a>
-<div class="pick"><select id="lang" autocomplete="off"><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option></select><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></div>
+<details class="languages"><summary><span class="now" lang="en" data-l="en"><img class="flag" src="assets/flags/us.svg" width="24" height="18" alt="">English</span><span class="now" lang="de" data-l="de"><img class="flag" src="assets/flags/de.svg" width="24" height="18" alt="">Deutsch</span><span class="now" lang="es" data-l="es"><img class="flag" src="assets/flags/es.webp" width="24" height="18" alt="">Español</span><span class="now" lang="tr" data-l="tr"><img class="flag" src="assets/flags/tr.svg" width="24" height="18" alt="">Türkçe</span><span class="now" lang="vi" data-l="vi"><img class="flag" src="assets/flags/vn.svg" width="24" height="18" alt="">Tiếng Việt</span><span class="now" lang="ko" data-l="ko"><img class="flag" src="assets/flags/kr.svg" width="24" height="18" alt="">한국어</span><span class="now" lang="zh" data-l="zh"><img class="flag" src="assets/flags/cn.svg" width="24" height="18" alt="">中文</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary><div><a href="?lang=en" lang="en"><img class="flag" src="assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="?lang=de" lang="de"><img class="flag" src="assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="?lang=es" lang="es"><img class="flag" src="assets/flags/es.webp" width="24" height="18" alt="">Español</a><a href="?lang=tr" lang="tr"><img class="flag" src="assets/flags/tr.svg" width="24" height="18" alt="">Türkçe</a><a href="?lang=vi" lang="vi"><img class="flag" src="assets/flags/vn.svg" width="24" height="18" alt="">Tiếng Việt</a><a href="?lang=ko" lang="ko"><img class="flag" src="assets/flags/kr.svg" width="24" height="18" alt="">한국어</a><a href="?lang=zh" lang="zh"><img class="flag" src="assets/flags/cn.svg" width="24" height="18" alt="">中文</a></div></details>
 <a class="other" href="privacy-policy.html?lang=en" lang="en" data-l="en">Privacy policy</a>
 <a class="other" href="privacy-policy.html?lang=de" lang="de" data-l="de">Datenschutzerklärung</a>
+<a class="other" href="privacy-policy.html?lang=es" lang="es" data-l="es">Política de privacidad</a>
+<a class="other" href="privacy-policy.html?lang=tr" lang="tr" data-l="tr">Gizlilik politikası</a>
+<a class="other" href="privacy-policy.html?lang=vi" lang="vi" data-l="vi">Chính sách quyền riêng tư</a>
+<a class="other" href="privacy-policy.html?lang=ko" lang="ko" data-l="ko">개인정보 처리방침</a>
+<a class="other" href="privacy-policy.html?lang=zh" lang="zh" data-l="zh">隐私政策</a>
 </div>
 </header>
 <main id="main">
@@ -323,6 +343,551 @@ E-Mail: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
 </section>
 </div>
 </article>
+<article lang="es" data-l="es">
+<div class="top">
+<div class="box">
+<h1>Condiciones de uso de VoiceLab</h1>
+<p class="date">Última actualización: 30 de diciembre de 2026</p>
+<ul class="short" aria-label="En resumen">
+<li>Lo que haces con VoiceLab te pertenece.</li>
+<li>Clona una voz solo si es tuya o si su titular ha dado su consentimiento.</li>
+<li>Las suscripciones se renuevan hasta que las canceles en la tienda. «De por vida» se paga una sola vez.</li>
+<li>Tus derechos legales como consumidor se aplican siempre.</li>
+</ul>
+</div>
+</div>
+<div class="box parts">
+<section id="es-contract">
+<h2>Entre quiénes se aplican estas condiciones</h2>
+<div class="text">
+<p>Estas condiciones se aplican entre tú y el proveedor de VoiceLab, que en las tiendas se llama «Voice Lab: STT, TTS &amp; More»:</p>
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, Alemania<br>
+Correo: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+<p>También se aplican las reglas de la tienda de la que obtuviste VoiceLab: el <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">CLUF estándar de Apple</a> para la App Store y las <a href="https://play.google.com/about/play-terms/">condiciones de Google Play</a> para Google Play. Nosotros somos responsables de VoiceLab, no Apple ni Google. Si sus reglas y estas condiciones difieren, entre tú y nosotros se aplican estas condiciones.</p>
+</div>
+</section>
+<section id="es-use">
+<h2>Usar VoiceLab</h2>
+<div class="text">
+<p>Puedes instalar y usar VoiceLab en dispositivos que te pertenezcan o que controles. No puedes copiar, modificar ni vender la app, ni aplicarle ingeniería inversa, salvo que la ley o una licencia de código abierto lo permita.</p>
+<p>Lo que VoiceLab puede hacer depende de tu dispositivo, de los modelos de IA que cargues y de tu plan. No podemos prometer que funcionen todos los archivos, dispositivos y modelos.</p>
+</div>
+</section>
+<section id="es-content">
+<h2>Tus contenidos</h2>
+<div class="text">
+<p>Tus grabaciones, vídeos, textos y resultados te pertenecen, en la medida en que la ley te dé derechos sobre ellos. No obtenemos derechos sobre ellos y no podemos verlos. La <a href="privacy-policy.html?lang=es">política de privacidad</a> explica qué se envía y por qué.</p>
+<p>Graba, edita, traduce o comparte solo aquello que te esté permitido. Pide permiso antes de grabar a otras personas, y no uses VoiceLab para incumplir la ley.</p>
+<p>Tus proyectos y resultados se guardan solo en tu dispositivo. Las copias de seguridad de tu dispositivo no incluyen los proyectos y, en Android, tampoco los resultados. Exporta lo que te importe y guarda una copia. No podemos recuperarlo.</p>
+</div>
+</section>
+<section id="es-voices">
+<h2>Voces clonadas y voces de IA</h2>
+<div class="text">
+<ul>
+<li><strong>Permiso:</strong> clona una voz solo si es tuya o si su titular ha dado su consentimiento.</li>
+<li><strong>Sin engaño:</strong> no uses VoiceLab para hacerte pasar por otra persona, para cometer fraude ni para deepfakes engañosos.</li>
+<li><strong>Transparencia:</strong> cuando publiques una voz de IA, indica que lo es allí donde la ley lo exija.</li>
+</ul>
+</div>
+</section>
+<section id="es-results">
+<h2>Revisa los resultados</h2>
+<div class="text">
+<p>La IA se equivoca. Una transcripción puede omitir palabras, una traducción puede cambiar el sentido, y un hablante puede confundirse con otro. Revisa el resultado antes de fiarte de él o de publicarlo.</p>
+</div>
+</section>
+<section id="es-pro">
+<h2>Free y Pro</h2>
+<div class="text">
+<p>La versión gratuita limita cuánto audio y texto puedes usar de una vez, cada mes y en un proyecto del editor. La app muestra lo que te queda. Podemos cambiar estos límites si cambian de forma considerable nuestros costes o los ingresos por anuncios. Antes de reducirlos, te avisamos en la app. Pro quita estos límites, los anuncios y la marca «Made with VoiceLab» en los vídeos, y añade más formatos y funciones. La app los enumera antes de la compra.</p>
+<dl>
+<div><dt>Planes</dt><dd>Una suscripción mensual o una compra única llamada «De por vida». La app muestra el precio y el periodo antes de la compra, y cuánto dura un precio introductorio.</dd></div>
+<div><dt>Renovación</dt><dd>Las suscripciones se renuevan por el mismo periodo hasta que canceles. «De por vida» se paga una sola vez y no tiene fecha de finalización.</dd></div>
+<div><dt>Cancelación</dt><dd>En tu cuenta de Apple, al menos 24 horas antes de la siguiente renovación, o en Google Play, antes de la siguiente renovación. Eliminar VoiceLab no cancela una suscripción.</dd></div>
+<div><dt>Reembolsos</dt><dd>Apple o Google gestiona los pagos y los reembolsos. Conservas tus derechos legales, incluido, en su caso, el derecho de desistimiento.</dd></div>
+<div><dt>Dispositivo nuevo</dt><dd>Inicia sesión con la misma cuenta de la tienda y elige <strong>Restaurar compras</strong>. Las compras no se pueden transferir entre la App Store y Google Play.</dd></div>
+</dl>
+</div>
+</section>
+<section id="es-others">
+<h2>Modelos y licencias</h2>
+<div class="text">
+<p>Los modelos de IA, las voces y los componentes de código abierto tienen sus propias licencias. Algunas limitan el uso comercial. Revisa la licencia de un modelo antes de usarlo para el trabajo, también la de los modelos que añadas tú.</p>
+</div>
+</section>
+<section id="es-updates">
+<h2>Cambios en VoiceLab</h2>
+<div class="text">
+<p>Recibes las actualizaciones que exige la ley. También podemos cambiar VoiceLab por un motivo justificado: seguridad, un cambio en la ley, dispositivos y sistemas nuevos, el progreso técnico, o que cambie o termine un servicio del que dependemos. Esto no te supone ningún coste adicional, y te decimos con claridad qué cambia.</p>
+<p>Si un cambio empeora VoiceLab para ti de forma más que insignificante, te avisamos con suficiente antelación y puedes resolver el contrato sin coste. Tienes 30 días desde ese aviso o, si el cambio llega después, desde el cambio.</p>
+</div>
+</section>
+<section id="es-liability">
+<h2>Responsabilidad</h2>
+<div class="text">
+<p>Respondemos sin límite por dolo y negligencia grave, por daños a la vida, la integridad física o la salud, conforme a la ley de responsabilidad por productos defectuosos, y cuando hayamos dado una garantía u ocultado un defecto de forma dolosa.</p>
+<p>En los demás casos, por negligencia leve solo respondemos si incumplimos una obligación esencial. Es una obligación sin la cual el contrato no sería posible y en cuyo cumplimiento puedes confiar. En este caso nuestra responsabilidad se limita al daño típico y previsible de este tipo de contrato.</p>
+<p>Tus derechos legales en caso de defectos de VoiceLab no se ven afectados.</p>
+</div>
+</section>
+<section id="es-ending">
+<h2>Finalización</h2>
+<div class="text">
+<p>Puedes dejar de usar VoiceLab en cualquier momento eliminándolo. Esto también elimina los proyectos y resultados que hay en él, salvo que tu dispositivo ofrezca conservarlos y tú aceptes.</p>
+</div>
+</section>
+<section id="es-law">
+<h2>Derecho aplicable</h2>
+<div class="text">
+<p>Se aplica el derecho alemán. Si eres consumidor y vives en otro país, conservas también la protección de sus leyes imperativas y puedes acudir a sus tribunales.</p>
+</div>
+</section>
+<section id="es-changes">
+<h2>Cambios en estas condiciones</h2>
+<div class="text">
+<p>Publicamos aquí las condiciones nuevas con su fecha. Solo se aplican a un contrato existente si las aceptas.</p>
+</div>
+</section>
+</div>
+</article>
+<article lang="tr" data-l="tr">
+<div class="top">
+<div class="box">
+<h1>VoiceLab Kullanım Koşulları</h1>
+<p class="date">Son güncelleme: 30 Aralık 2026</p>
+<ul class="short" aria-label="Kısaca">
+<li>VoiceLab ile yaptıklarınız size aittir.</li>
+<li>Bir sesi yalnızca sizinse veya sahibi rıza gösterdiyse klonlayın.</li>
+<li>Abonelikler, siz mağazada iptal edene kadar yenilenir. “Ömür boyu” için yalnızca bir kez ödeme yapılır.</li>
+<li>Tüketici olarak yasal haklarınız her zaman geçerlidir.</li>
+</ul>
+</div>
+</div>
+<div class="box parts">
+<section id="tr-contract">
+<h2>Bu koşullar kimler arasında geçerlidir</h2>
+<div class="text">
+<p>Bu koşullar sizinle, mağazalarda “Voice Lab: STT, TTS &amp; More” adıyla geçen VoiceLab’ın sağlayıcısı arasında geçerlidir:</p>
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, Almanya<br>
+E-posta: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+<p>VoiceLab’ı edindiğiniz mağazanın kuralları da geçerlidir: App Store için <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple’ın standart EULA’sı</a> ve Google Play için <a href="https://play.google.com/about/play-terms/">Google Play koşulları</a>. VoiceLab’dan biz sorumluyuz, Apple veya Google değil. Onların kuralları ile bu koşullar farklıysa, sizinle bizim aramızda bu koşullar geçerlidir.</p>
+</div>
+</section>
+<section id="tr-use">
+<h2>VoiceLab’ı kullanmak</h2>
+<div class="text">
+<p>VoiceLab’ı sahip olduğunuz veya denetlediğiniz cihazlara kurabilir ve kullanabilirsiniz. Yasa veya bir açık kaynak lisansı izin vermedikçe uygulamayı kopyalayamaz, değiştiremez, satamaz veya üzerinde tersine mühendislik yapamazsınız.</p>
+<p>VoiceLab’ın neler yapabildiği cihazınıza, yüklediğiniz yapay zekâ modellerine ve planınıza bağlıdır. Her dosyanın, cihazın veya modelin çalışacağına söz veremeyiz.</p>
+</div>
+</section>
+<section id="tr-content">
+<h2>İçerikleriniz</h2>
+<div class="text">
+<p>Kayıtlarınız, videolarınız, metinleriniz ve sonuçlarınız, yasa size bunlar üzerinde hak verdiği ölçüde size aittir. Onlar üzerinde hiçbir hak edinmeyiz ve onları göremeyiz. Ne gönderildiğini ve nedenini <a href="privacy-policy.html?lang=tr">gizlilik politikası</a> açıklar.</p>
+<p>Yalnızca izniniz olan içerikleri kaydedin, düzenleyin, çevirin veya paylaşın. Başka kişileri kaydetmeden önce izin alın ve VoiceLab’ı yasayı çiğnemek için kullanmayın.</p>
+<p>Projeleriniz ve sonuçlarınız yalnızca cihazınızda saklanır. Cihazınızın yedekleri projeleri içermez; Android’de sonuçları da içermez. Sizin için önemli olanı dışa aktarın ve bir kopyasını saklayın. Bunları geri getiremeyiz.</p>
+</div>
+</section>
+<section id="tr-voices">
+<h2>Klonlanmış sesler ve yapay zekâ sesleri</h2>
+<div class="text">
+<ul>
+<li><strong>İzin:</strong> Bir sesi yalnızca sizinse veya sahibi rıza gösterdiyse klonlayın.</li>
+<li><strong>Aldatma yok:</strong> VoiceLab’ı başka biri gibi görünmek, dolandırıcılık veya yanıltıcı deepfake için kullanmayın.</li>
+<li><strong>Açıklık:</strong> Bir yapay zekâ sesini yayımladığınızda, yasanın gerektirdiği her yerde bunun bir yapay zekâ sesi olduğunu belirtin.</li>
+</ul>
+</div>
+</section>
+<section id="tr-results">
+<h2>Sonuçları kontrol edin</h2>
+<div class="text">
+<p>Yapay zekâ hata yapar. Bir dökümde kelimeler eksik olabilir, bir çeviri anlamı değiştirebilir ve bir konuşmacı bir başkasıyla karıştırılabilir. Sonuca güvenmeden veya onu yayımlamadan önce kontrol edin.</p>
+</div>
+</section>
+<section id="tr-pro">
+<h2>Free ve Pro</h2>
+<div class="text">
+<p>Ücretsiz sürüm, bir seferde, her ay ve bir düzenleyici projesinde ne kadar ses ve metin kullanabileceğinizi sınırlar. Uygulama ne kadar hakkınız kaldığını gösterir. Maliyetlerimiz veya reklam gelirimiz önemli ölçüde değişirse bu sınırları değiştirebiliriz. Sınırları düşürmeden önce size uygulamada haber veririz. Pro bu sınırları, reklamları ve videolardaki “Made with VoiceLab” işaretini kaldırır; daha fazla biçim ve işlev ekler. Uygulama bunları satın almadan önce listeler.</p>
+<dl>
+<div><dt>Planlar</dt><dd>Aylık bir abonelik veya “Ömür boyu” adlı tek seferlik bir satın alma. Uygulama, satın almadan önce fiyatı ve süreyi, ayrıca bir tanıtım fiyatının ne kadar sürdüğünü gösterir.</dd></div>
+<div><dt>Yenileme</dt><dd>Abonelikler, siz iptal edene kadar aynı süreyle yenilenir. “Ömür boyu” için yalnızca bir kez ödeme yapılır ve bitiş tarihi yoktur.</dd></div>
+<div><dt>İptal</dt><dd>Apple Hesabınızda bir sonraki yenilemeden en az 24 saat önce veya Google Play’de bir sonraki yenilemeden önce. VoiceLab’ı silmek bir aboneliği iptal etmez.</dd></div>
+<div><dt>İadeler</dt><dd>Ödemeleri ve iadeleri Apple veya Google gerçekleştirir. Varsa cayma hakkı dahil, yasal haklarınız geçerliliğini korur.</dd></div>
+<div><dt>Yeni cihaz</dt><dd>Aynı mağaza hesabıyla giriş yapın ve <strong>Satın alımları geri yükle</strong> seçeneğine dokunun. Satın almalar App Store ile Google Play arasında aktarılamaz.</dd></div>
+</dl>
+</div>
+</section>
+<section id="tr-others">
+<h2>Modeller ve lisanslar</h2>
+<div class="text">
+<p>Yapay zekâ modellerinin, seslerin ve açık kaynaklı bileşenlerin kendi lisansları vardır. Bazıları ticari kullanımı sınırlar. Bir modeli iş için kullanmadan önce lisansını kontrol edin, kendi eklediğiniz modeller için de.</p>
+</div>
+</section>
+<section id="tr-updates">
+<h2>VoiceLab’daki değişiklikler</h2>
+<div class="text">
+<p>Yasanın gerektirdiği güncellemeleri alırsınız. Ayrıca VoiceLab’ı haklı bir nedenle değiştirebiliriz: güvenlik, yasada bir değişiklik, yeni cihazlar ve sistemler, teknik ilerleme veya bağlı olduğumuz bir hizmetin değişmesi ya da sona ermesi. Bunun size ek bir maliyeti yoktur ve neyin değiştiğini açıkça söyleriz.</p>
+<p>Bir değişiklik VoiceLab’ı sizin için önemsiz sayılamayacak ölçüde kötüleştirirse, size yeterli süre önceden haber veririz ve sözleşmeyi ücretsiz olarak sona erdirebilirsiniz. Bunun için bu bildirimden, değişiklik daha sonra yapılırsa değişiklikten itibaren 30 gününüz vardır.</p>
+</div>
+</section>
+<section id="tr-liability">
+<h2>Sorumluluk</h2>
+<div class="text">
+<p>Kast ve ağır ihmalde, yaşam, beden veya sağlığa gelen zararlarda, ürün sorumluluğu yasası uyarınca ve bir garanti verdiğimiz veya bir ayıbı hileyle gizlediğimiz durumlarda sınırsız sorumluyuz.</p>
+<p>Diğer durumlarda, hafif ihmalde yalnızca asli bir yükümlülüğü ihlal edersek sorumluyuz. Bu, sözleşmeyi mümkün kılan ve yerine getirileceğine güvenebileceğiniz bir yükümlülüktür. Bu durumda sorumluluğumuz, bu tür bir sözleşme için tipik ve öngörülebilir zararla sınırlıdır.</p>
+<p>VoiceLab ayıplıysa yasal haklarınız saklı kalır.</p>
+</div>
+</section>
+<section id="tr-ending">
+<h2>Sona erdirme</h2>
+<div class="text">
+<p>VoiceLab’ı silerek istediğiniz zaman kullanmayı bırakabilirsiniz. Bu, içindeki projeleri ve sonuçları da siler; cihazınız onları saklamayı önerip siz de kabul etmediğiniz sürece.</p>
+</div>
+</section>
+<section id="tr-law">
+<h2>Uygulanacak hukuk</h2>
+<div class="text">
+<p>Alman hukuku uygulanır. Başka bir ülkede yaşayan bir tüketiciyseniz, oradaki emredici yasaların korumasından da yararlanmaya devam edersiniz ve orada mahkemeye başvurabilirsiniz.</p>
+</div>
+</section>
+<section id="tr-changes">
+<h2>Bu koşullardaki değişiklikler</h2>
+<div class="text">
+<p>Yeni koşulları tarihiyle birlikte burada yayımlarız. Mevcut bir sözleşme için yalnızca siz kabul ederseniz geçerli olur.</p>
+</div>
+</section>
+</div>
+</article>
+<article lang="vi" data-l="vi">
+<div class="top">
+<div class="box">
+<h1>Điều khoản sử dụng VoiceLab</h1>
+<p class="date">Cập nhật lần cuối: ngày 30 tháng 12 năm 2026</p>
+<ul class="short" aria-label="Tóm tắt">
+<li>Những gì bạn tạo bằng VoiceLab thuộc về bạn.</li>
+<li>Chỉ nhân bản một giọng nếu đó là giọng của bạn hoặc chủ giọng đã đồng ý.</li>
+<li>Gói đăng ký tự gia hạn cho đến khi bạn hủy trên cửa hàng. “Trọn đời” chỉ trả một lần.</li>
+<li>Quyền pháp lý của bạn với tư cách người tiêu dùng luôn áp dụng.</li>
+</ul>
+</div>
+</div>
+<div class="box parts">
+<section id="vi-contract">
+<h2>Điều khoản này áp dụng giữa những ai</h2>
+<div class="text">
+<p>Điều khoản này áp dụng giữa bạn và nhà cung cấp VoiceLab, trên các cửa hàng có tên “Voice Lab: STT, TTS &amp; More”:</p>
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, Đức<br>
+Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+<p>Quy tắc của cửa hàng nơi bạn tải VoiceLab cũng áp dụng: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">EULA tiêu chuẩn của Apple</a> cho App Store và <a href="https://play.google.com/about/play-terms/">điều khoản Google Play</a> cho Google Play. Chúng tôi chịu trách nhiệm về VoiceLab, không phải Apple hay Google. Nếu quy tắc của họ và điều khoản này khác nhau, điều khoản này áp dụng giữa bạn và chúng tôi.</p>
+</div>
+</section>
+<section id="vi-use">
+<h2>Dùng VoiceLab</h2>
+<div class="text">
+<p>Bạn được cài và dùng VoiceLab trên thiết bị bạn sở hữu hoặc kiểm soát. Bạn không được sao chép, sửa đổi, bán hoặc dịch ngược ứng dụng, trừ khi pháp luật hoặc một giấy phép mã nguồn mở cho phép.</p>
+<p>VoiceLab làm được gì tùy thuộc vào thiết bị của bạn, các mô hình AI bạn tải và gói của bạn. Chúng tôi không thể hứa rằng mọi tệp, thiết bị hay mô hình đều hoạt động.</p>
+</div>
+</section>
+<section id="vi-content">
+<h2>Nội dung của bạn</h2>
+<div class="text">
+<p>Bản ghi, video, văn bản và kết quả của bạn thuộc về bạn, trong phạm vi pháp luật trao cho bạn quyền đối với chúng. Chúng tôi không có quyền nào đối với chúng và không thể xem chúng. <a href="privacy-policy.html?lang=vi">Chính sách quyền riêng tư</a> giải thích những gì được gửi và vì sao.</p>
+<p>Chỉ ghi, chỉnh sửa, dịch hoặc chia sẻ những gì bạn được phép. Hãy xin phép trước khi ghi người khác, và không dùng VoiceLab để vi phạm pháp luật.</p>
+<p>Dự án và kết quả của bạn chỉ được lưu trên thiết bị của bạn. Bản sao lưu thiết bị của bạn không gồm dự án, và trên Android cũng không gồm kết quả. Hãy xuất những gì quan trọng với bạn và giữ một bản sao. Chúng tôi không thể khôi phục chúng.</p>
+</div>
+</section>
+<section id="vi-voices">
+<h2>Giọng nhân bản và giọng AI</h2>
+<div class="text">
+<ul>
+<li><strong>Sự cho phép:</strong> chỉ nhân bản một giọng nếu đó là giọng của bạn hoặc chủ giọng đã đồng ý.</li>
+<li><strong>Không lừa dối:</strong> không dùng VoiceLab để giả làm người khác, để lừa đảo hoặc để tạo deepfake gây hiểu nhầm.</li>
+<li><strong>Minh bạch:</strong> khi bạn công bố một giọng AI, hãy nói rằng đó là giọng AI ở mọi nơi pháp luật yêu cầu.</li>
+</ul>
+</div>
+</section>
+<section id="vi-results">
+<h2>Kiểm tra kết quả</h2>
+<div class="text">
+<p>AI vẫn mắc lỗi. Bản chép lời có thể thiếu từ, bản dịch có thể làm sai nghĩa, và một người nói có thể bị nhầm với người khác. Hãy kiểm tra kết quả trước khi dựa vào nó hoặc công bố nó.</p>
+</div>
+</section>
+<section id="vi-pro">
+<h2>Free và Pro</h2>
+<div class="text">
+<p>Bản miễn phí giới hạn lượng âm thanh và văn bản bạn có thể dùng trong một lần, mỗi tháng và trong một dự án chỉnh sửa. Ứng dụng hiển thị phần còn lại. Chúng tôi có thể thay đổi các giới hạn này nếu chi phí hoặc thu nhập quảng cáo của chúng tôi thay đổi đáng kể. Chúng tôi báo cho bạn trong ứng dụng trước khi giảm các giới hạn này. Pro bỏ các giới hạn này, quảng cáo và dấu “Made with VoiceLab” trên video, đồng thời thêm nhiều định dạng và chức năng hơn. Ứng dụng liệt kê chúng trước khi bạn mua.</p>
+<dl>
+<div><dt>Gói</dt><dd>Gói đăng ký hằng tháng hoặc giao dịch mua một lần có tên “Trọn đời”. Ứng dụng hiển thị giá và thời hạn trước khi bạn mua, và giá giới thiệu kéo dài bao lâu.</dd></div>
+<div><dt>Gia hạn</dt><dd>Gói đăng ký tự gia hạn với cùng thời hạn cho đến khi bạn hủy. “Trọn đời” chỉ trả một lần và không có ngày kết thúc.</dd></div>
+<div><dt>Hủy</dt><dd>Trong Tài khoản Apple của bạn ít nhất 24 giờ trước lần gia hạn tiếp theo, hoặc trong Google Play trước lần gia hạn tiếp theo. Việc xóa VoiceLab không hủy gói đăng ký.</dd></div>
+<div><dt>Hoàn tiền</dt><dd>Apple hoặc Google xử lý thanh toán và hoàn tiền. Quyền pháp lý của bạn, kể cả quyền rút khỏi hợp đồng nếu có, vẫn áp dụng.</dd></div>
+<div><dt>Thiết bị mới</dt><dd>Đăng nhập bằng cùng tài khoản cửa hàng và chọn <strong>Khôi phục giao dịch mua</strong>. Không thể chuyển giao dịch mua giữa App Store và Google Play.</dd></div>
+</dl>
+</div>
+</section>
+<section id="vi-others">
+<h2>Mô hình và giấy phép</h2>
+<div class="text">
+<p>Mô hình AI, giọng nói và các thành phần mã nguồn mở có giấy phép riêng. Một số giấy phép giới hạn việc sử dụng cho mục đích thương mại. Hãy kiểm tra giấy phép của mô hình trước khi dùng cho công việc, kể cả mô hình bạn tự thêm.</p>
+</div>
+</section>
+<section id="vi-updates">
+<h2>Thay đổi VoiceLab</h2>
+<div class="text">
+<p>Bạn nhận được các bản cập nhật mà pháp luật yêu cầu. Chúng tôi cũng có thể thay đổi VoiceLab vì một lý do chính đáng: bảo mật, thay đổi pháp luật, thiết bị và hệ thống mới, tiến bộ kỹ thuật, hoặc việc một dịch vụ mà chúng tôi cần đến thay đổi hoặc ngừng hoạt động. Việc này không tốn thêm tiền của bạn, và chúng tôi nói rõ những gì thay đổi.</p>
+<p>Nếu một thay đổi làm VoiceLab kém đi đối với bạn vượt quá mức không đáng kể, chúng tôi báo cho bạn trước một thời gian hợp lý, và bạn có thể chấm dứt hợp đồng mà không mất phí. Bạn có 30 ngày kể từ thông báo đó hoặc, nếu thay đổi diễn ra sau, kể từ khi thay đổi.</p>
+</div>
+</section>
+<section id="vi-liability">
+<h2>Trách nhiệm</h2>
+<div class="text">
+<p>Chúng tôi chịu trách nhiệm không giới hạn đối với lỗi cố ý và sơ suất nghiêm trọng, đối với tổn hại đến tính mạng, thân thể hoặc sức khỏe, theo luật trách nhiệm sản phẩm, và khi chúng tôi đã đưa ra cam kết bảo đảm hoặc cố tình gian dối che giấu khuyết tật.</p>
+<p>Trong các trường hợp khác, với sơ suất nhẹ, chúng tôi chỉ chịu trách nhiệm nếu vi phạm một nghĩa vụ thiết yếu. Đó là nghĩa vụ mà nếu thiếu thì hợp đồng không thể thực hiện được, và bạn có thể tin rằng chúng tôi sẽ tuân thủ. Trong trường hợp này, trách nhiệm của chúng tôi giới hạn ở thiệt hại điển hình và có thể lường trước đối với loại hợp đồng này.</p>
+<p>Quyền pháp lý của bạn khi VoiceLab có khuyết tật vẫn được giữ nguyên.</p>
+</div>
+</section>
+<section id="vi-ending">
+<h2>Kết thúc</h2>
+<div class="text">
+<p>Bạn có thể ngừng dùng VoiceLab bất cứ lúc nào bằng cách xóa ứng dụng. Việc này cũng xóa các dự án và kết quả trong đó, trừ khi thiết bị của bạn đề nghị giữ chúng và bạn đồng ý.</p>
+</div>
+</section>
+<section id="vi-law">
+<h2>Luật áp dụng</h2>
+<div class="text">
+<p>Luật Đức được áp dụng. Nếu bạn là người tiêu dùng ở một quốc gia khác, bạn vẫn được các quy định bắt buộc ở đó bảo vệ, và bạn có thể khởi kiện tại tòa án ở đó.</p>
+</div>
+</section>
+<section id="vi-changes">
+<h2>Thay đổi điều khoản này</h2>
+<div class="text">
+<p>Chúng tôi công bố điều khoản mới ở đây kèm ngày. Chúng chỉ áp dụng cho hợp đồng hiện có nếu bạn đồng ý.</p>
+</div>
+</section>
+</div>
+</article>
+<article lang="ko" data-l="ko">
+<div class="top">
+<div class="box">
+<h1>VoiceLab 이용약관</h1>
+<p class="date">최종 업데이트: 2026년 12월 30일</p>
+<ul class="short" aria-label="요약">
+<li>VoiceLab으로 만든 것은 이용자의 것입니다.</li>
+<li>목소리는 이용자 본인의 것이거나 그 주인이 동의한 경우에만 복제하세요.</li>
+<li>구독은 스토어에서 해지할 때까지 갱신됩니다. ‘평생’은 한 번만 결제합니다.</li>
+<li>소비자로서의 법적 권리는 항상 적용됩니다.</li>
+</ul>
+</div>
+</div>
+<div class="box parts">
+<section id="ko-contract">
+<h2>이 약관의 당사자</h2>
+<div class="text">
+<p>이 약관은 이용자와, 스토어에서 “Voice Lab: STT, TTS &amp; More”라는 이름으로 제공되는 VoiceLab의 제공자 사이에 적용됩니다.</p>
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, 독일<br>
+이메일: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+<p>VoiceLab을 받은 스토어의 규칙도 적용됩니다: App Store는 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 표준 EULA</a>, Google Play는 <a href="https://play.google.com/about/play-terms/">Google Play 약관</a>입니다. VoiceLab에 대한 책임은 저희에게 있으며 Apple이나 Google에는 없습니다. 스토어의 규칙과 이 약관이 다르면 이용자와 저희 사이에는 이 약관이 적용됩니다.</p>
+</div>
+</section>
+<section id="ko-use">
+<h2>VoiceLab 사용</h2>
+<div class="text">
+<p>소유하거나 관리하는 기기에 VoiceLab을 설치하고 사용할 수 있습니다. 법이나 오픈 소스 라이선스가 허용하지 않는 한, 앱을 복사, 수정, 판매하거나 리버스 엔지니어링할 수 없습니다.</p>
+<p>VoiceLab이 할 수 있는 일은 기기, 불러온 AI 모델, 요금제에 따라 다릅니다. 모든 파일, 기기, 모델에서 동작한다고 약속할 수는 없습니다.</p>
+</div>
+</section>
+<section id="ko-content">
+<h2>이용자의 콘텐츠</h2>
+<div class="text">
+<p>녹음, 동영상, 텍스트, 결과는 법이 그에 대한 권리를 주는 범위에서 이용자의 것입니다. 저희는 이에 대한 어떤 권리도 얻지 않으며 이를 볼 수 없습니다. 무엇이 왜 전송되는지는 <a href="privacy-policy.html?lang=ko">개인정보 처리방침</a>에 있습니다.</p>
+<p>허용된 것만 녹음, 편집, 번역, 공유하세요. 다른 사람을 녹음하기 전에 허락을 받고, 법을 어기는 데 VoiceLab을 쓰지 마세요.</p>
+<p>프로젝트와 결과는 기기에만 저장됩니다. 기기 백업에는 프로젝트가 들어가지 않으며, Android에서는 결과도 들어가지 않습니다. 중요한 것은 내보내고 사본을 보관하세요. 저희는 이를 복구할 수 없습니다.</p>
+</div>
+</section>
+<section id="ko-voices">
+<h2>복제한 목소리와 AI 목소리</h2>
+<div class="text">
+<ul>
+<li><strong>허락:</strong> 목소리는 이용자 본인의 것이거나 그 주인이 동의한 경우에만 복제하세요.</li>
+<li><strong>기만 금지:</strong> 다른 사람인 척하거나, 사기를 치거나, 오해를 부르는 딥페이크에 VoiceLab을 쓰지 마세요.</li>
+<li><strong>공개:</strong> AI 목소리를 게시할 때는 법이 요구하는 곳에서 AI 목소리임을 밝히세요.</li>
+</ul>
+</div>
+</section>
+<section id="ko-results">
+<h2>결과 확인</h2>
+<div class="text">
+<p>AI는 실수를 합니다. 전사에서 단어가 빠질 수 있고, 번역이 뜻을 바꿀 수 있으며, 화자가 다른 화자와 뒤바뀔 수 있습니다. 결과를 믿거나 게시하기 전에 확인하세요.</p>
+</div>
+</section>
+<section id="ko-pro">
+<h2>Free와 Pro</h2>
+<div class="text">
+<p>무료 버전에서는 한 번에, 한 달에, 그리고 편집기 프로젝트 하나에서 쓸 수 있는 오디오와 텍스트의 양이 제한됩니다. 앱이 남은 양을 보여 줍니다. 저희의 비용이나 광고 수입이 크게 달라지면 이 한도를 변경할 수 있습니다. 한도를 낮추기 전에 앱에서 알려 드립니다. Pro는 이 한도, 광고, 동영상의 “Made with VoiceLab” 표시를 없애고, 더 많은 형식과 기능을 더합니다. 앱이 구매 전에 이를 안내합니다.</p>
+<dl>
+<div><dt>요금제</dt><dd>월간 구독 또는 ‘평생’이라는 1회 구매. 앱이 구매 전에 가격과 기간을 보여 주며, 도입 가격이 얼마나 유지되는지도 보여 줍니다.</dd></div>
+<div><dt>갱신</dt><dd>구독은 해지할 때까지 같은 기간으로 갱신됩니다. ‘평생’은 한 번만 결제하며 종료일이 없습니다.</dd></div>
+<div><dt>해지</dt><dd>Apple 계정에서는 다음 갱신 최소 24시간 전에, Google Play에서는 다음 갱신 전에 해지하세요. VoiceLab을 삭제해도 구독은 해지되지 않습니다.</dd></div>
+<div><dt>환불</dt><dd>결제와 환불은 Apple 또는 Google이 처리합니다. 청약철회권이 있는 경우 이를 포함한 법적 권리는 그대로 유지됩니다.</dd></div>
+<div><dt>새 기기</dt><dd>같은 스토어 계정으로 로그인한 뒤 <strong>구매 복원</strong>을 선택하세요. 구매 항목은 App Store와 Google Play 간에 옮길 수 없습니다.</dd></div>
+</dl>
+</div>
+</section>
+<section id="ko-others">
+<h2>모델과 라이선스</h2>
+<div class="text">
+<p>AI 모델, 목소리, 오픈 소스 구성 요소에는 각각의 라이선스가 있습니다. 일부 라이선스는 상업적 사용을 제한합니다. 모델을 업무에 쓰기 전에 라이선스를 확인하세요. 직접 추가한 모델도 마찬가지입니다.</p>
+</div>
+</section>
+<section id="ko-updates">
+<h2>VoiceLab의 변경</h2>
+<div class="text">
+<p>이용자는 법이 요구하는 업데이트를 받습니다. 또한 저희는 정당한 이유가 있으면 VoiceLab을 변경할 수 있습니다. 정당한 이유는 보안, 법 개정, 새로운 기기와 시스템, 기술 발전, 저희가 의존하는 서비스의 변경이나 종료입니다. 추가 비용은 없으며, 무엇이 바뀌는지 분명히 알려 드립니다.</p>
+<p>변경으로 VoiceLab이 이용자에게 경미한 수준을 넘어 나빠지는 경우, 저희는 충분한 시간을 두고 미리 알려 드리며 이용자는 비용 없이 계약을 해지할 수 있습니다. 기간은 알림을 받은 날부터, 변경이 그보다 나중이면 변경된 날부터 30일입니다.</p>
+</div>
+</section>
+<section id="ko-liability">
+<h2>책임</h2>
+<div class="text">
+<p>저희는 고의 또는 중과실의 경우, 생명, 신체, 건강에 대한 침해의 경우, 제조물책임법에 따른 경우, 그리고 저희가 보증을 했거나 하자를 고의로 속여 숨긴 경우에 제한 없이 책임을 집니다.</p>
+<p>그 밖의 경우, 경과실에 대해서는 본질적 의무를 위반했을 때만 책임을 집니다. 본질적 의무란 계약의 이행을 가능하게 하는 전제이며 이용자가 그 준수를 신뢰할 수 있는 의무입니다. 이 경우 저희의 책임은 이런 종류의 계약에서 전형적이고 예견 가능한 손해로 제한됩니다.</p>
+<p>VoiceLab에 하자가 있을 때의 법적 권리는 영향을 받지 않습니다.</p>
+</div>
+</section>
+<section id="ko-ending">
+<h2>종료</h2>
+<div class="text">
+<p>VoiceLab을 삭제하면 언제든지 사용을 그만둘 수 있습니다. 그러면 그 안의 프로젝트와 결과도 삭제됩니다. 기기가 이를 남겨 두겠다고 제안하고 이용자가 동의한 경우는 제외합니다.</p>
+</div>
+</section>
+<section id="ko-law">
+<h2>준거법</h2>
+<div class="text">
+<p>독일법이 적용됩니다. 다른 나라에 거주하는 소비자라면 그 나라 강행법규의 보호도 그대로 받으며, 그 나라 법원에 소를 제기할 수 있습니다.</p>
+</div>
+</section>
+<section id="ko-changes">
+<h2>이 약관의 변경</h2>
+<div class="text">
+<p>새 약관을 날짜와 함께 여기에 게시합니다. 기존 계약에는 이용자가 동의한 경우에만 적용됩니다.</p>
+</div>
+</section>
+</div>
+</article>
+<article lang="zh" data-l="zh">
+<div class="top">
+<div class="box">
+<h1>VoiceLab 使用条款</h1>
+<p class="date">最后更新：2026年12月30日</p>
+<ul class="short" aria-label="摘要">
+<li>你用 VoiceLab 做出来的内容属于你。</li>
+<li>只有声音是你自己的，或声音的主人已经同意时，才可以克隆。</li>
+<li>订阅会续订，直到你在商店取消。“永久”只需付费一次。</li>
+<li>你作为消费者的法定权利始终适用。</li>
+</ul>
+</div>
+</div>
+<div class="box parts">
+<section id="zh-contract">
+<h2>本条款的双方</h2>
+<div class="text">
+<p>本条款适用于你与 VoiceLab 的提供者之间。VoiceLab 在商店中的名称是“Voice Lab: STT, TTS &amp; More”：</p>
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar，德国<br>
+电子邮箱：<a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+<p>你获取 VoiceLab 的商店的规则也适用：App Store 适用 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 标准 EULA</a>，Google Play 适用 <a href="https://play.google.com/about/play-terms/">Google Play 条款</a>。对 VoiceLab 负责的是我们，而不是 Apple 或 Google。如果它们的规则与本条款不同，你与我们之间适用本条款。</p>
+</div>
+</section>
+<section id="zh-use">
+<h2>使用 VoiceLab</h2>
+<div class="text">
+<p>你可以在你拥有或控制的设备上安装并使用 VoiceLab。除非法律或开源许可证允许，你不得复制、修改或出售本应用，也不得对其进行反向工程。</p>
+<p>VoiceLab 能做什么，取决于你的设备、你加载的 AI 模型和你的方案。我们不能保证每个文件、设备或模型都能正常使用。</p>
+</div>
+</section>
+<section id="zh-content">
+<h2>你的内容</h2>
+<div class="text">
+<p>你的录音、视频、文本和结果属于你，范围以法律赋予你的权利为准。我们不获得对它们的权利，也无法查看它们。<a href="privacy-policy.html?lang=zh">隐私政策</a>说明会发送什么以及为什么。</p>
+<p>只录制、编辑、翻译或分享你有权这样处理的内容。录制他人之前请先获得许可，也不要用 VoiceLab 从事违法行为。</p>
+<p>你的项目和结果只保存在你的设备上。设备备份不包括项目；在 Android 上也不包括结果。请导出对你重要的内容并保留一份副本。我们无法恢复它们。</p>
+</div>
+</section>
+<section id="zh-voices">
+<h2>克隆的声音和 AI 声音</h2>
+<div class="text">
+<ul>
+<li><strong>许可：</strong>只有声音是你自己的，或声音的主人已经同意时，才可以克隆。</li>
+<li><strong>不得欺骗：</strong>不要用 VoiceLab 冒充他人、进行欺诈，或制作具有误导性的深度伪造内容。</li>
+<li><strong>公开说明：</strong>发布 AI 声音时，凡法律要求之处，都要说明这是 AI 声音。</li>
+</ul>
+</div>
+</section>
+<section id="zh-results">
+<h2>核对结果</h2>
+<div class="text">
+<p>AI 会出错。转写可能漏掉词语，翻译可能改变意思，说话人也可能被认成另一个人。在依赖结果或发布结果之前，请先核对。</p>
+</div>
+</section>
+<section id="zh-pro">
+<h2>免费版和 Pro</h2>
+<div class="text">
+<p>免费版限制你一次、每月以及在一个编辑器项目中可以使用的音频和文本量。应用会显示还剩多少。如果我们的成本或广告收入发生重大变化，我们可以更改这些限制。降低限制前，我们会在应用中告诉你。Pro 会去掉这些限制、广告以及视频上的“Made with VoiceLab”标记，并增加更多格式和功能。购买前，应用会列出这些内容。</p>
+<dl>
+<div><dt>方案</dt><dd>按月订阅，或名为“永久”的一次性购买。购买前，应用会显示价格和期限，以及优惠价持续多久。</dd></div>
+<div><dt>续订</dt><dd>订阅按相同期限续订，直到你取消。“永久”只需付费一次，没有结束日期。</dd></div>
+<div><dt>取消</dt><dd>在你的 Apple 账户中至少于下次续订前 24 小时取消，或在 Google Play 中于下次续订之前取消。删除 VoiceLab 不会取消订阅。</dd></div>
+<div><dt>退款</dt><dd>Apple 或 Google 处理付款和退款。你的法定权利，包括可能享有的撤回权，仍然适用。</dd></div>
+<div><dt>新设备</dt><dd>用同一商店账户登录，并选择<strong>恢复购买</strong>。购买项目不能在 App Store 和 Google Play 之间转移。</dd></div>
+</dl>
+</div>
+</section>
+<section id="zh-others">
+<h2>模型和许可证</h2>
+<div class="text">
+<p>AI 模型、声音和开源组件有各自的许可证。有些许可证限制商业使用。把模型用于工作之前，请先查看其许可证，你自己添加的模型也一样。</p>
+</div>
+</section>
+<section id="zh-updates">
+<h2>VoiceLab 的变更</h2>
+<div class="text">
+<p>你会获得法律要求的更新。我们也可以出于正当理由更改 VoiceLab：安全、法律变化、新设备和系统、技术进步，或我们所依赖的服务发生变化或终止。这不会给你带来额外费用，我们会清楚地告诉你有哪些变化。</p>
+<p>如果某项更改使 VoiceLab 对你而言变差，且程度并非轻微，我们会提前足够时间告知你，你可以免费终止合同。期限为收到告知之日起 30 天；如果更改在此之后才进行，则自更改之日起 30 天。</p>
+</div>
+</section>
+<section id="zh-liability">
+<h2>责任</h2>
+<div class="text">
+<p>对于故意和重大过失，对于生命、身体或健康的损害，依据产品责任法，以及在我们作出保证或恶意隐瞒瑕疵的情形下，我们的责任不受限制。</p>
+<p>在其他情形下，对于轻微过失，我们仅在违反基本义务时承担责任。基本义务是指合同得以履行所必需、且你可以信赖我们会遵守的义务。在这种情况下，我们的责任限于此类合同中典型且可预见的损害。</p>
+<p>如果 VoiceLab 有瑕疵，你的法定权利不受影响。</p>
+</div>
+</section>
+<section id="zh-ending">
+<h2>终止</h2>
+<div class="text">
+<p>你可以随时通过删除 VoiceLab 来停止使用。这也会删除其中的项目和结果，除非你的设备提出保留它们并且你同意。</p>
+</div>
+</section>
+<section id="zh-law">
+<h2>适用法律</h2>
+<div class="text">
+<p>适用德国法律。如果你是居住在其他国家的消费者，你仍享有当地强制性法律的保护，并可以在当地法院起诉。</p>
+</div>
+</section>
+<section id="zh-changes">
+<h2>本条款的变更</h2>
+<div class="text">
+<p>我们在此发布新条款及其日期。它们仅在你同意时才适用于现有合同。</p>
+</div>
+</section>
+</div>
+</article>
 </main>
 <footer class="foot">
 <div class="box">
@@ -330,17 +895,28 @@ E-Mail: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
 <a href="./">VoiceLab</a>
 <a href="privacy-policy.html?lang=en" lang="en" data-l="en">Privacy policy</a>
 <a href="privacy-policy.html?lang=de" lang="de" data-l="de">Datenschutzerklärung</a>
+<a href="privacy-policy.html?lang=es" lang="es" data-l="es">Política de privacidad</a>
+<a href="privacy-policy.html?lang=tr" lang="tr" data-l="tr">Gizlilik politikası</a>
+<a href="privacy-policy.html?lang=vi" lang="vi" data-l="vi">Chính sách quyền riêng tư</a>
+<a href="privacy-policy.html?lang=ko" lang="ko" data-l="ko">개인정보 처리방침</a>
+<a href="privacy-policy.html?lang=zh" lang="zh" data-l="zh">隐私政策</a>
 <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
 </div>
 </footer>
 <script>
 show(root.dataset.lang);
-document.getElementById('lang').addEventListener('change',function(){
+var menu=document.querySelector('.languages');
+document.addEventListener('click',function(e){if(!menu.contains(e.target))menu.open=false});
+document.addEventListener('focusin',function(e){if(!menu.contains(e.target))menu.open=false});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+menu.querySelector('div').addEventListener('click',function(e){
+  var a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();menu.open=false;menu.querySelector('summary').focus({preventScroll:true});
   // the reader stays at the same section
   var all=function(){return [].slice.call(document.querySelectorAll('article[data-l="'+root.dataset.lang+'"] section'))},at=-1,off=0;
   all().forEach(function(s,i){var y=s.getBoundingClientRect().top;if(y<innerHeight/3){at=i;off=y}});
-  show(this.value);
-  var u=new URL(location.href);u.searchParams.set('lang',this.value);u.hash='';history.replaceState(null,'',u);
+  show(a.lang);
+  var u=new URL(location.href);u.searchParams.set('lang',a.lang);u.hash='';history.replaceState(null,'',u);
   if(at>=0)scrollTo({top:scrollY+all()[at].getBoundingClientRect().top-Math.max(off,-40),behavior:'instant'});
 });
 </script>

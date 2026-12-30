@@ -26,6 +26,8 @@
 <link rel="stylesheet" href="../assets/guide.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VoiceLab", "item": "https://xdcobra.github.io/voicelab/"}, {"@type": "ListItem", "position": 2, "name": "Captions without internet", "item": "https://xdcobra.github.io/voicelab/add-captions-to-video-offline/"}], "inLanguage": "en"}</script>
 <link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/add-captions-to-video-offline/">
+<link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/add-captions-to-video-offline/">
+<link rel="alternate" hreflang="es" href="https://xdcobra.github.io/voicelab/es/add-captions-to-video-offline/">
 <link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/voicelab/add-captions-to-video-offline/">
 <meta property="og:locale" content="en_US">
 <style>
@@ -34,12 +36,13 @@
 .bar nav{flex-wrap:wrap}
 .bar .btn{white-space:normal;max-width:100%;justify-content:center;text-align:center}
 .languages{position:relative;max-width:100%;font-weight:550}
-.languages summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 13px;min-height:44px;border:1.5px solid currentColor;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary{display:flex;align-items:center;gap:10px;padding:6px 13px;min-height:44px;border:1.5px solid currentColor;border-radius:10px;cursor:pointer;list-style:none}
 .languages summary::-webkit-details-marker{display:none}
-.languages svg{flex:none}
+.languages svg{flex:none;margin-left:auto}
+.languages .flag{flex:none;width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0003;object-fit:cover}
 .languages[open] svg{transform:rotate(180deg)}
 .languages div{position:absolute;z-index:2;right:0;top:calc(100% + 4px);min-width:100%;width:max-content;max-width:calc(100vw - 32px);max-height:60dvh;overflow:auto;border-radius:10px;background:#fff;color:#112219;box-shadow:0 6px 24px #0005}
-.languages a{display:flex;align-items:center;min-height:44px;padding:6px 14px;text-decoration:none}
+.languages a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;text-decoration:none}
 .languages a[aria-current],.languages a:hover{background:#e7eee9;font-weight:700}
 .languages a:focus-visible{outline:3px solid #1359ad;outline-offset:-4px}
 .languages summary:focus-visible,.suggestion :focus-visible{outline:3px solid currentColor;outline-offset:2px}
@@ -65,7 +68,7 @@ html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:
 html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
 @media(max-width:58rem){.bar nav{display:none}}
 @media(max-width:34rem){
-  html{scroll-padding-top:130px}
+  html{scroll-padding-top:84px}
   .bar .box{gap:6px 8px;padding-block:6px}
   .bar .brand{gap:6px}
   .bar .btn{padding:4px 12px}
@@ -74,12 +77,9 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   .bar .btn{margin-left:auto}
   .bar .box:has(.btn) .languages{margin-left:auto}
   .bar .box:has(.btn) .brand{margin-right:0}
-  .bar .box:has(.btn) .languages{position:static}
-  .bar .box:has(.btn) .languages div{right:var(--pad);top:100%}
 }
 @media(max-width:23rem){
-  .bar .box:has(.btn) .btn{width:100%}
-
+  .bar .btn{display:none} /* the store buttons are right below */
   .all dl>div{grid-template-columns:1fr;gap:0}
   .chip ol>li{grid-template-columns:1fr}
   .speed .bars div{flex-wrap:wrap}
@@ -100,8 +100,8 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
       <a href="../#private">Privacy</a>
     </nav>
     <details class="languages">
-  <summary aria-label="Language · English">English<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
-  <div><a href="./" lang="en" hreflang="en" aria-current="page">English</a></div>
+  <summary aria-label="Language · English"><img class="flag" src="../assets/flags/us.svg" width="24" height="18" alt="">English<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
+  <div><a href="./" lang="en" hreflang="en" aria-current="page"><img class="flag" src="../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../de/add-captions-to-video-offline/" lang="de" hreflang="de"><img class="flag" src="../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="../es/add-captions-to-video-offline/" lang="es" hreflang="es"><img class="flag" src="../assets/flags/es.webp" width="24" height="18" alt="">Español</a></div>
 </details>
     <a class="btn" href="#get">Get the app</a>
   </div>
@@ -111,7 +111,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   const menu = document.querySelector('.languages')
   const choices = [...menu.querySelectorAll('a')]
   const hint = document.querySelector('.suggestion')
-  const messages = {"en": "View this page in English"}
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español"}
   const preferred = (navigator.languages || [navigator.language])
     .map(code => code.toLowerCase().split(/[-_]/)[0])
     .find(code => Object.hasOwn(messages, code))

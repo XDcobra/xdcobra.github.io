@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- localized by i18n.py -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo clonar una voz en el móvil, sin conexión | VoiceLab</title>
+<meta name="description" content="Copia tu propia voz a partir de 10 a 20 segundos de habla y deja que el móvil lea cualquier texto con ella. Qué necesita VoiceLab, qué idiomas sirven y qué no está permitido.">
+<meta name="theme-color" content="#0B2118">
+<link rel="canonical" href="https://xdcobra.github.io/voicelab/es/clone-voice-on-phone/">
+<link rel="describedby" type="text/markdown" href="https://xdcobra.github.io/voicelab/llms.txt">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VoiceLab">
+<meta property="og:url" content="https://xdcobra.github.io/voicelab/es/clone-voice-on-phone/">
+<meta property="og:title" content="Clonar una voz en el móvil">
+<meta property="og:description" content="Copia tu propia voz a partir de 10 a 20 segundos de habla y deja que el móvil lea cualquier texto con ella. Qué necesita VoiceLab, qué idiomas sirven y qué no está permitido.">
+<meta property="og:image" content="https://xdcobra.github.io/voicelab/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Editor de VoiceLab en un móvil, con subtítulos, voz y música en la línea de tiempo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/fonts/wix-madefor-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VoiceLab", "item": "https://xdcobra.github.io/voicelab/es/"}, {"@type": "ListItem", "position": 2, "name": "Clonar una voz", "item": "https://xdcobra.github.io/voicelab/es/clone-voice-on-phone/"}], "inLanguage": "es"}</script>
+<link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/clone-voice-on-phone/">
+<link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/clone-voice-on-phone/">
+<link rel="alternate" hreflang="es" href="https://xdcobra.github.io/voicelab/es/clone-voice-on-phone/">
+<link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/voicelab/clone-voice-on-phone/">
+<meta property="og:locale" content="es_ES">
+<style>
+/* Language menu and one-view suggestion */
+.bar .box{height:auto;min-height:64px;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
+.bar nav{flex-wrap:wrap}
+.bar .btn{white-space:normal;max-width:100%;justify-content:center;text-align:center}
+.languages{position:relative;max-width:100%;font-weight:550}
+.languages summary{display:flex;align-items:center;gap:10px;padding:6px 13px;min-height:44px;border:1.5px solid currentColor;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}
+.languages svg{flex:none;margin-left:auto}
+.languages .flag{flex:none;width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0003;object-fit:cover}
+.languages[open] svg{transform:rotate(180deg)}
+.languages div{position:absolute;z-index:2;right:0;top:calc(100% + 4px);min-width:100%;width:max-content;max-width:calc(100vw - 32px);max-height:60dvh;overflow:auto;border-radius:10px;background:#fff;color:#112219;box-shadow:0 6px 24px #0005}
+.languages a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;text-decoration:none}
+.languages a[aria-current],.languages a:hover{background:#e7eee9;font-weight:700}
+.languages a:focus-visible{outline:3px solid #1359ad;outline-offset:-4px}
+.languages summary:focus-visible,.suggestion :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.languages summary:hover{background:#ffffff19}
+.suggestion:not([hidden]){display:flex;justify-content:center;align-items:center;background:#fff;color:#112219;padding-inline:12px;gap:8px}
+.suggestion a,.suggestion button{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:inherit}
+.suggestion button{border:0;background:none;font-size:1.5rem;cursor:pointer}
+body{overflow-wrap:anywhere}
+.hero h1 span{max-width:100%}
+.js .kit li.on h3 button{transform:none}
+@media(max-width:14rem){.hero h1{font-size:1.75rem}}
+@media(min-width:900px){
+  .js .kit h3 button{min-height:var(--rh);height:auto}
+  .js .kit h3 small{white-space:normal}
+}
+.points li,.all dt,.facts dd span,.nb{white-space:normal}
+main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
+html:lang(vi) body{font-family:system-ui,"Segoe UI",Arial,sans-serif}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
+@media(max-width:58rem){.bar nav{display:none}}
+@media(max-width:34rem){
+  html{scroll-padding-top:84px}
+  .bar .box{gap:6px 8px;padding-block:6px}
+  .bar .brand{gap:6px}
+  .bar .btn{padding:4px 12px}
+  .languages summary{padding-inline:9px;gap:7px}
+  .bar .brand img{display:none}
+  .bar .btn{margin-left:auto}
+  .bar .box:has(.btn) .languages{margin-left:auto}
+  .bar .box:has(.btn) .brand{margin-right:0}
+}
+@media(max-width:23rem){
+  .bar .btn{display:none} /* the store buttons are right below */
+  .all dl>div{grid-template-columns:1fr;gap:0}
+  .chip ol>li{grid-template-columns:1fr}
+  .speed .bars div{flex-wrap:wrap}
+}
+@media print{.languages,.suggestion{display:none!important}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="suggestion" hidden><a></a><button type="button" aria-label="Cerrar">×</button></div>
+<header class="bar">
+  <div class="box">
+    <a class="brand" href="../"><img src="../../assets/icon/icon.svg" width="34" height="34" alt="">VoiceLab</a>
+    <nav aria-label="Principal">
+      <a href="../#editor">Editor</a>
+      <a href="../#tools">Herramientas</a>
+      <a href="../#private">Privacidad</a>
+    </nav>
+    <details class="languages">
+  <summary aria-label="Idioma · Español"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
+  <div><a href="../../clone-voice-on-phone/" lang="en" hreflang="en"><img class="flag" src="../../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../../de/clone-voice-on-phone/" lang="de" hreflang="de"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="./" lang="es" hreflang="es" aria-current="page"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español</a></div>
+</details>
+    <a class="btn" href="#get">Obtener la app</a>
+  </div>
+</header>
+<script>
+(() => {
+  const menu = document.querySelector('.languages')
+  const choices = [...menu.querySelectorAll('a')]
+  const hint = document.querySelector('.suggestion')
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español"}
+  const preferred = (navigator.languages || [navigator.language])
+    .map(code => code.toLowerCase().split(/[-_]/)[0])
+    .find(code => Object.hasOwn(messages, code))
+  const link = choices.find(a => a.lang === preferred)
+  const update = () => {
+    for (const a of choices) a.hash = location.hash
+    if (link) hint.querySelector('a').href = link.href
+  }
+  update()
+  addEventListener('hashchange', update)
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
+  hint.querySelector('button').onclick = () => { hint.hidden = true }
+  if (link && !link.hasAttribute('aria-current') &&
+      (!document.referrer || new URL(document.referrer).origin !== location.origin)) {
+    const a = hint.querySelector('a')
+    a.lang = preferred
+    a.textContent = messages[preferred]
+    hint.hidden = false
+  }
+})()
+
+</script>
+<main id="main" style="--wx:-1240px">
+  <article class="box">
+    <nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="../">VoiceLab</a></li><li aria-current="page">Clonar una voz</li></ol></nav>
+    <div class="part top">
+      <div class="head">
+        <h1>Clonar una voz en el móvil</h1>
+        <p class="answer">Graba 10 a 20 segundos de habla en VoiceLab, escribe un texto y el móvil lo lee con esa voz. La muestra no se sube. Antes del primer uso descargas un modelo; después funciona sin conexión. En Free, un texto puede tener hasta 1.500 caracteres.</p>
+        <div class="stores" id="get">
+          <a href="https://apps.apple.com/app/id6761100598"><img src="../../assets/badges/app-store-es.svg" width="119.66407" height="40" alt="Descargar en el App Store"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="../../assets/badges/google-play-es.png" width="646" height="250" alt="Disponible en Google Play"></a>
+        </div>
+      </div>
+      <section class="how">
+        <h2>Graba una muestra, escribe un texto</h2>
+        <ol class="steps">
+          <li>Abre <b>Clonación de voz</b> en Inicio y confirma que solo clonas voces que tienes permiso para usar.</li>
+          <li>La primera vez, toca <b>Obtener</b> para descargar un modelo.</li>
+          <li>En <b>Voz a copiar</b>, graba a una persona en una habitación silenciosa, o elige un clip de <b>Archivo</b> o <b>Historial</b>.</li>
+          <li>Si la app pregunta <b>Lo que se dice en el clip</b>, escríbelo palabra por palabra.</li>
+          <li>Escribe el <b>Texto para la voz nueva</b> y toca <b>Clonar</b>. En la página de resultado puedes comparar la copia con la voz original.</li>
+        </ol>
+      </section>
+      <figure>
+        <div class="shot" style="--ar:720/1304"><picture><source type="image/avif" srcset="../../assets/screens/tool-cloning-440.avif 440w, ../../assets/screens/tool-cloning-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/tool-cloning-440.webp" srcset="../../assets/screens/tool-cloning-440.webp 440w, ../../assets/screens/tool-cloning-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="Página de clonación de voz, con la muestra y sus palabras en el paso 1 y el texto nuevo en el paso 2" fetchpriority="high"></picture></div>
+        <figcaption>La muestra arriba, el texto nuevo debajo.</figcaption>
+      </figure>
+    </div>
+    <div class="part more">
+      <section class="know">
+        <h2>Antes de grabar</h2>
+        <dl>
+          <div><dt>Idiomas</dt><dd>Inglés y chino.</dd></div>
+          <div><dt>Muestra</dt><dd>Lo mejor son 10 a 20 segundos; 45 segundos es el máximo. Los clips muy cortos pueden sonar menos a la persona.</dd></div>
+          <div><dt>Móviles</dt><dd>iPhone y Android usan el mismo modelo. Android ofrece un segundo, más rápido, para inglés.</dd></div>
+          <div><dt>Free</dt><dd>12.000 caracteres al mes. La muestra no cuenta.</dd></div>
+        </dl>
+      </section>
+      <figure>
+        <div class="shot" style="--ar:720/960"><picture><source type="image/avif" srcset="../../assets/screens/clone-voice-440.avif 440w, ../../assets/screens/clone-voice-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/clone-voice-440.webp" srcset="../../assets/screens/clone-voice-440.webp 440w, ../../assets/screens/clone-voice-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1456" alt="Página de voz en off del editor, con Clonar una voz elegido y Emma, una hablante del clip, como voz a copiar" loading="lazy" decoding="async"></picture></div>
+        <figcaption>En el editor, un hablante del clip puede prestar la voz.</figcaption>
+      </figure>
+      <div class="rest">
+        <section>
+          <h2>Qué voz puedes usar</h2>
+          <p>La tuya, o la de alguien que haya dicho que sí con claridad. Las normas de la app prohíben hacerse pasar por otra persona, el fraude, el acoso y las grabaciones engañosas de personas reales.</p>
+        </section>
+        <section class="ask">
+          <h2>Preguntas</h2>
+          <h3>¿Cómo me acerco más al original?</h3>
+          <p>Graba a una persona en una habitación silenciosa. Si el clip tiene ruido, activa <b>Limpiar primero la muestra de voz</b>. Las palabras escritas deben coincidir exactamente con el clip.</p>
+          <h3>¿Puede mi copia hablar alemán o español?</h3>
+          <p>No. Para otros idiomas, usa las voces ya hechas de la <a href="../text-to-speech-offline/">herramienta Hablar</a>.</p>
+          <h3>¿Puedo usarla en un vídeo?</h3>
+          <p>Sí. En el editor, abre <b>Voz en off</b> y elige <b>Clonar una voz</b>. Puedes grabar una muestra ahí o marcar una en el clip.</p>
+        </section>
+        <section class="all">
+          <h2>Las 14 herramientas</h2>
+          <dl>
+            <div><dt>Voz y texto</dt><dd><ul><li><a href="../transcribe-audio-offline/">Transcribir</a></li><li><a href="../add-captions-to-video-offline/">Subtítulos</a></li><li><a href="../translate-video-offline/">Traducir</a></li><li>Puntuación</li><li>Identificación de idioma</li></ul></dd></div>
+            <div><dt>Voces</dt><dd><ul><li><a href="../text-to-speech-offline/">Hablar</a></li><li>Diálogo</li><li aria-current="true">Clonación de voz</li><li>Quién habló y cuándo</li><li>Aislar hablante</li></ul></dd></div>
+            <div><dt>Audio</dt><dd><ul><li>Limpiar</li><li><a href="../separate-vocals-and-music-on-phone/">Separación de fuentes</a></li><li>Etiquetado de audio</li><li>Actividad de voz</li></ul></dd></div>
+          </dl>
+          <a class="what" href="../#tools">Qué hace cada herramienta</a>
+        </section>
+      </div>
+    </div>
+  </article>
+  <nav class="next" aria-labelledby="h-next">
+    <div class="box">
+      <h2 id="h-next">Sigue leyendo</h2>
+      <ul>
+        <li><a href="../text-to-speech-offline/">Convertir texto o un documento en voz, sin conexión<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="../translate-video-offline/">Traducir un vídeo sin conexión, como subtítulos y como voz<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </nav>
+</main>
+<footer class="foot">
+  <div class="box">
+    <nav aria-label="Guías"><b>Guías</b><a href="../add-captions-to-video-offline/">Añadir subtítulos sin conexión</a><a href="../translate-video-offline/">Traducir un vídeo</a><a href="../separate-vocals-and-music-on-phone/">Separar voces</a><a href="./" aria-current="page">Clonar una voz</a><a href="../transcribe-audio-offline/">Transcribir audio</a><a href="../text-to-speech-offline/">Texto a voz</a></nav>
+    <span>VoiceLab de XDcobra</span>
+    <a href="../../privacy-policy.html?lang=es">Política de privacidad</a>
+    <a href="../../terms-of-use.html?lang=es">Condiciones de uso</a>
+    <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+  </div>
+</footer>
+</body>
+</html>

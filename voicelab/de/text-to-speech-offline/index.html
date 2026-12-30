@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de">
+<!-- localized by i18n.py -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text oder PDF offline vorlesen lassen | VoiceLab</title>
+<meta name="description" content="Lass dein Handy Texte, PDFs und E-Books ohne Internet vorlesen und speichere das Audio. Sprachen, Stimmen und Limits des Tools Sprechen in VoiceLab.">
+<meta name="theme-color" content="#0B2118">
+<link rel="canonical" href="https://xdcobra.github.io/voicelab/de/text-to-speech-offline/">
+<link rel="describedby" type="text/markdown" href="https://xdcobra.github.io/voicelab/llms.txt">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VoiceLab">
+<meta property="og:url" content="https://xdcobra.github.io/voicelab/de/text-to-speech-offline/">
+<meta property="og:title" content="Text oder ein Dokument offline vorlesen lassen">
+<meta property="og:description" content="Lass dein Handy Texte, PDFs und E-Books ohne Internet vorlesen und speichere das Audio. Sprachen, Stimmen und Limits des Tools Sprechen in VoiceLab.">
+<meta property="og:image" content="https://xdcobra.github.io/voicelab/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VoiceLab-Editor auf einem Handy mit Untertiteln, Stimme und Musik auf der Timeline">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/fonts/wix-madefor-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VoiceLab", "item": "https://xdcobra.github.io/voicelab/de/"}, {"@type": "ListItem", "position": 2, "name": "Offline vorlesen lassen", "item": "https://xdcobra.github.io/voicelab/de/text-to-speech-offline/"}], "inLanguage": "de"}</script>
+<link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/text-to-speech-offline/">
+<link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/text-to-speech-offline/">
+<link rel="alternate" hreflang="es" href="https://xdcobra.github.io/voicelab/es/text-to-speech-offline/">
+<link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/voicelab/text-to-speech-offline/">
+<meta property="og:locale" content="de_DE">
+<style>
+/* Language menu and one-view suggestion */
+.bar .box{height:auto;min-height:64px;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
+.bar nav{flex-wrap:wrap}
+.bar .btn{white-space:normal;max-width:100%;justify-content:center;text-align:center}
+.languages{position:relative;max-width:100%;font-weight:550}
+.languages summary{display:flex;align-items:center;gap:10px;padding:6px 13px;min-height:44px;border:1.5px solid currentColor;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}
+.languages svg{flex:none;margin-left:auto}
+.languages .flag{flex:none;width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0003;object-fit:cover}
+.languages[open] svg{transform:rotate(180deg)}
+.languages div{position:absolute;z-index:2;right:0;top:calc(100% + 4px);min-width:100%;width:max-content;max-width:calc(100vw - 32px);max-height:60dvh;overflow:auto;border-radius:10px;background:#fff;color:#112219;box-shadow:0 6px 24px #0005}
+.languages a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;text-decoration:none}
+.languages a[aria-current],.languages a:hover{background:#e7eee9;font-weight:700}
+.languages a:focus-visible{outline:3px solid #1359ad;outline-offset:-4px}
+.languages summary:focus-visible,.suggestion :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.languages summary:hover{background:#ffffff19}
+.suggestion:not([hidden]){display:flex;justify-content:center;align-items:center;background:#fff;color:#112219;padding-inline:12px;gap:8px}
+.suggestion a,.suggestion button{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:inherit}
+.suggestion button{border:0;background:none;font-size:1.5rem;cursor:pointer}
+body{overflow-wrap:anywhere}
+.hero h1 span{max-width:100%}
+.js .kit li.on h3 button{transform:none}
+@media(max-width:14rem){.hero h1{font-size:1.75rem}}
+@media(min-width:900px){
+  .js .kit h3 button{min-height:var(--rh);height:auto}
+  .js .kit h3 small{white-space:normal}
+}
+.points li,.all dt,.facts dd span,.nb{white-space:normal}
+main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
+html:lang(vi) body{font-family:system-ui,"Segoe UI",Arial,sans-serif}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
+@media(max-width:58rem){.bar nav{display:none}}
+@media(max-width:34rem){
+  html{scroll-padding-top:84px}
+  .bar .box{gap:6px 8px;padding-block:6px}
+  .bar .brand{gap:6px}
+  .bar .btn{padding:4px 12px}
+  .languages summary{padding-inline:9px;gap:7px}
+  .bar .brand img{display:none}
+  .bar .btn{margin-left:auto}
+  .bar .box:has(.btn) .languages{margin-left:auto}
+  .bar .box:has(.btn) .brand{margin-right:0}
+}
+@media(max-width:23rem){
+  .bar .btn{display:none} /* the store buttons are right below */
+  .all dl>div{grid-template-columns:1fr;gap:0}
+  .chip ol>li{grid-template-columns:1fr}
+  .speed .bars div{flex-wrap:wrap}
+}
+@media print{.languages,.suggestion{display:none!important}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="suggestion" hidden><a></a><button type="button" aria-label="Schließen">×</button></div>
+<header class="bar">
+  <div class="box">
+    <a class="brand" href="../"><img src="../../assets/icon/icon.svg" width="34" height="34" alt="">VoiceLab</a>
+    <nav aria-label="Hauptmenü">
+      <a href="../#editor">Editor</a>
+      <a href="../#tools">Tools</a>
+      <a href="../#private">Datenschutz</a>
+    </nav>
+    <details class="languages">
+  <summary aria-label="Sprache · Deutsch"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
+  <div><a href="../../text-to-speech-offline/" lang="en" hreflang="en"><img class="flag" src="../../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="./" lang="de" hreflang="de" aria-current="page"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="../../es/text-to-speech-offline/" lang="es" hreflang="es"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español</a></div>
+</details>
+    <a class="btn" href="#get">App holen</a>
+  </div>
+</header>
+<script>
+(() => {
+  const menu = document.querySelector('.languages')
+  const choices = [...menu.querySelectorAll('a')]
+  const hint = document.querySelector('.suggestion')
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español"}
+  const preferred = (navigator.languages || [navigator.language])
+    .map(code => code.toLowerCase().split(/[-_]/)[0])
+    .find(code => Object.hasOwn(messages, code))
+  const link = choices.find(a => a.lang === preferred)
+  const update = () => {
+    for (const a of choices) a.hash = location.hash
+    if (link) hint.querySelector('a').href = link.href
+  }
+  update()
+  addEventListener('hashchange', update)
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
+  hint.querySelector('button').onclick = () => { hint.hidden = true }
+  if (link && !link.hasAttribute('aria-current') &&
+      (!document.referrer || new URL(document.referrer).origin !== location.origin)) {
+    const a = hint.querySelector('a')
+    a.lang = preferred
+    a.textContent = messages[preferred]
+    hint.hidden = false
+  }
+})()
+
+</script>
+<main id="main" style="--wx:-2080px">
+  <article class="box">
+    <nav class="crumbs" aria-label="Du bist hier"><ol><li><a href="../">VoiceLab</a></li><li aria-current="page">Offline vorlesen lassen</li></ol></nav>
+    <div class="part top">
+      <div class="head">
+        <h1>Text oder ein Dokument offline vorlesen lassen</h1>
+        <p class="answer">Das Tool Sprechen in VoiceLab liest Text in 31 Sprachen vor und speichert ihn als Audiodatei. Die Stimme entsteht auf dem Handy und braucht kein Internet, sobald die App eingerichtet ist. Getippter Text und TXT-Dateien sind gratis, bis zu 1.500 Zeichen auf einmal. PDFs und E-Books brauchen Pro.</p>
+        <div class="stores" id="get">
+          <a href="https://apps.apple.com/app/id6761100598"><img src="../../assets/badges/app-store-de.svg" width="119.66407" height="40" alt="Laden im App Store"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="../../assets/badges/google-play-de.png" width="646" height="250" alt="Jetzt bei Google Play"></a>
+        </div>
+      </div>
+      <section class="how">
+        <h2>Lass dein Handy vorlesen</h2>
+        <ol class="steps">
+          <li>Öffne auf der Startseite <b>Sprechen</b>.</li>
+          <li>Tippe oder füge deinen Text ein, oder öffne unter <b>Datei</b> ein Dokument.</li>
+          <li>Wähle bei einem langen Dokument die Seiten oder Kapitel, die du hören möchtest.</li>
+          <li>Wähle unter <b>Stimme &amp; Einstellungen</b> Sprache, Stimme und Tempo. Tippe auf eine Stimme, um eine Probe zu hören.</li>
+          <li>Tippe auf <b>Erzeugen</b>. Hör es dir an und sichere das Audio mit <b>Speichern</b> oder <b>Exportieren</b>.</li>
+        </ol>
+      </section>
+      <figure>
+        <div class="shot" style="--ar:720/1304"><picture><source type="image/avif" srcset="../../assets/screens/speak-text-440.avif 440w, ../../assets/screens/speak-text-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/speak-text-440.webp" srcset="../../assets/screens/speak-text-440.webp 440w, ../../assets/screens/speak-text-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="Seite Sprechen mit einem getippten Text, Knöpfen für Lachen und Atmen und der gewählten Stimme unten" fetchpriority="high"></picture></div>
+        <figcaption>Tippe einen Text oder öffne eine Datei.</figcaption>
+      </figure>
+    </div>
+    <div class="part more">
+      <section class="know">
+        <h2>Stimmen, Dokumente und Limits</h2>
+        <dl>
+          <div><dt>Sprachen</dt><dd>Arabisch, Bulgarisch, Dänisch, Deutsch, Englisch, Estnisch, Finnisch, Französisch, Griechisch, Hindi, Indonesisch, Italienisch, Japanisch, Koreanisch, Kroatisch, Lettisch, Litauisch, Niederländisch, Polnisch, Portugiesisch, Rumänisch, Russisch, Schwedisch, Slowakisch, Slowenisch, Spanisch, Tschechisch, Türkisch, Ukrainisch, Ungarisch und Vietnamesisch.</dd></div>
+          <div><dt>Stimmen</dt><dd>Fünf weibliche und fünf männliche, von halbem bis doppeltem Tempo.</dd></div>
+          <div><dt>Dokumente</dt><dd>TXT und Markdown mit Free. PDF, EPUB, MOBI und FB2 mit Pro.</dd></div>
+          <div><dt>Nicht möglich</dt><dd>Gescannte Seiten, weil VoiceLab keinen Text in Bildern lesen kann, und PDFs mit Passwort.</dd></div>
+          <div><dt>Audio</dt><dd>WAV, MP3 und FLAC. Mit Pro auch M4A, OGG und andere.</dd></div>
+        </dl>
+      </section>
+      <figure>
+        <div class="shot" style="--ar:720/1080"><picture><source type="image/avif" srcset="../../assets/screens/tool-speak-440.avif 440w, ../../assets/screens/tool-speak-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/tool-speak-440.webp" srcset="../../assets/screens/tool-speak-440.webp 440w, ../../assets/screens/tool-speak-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="Fertiges Audio mit Wellenform und dem Text darunter, Satz für Satz" loading="lazy" decoding="async"></picture></div>
+        <figcaption>Tippe auf einen Satz, um dorthin zu springen.</figcaption>
+      </figure>
+      <div class="rest">
+        <section class="ask">
+          <h2>Fragen</h2>
+          <h3>Wie lang sind 1.500 Zeichen?</h3>
+          <p>Gut anderthalb Minuten Sprache. Die 12.000 Gratiszeichen im Monat reichen für etwa 13 Minuten.</p>
+          <h3>Kann es Chinesisch vorlesen?</h3>
+          <p>Ja, mit einem anderen Stimmmodell aus der Bibliothek, das du einmal lädst.</p>
+          <h3>Können zwei Personen miteinander sprechen?</h3>
+          <p>Nimm das Tool <b>Dialog</b>. Es gibt jedem Sprecher in deinem Skript eine Stimme.</p>
+        </section>
+        <section class="all">
+          <h2>Alle 14 Tools</h2>
+          <dl>
+            <div><dt>Sprache &amp; Text</dt><dd><ul><li><a href="../transcribe-audio-offline/">Transkribieren</a></li><li><a href="../add-captions-to-video-offline/">Untertitel</a></li><li><a href="../translate-video-offline/">Übersetzen</a></li><li>Satzzeichen</li><li>Sprach-ID</li></ul></dd></div>
+            <div><dt>Stimmen</dt><dd><ul><li aria-current="true">Sprechen</li><li>Dialog</li><li><a href="../clone-voice-on-phone/">Stimmklonen</a></li><li>Wer sprach wann</li><li>Stimme isolieren</li></ul></dd></div>
+            <div><dt>Audio</dt><dd><ul><li>Bereinigen</li><li><a href="../separate-vocals-and-music-on-phone/">Quellentrennung</a></li><li>Audio-Tagging</li><li>Sprachaktivität</li></ul></dd></div>
+          </dl>
+          <a class="what" href="../#tools">Was jedes Tool macht</a>
+        </section>
+      </div>
+    </div>
+  </article>
+  <nav class="next" aria-labelledby="h-next">
+    <div class="box">
+      <h2 id="h-next">Weiterlesen</h2>
+      <ul>
+        <li><a href="../clone-voice-on-phone/">Eine Stimme auf dem Handy klonen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="../translate-video-offline/">Ein Video offline übersetzen, als Untertitel und als Stimme<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </nav>
+</main>
+<footer class="foot">
+  <div class="box">
+    <nav aria-label="Anleitungen"><b>Anleitungen</b><a href="../add-captions-to-video-offline/">Untertitel offline hinzufügen</a><a href="../translate-video-offline/">Ein Video übersetzen</a><a href="../separate-vocals-and-music-on-phone/">Gesang trennen</a><a href="../clone-voice-on-phone/">Eine Stimme klonen</a><a href="../transcribe-audio-offline/">Audio transkribieren</a><a href="./" aria-current="page">Text vorlesen lassen</a></nav>
+    <span>VoiceLab von XDcobra</span>
+    <a href="../../privacy-policy.html?lang=de">Datenschutzerklärung</a>
+    <a href="../../terms-of-use.html?lang=de">Nutzungsbedingungen</a>
+    <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+  </div>
+</footer>
+</body>
+</html>

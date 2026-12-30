@@ -97,6 +97,7 @@ header,main,footer{position:relative;z-index:1}
 .out>div{position:absolute;left:0;top:calc(var(--u)*var(--y));height:calc(var(--u)*var(--h));display:flex;gap:3px;white-space:nowrap}
 .out span{display:flex;align-items:center;height:100%;padding:0 calc(var(--u)*16);border-radius:calc(var(--u)*11);font-size:calc(var(--u)*24);font-weight:600;flex:none;overflow:hidden}
 .out span:first-child{padding-left:42px}
+.out .v{gap:36px}
 .out .c span{background:var(--cap)} .out .v span{background:var(--voice)}
 .out .s span{background:var(--snd);width:1500px} .out .m span{background:var(--music);width:1500px}
 .out .p span{padding:0;width:1500px;background:url(../assets/screens/film.webp) 0 0/auto 100%;background:image-set(url(../assets/screens/film.avif) type("image/avif"),url(../assets/screens/film.webp) type("image/webp")) 0 0/auto 100%}
@@ -182,7 +183,7 @@ header,main,footer{position:relative;z-index:1}
 .foot nav b{font-weight:450}
 
 @media (min-width:900px){
-  .js .kit{--rh:clamp(33px,4.6vh,43px);--fan:clamp(84px,calc(84px + (100vw - 1024px)*.33),190px);--list:clamp(256px,22vw,280px);--gap:clamp(28px,5vw,84px)}
+  .js .kit{--rh:clamp(33px,4.6vh,43px);--fan:clamp(84px,calc(84px + (100vw - 1024px)*.33),190px);--list:clamp(256px,23.6vw,312px);--gap:clamp(28px,5vw,84px)}
   .js .kit .box{position:relative;height:calc(var(--rh)*14.8)}
   .js .kit ol{display:block;overflow:visible;padding:0 0 0 var(--fan);width:calc(var(--fan) + var(--list));position:relative}
   .js .kit li{display:block;border:0;border-radius:0;background:none;overflow:visible}
@@ -324,6 +325,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
 }
 @media print{.languages,.suggestion{display:none!important}}
 
+.js .kit h3 button>span{flex:none;max-width:100%;overflow-wrap:normal}
 </style>
 <link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/">
 <link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/">
@@ -406,14 +408,14 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
         </div>
       </div>
       <div class="stage" data-wave="e-6 62 34 .75; e40 62 20 0; 124 70 40 0" data-wave-mid="e-6 64 34 .8; e50 66 20 0; 130 74 40 0" data-wave-small="e-6 63 50 .8; e50 66 60 .3; 130 74 70 0">
-        <div class="phone"><picture><source type="image/avif" srcset="../assets/screens/editor-440.avif 440w, ../assets/screens/editor-720.avif 720w" sizes="(min-width:900px) 380px, 64vw"><img src="../assets/screens/editor-440.webp" srcset="../assets/screens/editor-440.webp 440w, ../assets/screens/editor-720.webp 720w" sizes="(min-width:900px) 380px, 64vw" width="720" height="1456" alt="El editor con un vídeo de un faro: subtítulos en inglés y español, hablantes, una voz en off en español y música en la línea de tiempo" fetchpriority="high"></picture></div>
+        <div class="phone"><picture><source type="image/avif" srcset="../assets/screens/editor-440.avif 440w, ../assets/screens/editor-720.avif 720w" sizes="(min-width:900px) 380px, 64vw"><img src="../assets/screens/editor-440.webp" srcset="../assets/screens/editor-440.webp 440w, ../assets/screens/editor-720.webp 720w" sizes="(min-width:900px) 380px, 64vw" width="720" height="1456" alt="El editor con un vídeo de un faro: subtítulos en dos idiomas, hablantes, una voz en off y música en la línea de tiempo" fetchpriority="high"></picture></div>
         <div class="out" aria-hidden="true">
-          <div class="c" style="--y:650;--h:56;--n:0"><span>Especially then.</span><span>Night is falling over the bay.</span><span>And the light?</span><span>The light stays on until morning.</span><span>Who looks after it?</span><span>My grandfather did, for 40 years.</span><span>Every evening he climbed 112 steps.</span><span>Even when it stormed?</span></div>
-          <div class="c" style="--y:717;--h:56;--n:1"><span>Siempre.</span><span>Cae la noche.</span><span>La luz sigue encendida.</span><span>¿Quién la cuida?</span><span>Mi abuelo, cuarenta años.</span><span>Cada noche subía ciento doce escalones.</span><span>Siempre.</span></div>
-          <div class="p" style="--y:786;--h:92;--n:2"><span></span></div>
-          <div class="s" style="--y:890;--h:48;--n:3"><span style="color:#64D2FF"><i class="beat"></i></span></div>
-          <div class="v" style="--y:1006;--h:63;--n:4"><span>Siempre.</span><span style="margin-left:60px">Cae la noche.</span><span style="margin-left:34px">La luz sigue encendida.</span><span style="margin-left:70px">¿Quién la cuida?</span><span style="margin-left:26px">Mi abuelo, cuarenta años.</span></div>
-          <div class="m" style="--y:1152;--h:63;--n:5"><span style="color:#F7C98B"><i class="beat"></i></span></div>
+          <div class="c" style="--y:604;--h:52;--n:0"><span>Especially then.</span><span>Night is falling over the bay.</span><span>And the light?</span><span>The light stays on until morning.</span><span>Who looks after it?</span><span>My grandfather, for forty years.</span><span>Every evening he climbed 112 steps.</span><span>Even in a storm?</span><span>Especially then.</span></div>
+          <div class="c" style="--y:666;--h:52;--n:1"><span>Siempre.</span><span>Cae la noche.</span><span>La luz sigue encendida.</span><span>¿Quién la cuida?</span><span>Mi abuelo, cuarenta años.</span><span>Cada noche subía ciento doce escalones.</span><span>Siempre.</span></div>
+          <div class="p" style="--y:729;--h:86;--n:2"><span></span></div>
+          <div class="s" style="--y:826;--h:45;--n:3"><span style="color:#64D2FF"><i class="beat"></i></span></div>
+          <div class="v" style="--y:934;--h:59;--n:4"><span>Siempre.</span><span>Cae la noche.</span><span>La luz sigue encendida.</span><span>¿Quién la cuida?</span><span>Mi abuelo, cuarenta años.</span><span>Cada noche subía ciento doce escalones.</span><span>Siempre.</span></div>
+          <div class="m" style="--y:1003;--h:59;--n:5"><span style="color:#F7C98B"><i class="beat"></i></span></div>
         </div>
       </div>
     </div>
@@ -480,7 +482,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
           <h3 id="t-translate"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M8 4v2M6 6c0 4 3 7 6 8M10 6c-1 3-3 6-6 8M13 20l4-9 4 9M14.5 17h5"/></svg><span>Traducir</span></h3>
           <div class="more">
             <div class="say"><p>Escribe en tu idioma un mensaje de voz en otra lengua.</p><a id="g-translate" href="translate-video-offline/" aria-labelledby="g-translate t-translate">Paso a paso</a></div>
-            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-translate-440.avif 440w, ../assets/screens/tool-translate-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-translate-440.webp" srcset="../assets/screens/tool-translate-440.webp 440w, ../assets/screens/tool-translate-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Un mensaje de voz en alemán con su traducción al inglés" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-translate-440.avif 440w, ../assets/screens/tool-translate-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-translate-440.webp" srcset="../assets/screens/tool-translate-440.webp 440w, ../assets/screens/tool-translate-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Un mensaje de voz con su traducción" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g1">
@@ -494,7 +496,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
           <h3 id="t-language"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg><span>Identificación de idioma</span></h3>
           <div class="more">
             <div class="say"><p>Te dice qué idiomas se hablan.</p><a id="g-language" href="identify-spoken-language/" aria-labelledby="g-language t-language">Paso a paso</a></div>
-            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-language-440.avif 440w, ../assets/screens/tool-language-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-language-440.webp" srcset="../assets/screens/tool-language-440.webp 440w, ../assets/screens/tool-language-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Un clip con partes en alemán, español e inglés en una barra de color" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-language-440.avif 440w, ../assets/screens/tool-language-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-language-440.webp" srcset="../assets/screens/tool-language-440.webp 440w, ../assets/screens/tool-language-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Un clip con partes en tres idiomas en una barra de colores" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g2 gap">
@@ -515,7 +517,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
           <h3 id="t-cloning"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM3 20c1-4 3.5-6 6-6s5 2 6 6M16 6c2 1 2 5 0 6M18.5 4c3.5 2 3.5 8 0 10"/></svg><span>Clonación de voz</span></h3>
           <div class="more">
             <div class="say"><p>Copia una voz a partir de 10 a 20 segundos. La tuya, u otra con permiso.</p><a id="g-cloning" href="clone-voice-on-phone/" aria-labelledby="g-cloning t-cloning">Paso a paso</a></div>
-            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-cloning-440.avif 440w, ../assets/screens/tool-cloning-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-cloning-440.webp" srcset="../assets/screens/tool-cloning-440.webp 440w, ../assets/screens/tool-cloning-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Clonación de voz, con la muestra arriba y el texto nuevo debajo" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-cloning-440.avif 440w, ../assets/screens/tool-cloning-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-cloning-440.webp" srcset="../assets/screens/tool-cloning-440.webp 440w, ../assets/screens/tool-cloning-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Resultado de la clonación de voz: el audio nuevo, su texto y la comparación con la voz original" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g2">

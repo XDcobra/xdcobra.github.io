@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceLab: offline video editor and 14 voice tools</title>
+<meta name="description" content="Edit video, sound and voices on your phone. VoiceLab writes captions, translates them, speaks them in a new voice and splits speech from music. The AI runs offline. 14 voice tools included.">
+<meta name="theme-color" content="#0B2118">
+<link rel="canonical" href="https://xdcobra.github.io/voicelab/">
+<link rel="describedby" type="text/markdown" href="https://xdcobra.github.io/voicelab/llms.txt">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xdcobra.github.io/voicelab/">
+<meta property="og:title" content="VoiceLab: edit video, sound and voices offline">
+<meta property="og:description" content="A full editor with offline AI for captions, translation and voices. 14 voice tools included.">
+<meta property="og:image" content="https://xdcobra.github.io/voicelab/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VoiceLab editor on a phone with captions, voice and music on the timeline">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/wix-madefor-display.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "VoiceLab", "url": "https://xdcobra.github.io/voicelab/", "operatingSystem": "iOS, iPadOS, Android", "applicationCategory": "MultimediaApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "installUrl": ["https://apps.apple.com/app/id6761100598", "https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"]}</script>
+<script>document.documentElement.className='js'</script>
+<style>
+@font-face{font-family:"Wix Madefor Display";src:url(assets/fonts/wix-madefor-display.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --bg:#0B2118;--deep:#081A12;--panel:#122C20;--line:#2A4C3B;
+  --ink:#ECF6EF;--mute:#A9C6B6;
+  --green:#3BD879;--violet:#A98DF8;--blue:#4FC4EA;
+  --cap:#5B3A86;--cap2:#7B4DB5;--voice:#1F6B39;--snd:#14425A;--music:#7F500D;--pic:#24443A;
+  --ease:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);
+  --pad:clamp(20px,5vw,72px);--wide:1240px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);scroll-padding-top:84px;-webkit-text-size-adjust:100%;scrollbar-color:#3d6b54 var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 1.0625rem/1.55 "Wix Madefor Display",system-ui,sans-serif;overflow-x:clip;position:relative;-webkit-font-smoothing:antialiased}
+::selection{background:var(--green);color:#06150d}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.1vw,4.75rem)}
+h2{font-size:clamp(2rem,3.7vw,3.35rem)}
+h3{font-size:1.375rem;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:#6fa287}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit;background:none}
+.box{max-width:calc(var(--wide) + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.lead{color:#CFE3D7;font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.5;max-width:58ch}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--green);color:#06150d;padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+section{position:relative}
+
+/* the wave: drawn on canvas tiles behind everything */
+#wave{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#wave canvas{position:absolute;left:0;display:block}
+header,main,footer{position:relative;z-index:1}
+
+/* bar on top */
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
+.moved .bar{border-color:var(--line)}
+.bar .box{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);height:64px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.1875rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px}
+.bar nav{display:flex;gap:clamp(4px,1.6vw,20px)}
+.bar nav a{display:flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;color:#CFE3D7;font-weight:550}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--green);color:#06150d;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s}
+.btn:active,.stores a:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.bar nav a:hover{color:#fff;text-decoration:underline}.btn:hover{background:#5BE792}.stores a:hover{transform:translateY(-2px)}}
+
+.stores{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.stores a{display:block;border-radius:9px;transition:transform .16s var(--ease)}
+.stores img{height:50px;width:auto}
+
+/* the phone: a plain outline around the real screen */
+.phone{--u:calc(var(--pw)/720);width:var(--pw);position:relative;background:#050B08;border-radius:calc(var(--u)*62);padding:0;box-shadow:0 0 0 calc(var(--u)*16) #050B08,0 0 0 calc(var(--u)*16 + 1.5px) #3E6A55,0 40px 70px -20px rgba(0,0,0,.65)}
+.phone img{width:100%;border-radius:calc(var(--u)*46)}
+
+/* hero */
+.hero{padding:clamp(20px,4.6vh,48px) 0 40px;overflow-x:clip}
+.hero .box{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(36px,5vw,80px);align-items:start}
+.stage{--pw:clamp(236px,min(27vw,calc((100svh - 252px)/2.05)),410px);position:relative;margin-right:clamp(0px,9vw,150px);margin-top:14px}
+.hero .say{display:grid;gap:clamp(16px,2.6vh,26px);padding-top:clamp(4px,3vh,36px);max-width:690px}
+.hero h1 span{display:block;color:var(--green)}
+.points{display:grid;grid-template-columns:repeat(2,max-content);gap:12px clamp(16px,3vw,40px);list-style:none;margin:0 0 8px;padding:0;font-size:1.0625rem;font-weight:600;color:var(--ink)}
+.points li{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.points svg{width:23px;height:23px;flex:none;color:var(--green)}
+@media (max-width:480px){.points{font-size:.9375rem;gap:11px 14px}.points li{gap:8px}.points svg{width:20px;height:20px}}
+@media (max-width:350px){.points{grid-template-columns:max-content}}
+.hero .fine{color:var(--mute);font-size:.9375rem}
+.out{--u:calc(var(--pw)/720);position:absolute;left:calc(100% - 24px);top:0;height:100%;width:1500px;z-index:-1;clip-path:inset(-20px -100vw -20px 0)}
+.out>div{position:absolute;left:0;top:calc(var(--u)*var(--y));height:calc(var(--u)*var(--h));display:flex;gap:3px;white-space:nowrap}
+.out span{display:flex;align-items:center;height:100%;padding:0 calc(var(--u)*16);border-radius:calc(var(--u)*11);font-size:calc(var(--u)*24);font-weight:600;flex:none;overflow:hidden}
+.out span:first-child{padding-left:42px}
+.out .c span{background:var(--cap)} .out .v span{background:var(--voice)}
+.out .s span{background:var(--snd);width:1500px} .out .m span{background:var(--music);width:1500px}
+.out .p span{padding:0;width:1500px;background:url(assets/screens/film.webp) 0 0/auto 100%;background:image-set(url(assets/screens/film.avif) type("image/avif"),url(assets/screens/film.webp) type("image/webp")) 0 0/auto 100%}
+.beat{display:block;width:100%;height:58%;background:currentColor;opacity:.75;-webkit-mask:var(--beat) 0 50%/auto 100% repeat-x;mask:var(--beat) 0 50%/auto 100% repeat-x;--beat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30' viewBox='0 0 120 30'%3E%3Cpath d='M2 11v8M7 6v18M12 9v12M17 13v4M22 3v24M27 8v14M32 5v20M37 12v6M42 14v2M47 9v12M52 2v26M57 7v16M62 11v8M67 13v4M72 6v18M77 4v22M82 10v10M87 14v2M92 8v14M97 3v24M102 9v12M107 12v6M112 7v16M117 13v4' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* editor */
+.editor{padding:clamp(48px,7vh,72px) 0 0}
+.head{display:grid;gap:18px;max-width:940px}
+.hang{display:grid;grid-template-columns:1.12fr 1fr 1.05fr .92fr;gap:clamp(20px,2.6vw,38px);margin-top:clamp(32px,5vh,56px);align-items:start}
+.hang li:nth-child(1){margin-top:56px}.hang li:nth-child(2){margin-top:0}.hang li:nth-child(3){margin-top:78px}.hang li:nth-child(4){margin-top:22px}
+.shot{border-radius:20px;overflow:hidden;background:#0A0A0A;border:1.5px solid #3E6A55;box-shadow:0 30px 50px -24px rgba(0,0,0,.7);aspect-ratio:var(--ar)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% var(--at,0)}
+.hang h3{margin:22px 0 8px}
+.hang p{color:#CFE3D7}
+
+/* everything the editor does, on a timeline */
+.line{margin-top:clamp(40px,6vh,60px);background:var(--deep);border-block:1px solid var(--line);position:relative;overflow:hidden}
+.line .box{position:relative;padding-block:clamp(36px,5vh,52px)}
+.ruler{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;color:var(--mute)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,5vw,72px);margin-top:32px}
+.parts h4{margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;font-size:1.1875rem;font-weight:700;letter-spacing:-.01em}
+.parts h4 svg{flex:none;width:24px;height:24px;color:var(--c)}
+.parts li{position:relative;padding:4px 0 4px 35px;color:#CFE3D7;text-wrap:balance}
+.parts li .star{position:absolute;left:5px;top:.72em;width:14px;height:14px;color:var(--c)}
+.line h3{font-size:clamp(1.5rem,2.3vw,2rem);color:var(--ink)}
+.star{width:15px;height:15px;flex:none}
+.pro{font-size:.8125rem;font-weight:700;border:1.5px solid currentColor;border-radius:6px;padding:0 6px;line-height:1.45;margin-left:4px;white-space:nowrap}
+
+/* 14 tools: a row to swipe; with a script and room, a list beside its screen */
+.tools{padding:clamp(56px,9vh,96px) 0 0}
+.kit{margin-top:28px}
+.kit ol{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 22px;scroll-padding-inline:var(--pad);scrollbar-width:thin;overscroll-behavior-x:contain}
+.kit li{flex:0 0 min(76vw,310px);scroll-snap-align:start;display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:22px;background:var(--panel);overflow:hidden}
+.kit li h3{display:flex;align-items:center;gap:11px;padding:16px 18px 6px;font-size:1.1875rem}
+.kit svg.i{width:24px;height:24px;flex:none;color:var(--g)}
+.kit .more{display:flex;flex-direction:column;flex:1}
+.kit .more p{padding:0 18px 16px;color:#CFE3D7;font-size:1rem;line-height:1.45;flex:1}
+.kit .more .shot{border:0;border-top:1.5px solid var(--line);border-radius:0;box-shadow:none;aspect-ratio:720/860}
+.fan,.kit h3 small{display:none}
+.g1{--g:var(--green)}.g2{--g:var(--violet)}.g3{--g:var(--blue)}
+
+/* in and out, private, free and pro, end */
+.facts{padding:clamp(104px,17vh,168px) 0 0}
+.facts .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,6vw,96px);align-items:start}
+.facts .stay{display:grid;gap:18px}
+.facts .stay p{color:#CFE3D7;max-width:54ch}
+.facts dl{display:grid}
+.facts dl>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;padding:15px 0;border-top:1px solid var(--line)}
+.facts dl>div:last-child{border-bottom:1px solid var(--line)}
+.facts dt{font-weight:700}
+.facts dd{color:#CFE3D7}
+.facts dd span,.nb{white-space:nowrap}
+/* AI chip: bars to scale, --v is the share of the longest one */
+.speed{padding:clamp(60px,10vh,112px) 0 0;scroll-margin-top:-20px}
+.speed .bars{--n:8.6rem;display:grid;gap:18px;margin:clamp(28px,4.5vh,44px) 0 24px}
+.speed .bars li{display:grid;grid-template-columns:min(17rem,30%) minmax(0,1fr);gap:4px 28px;align-items:center;font-size:1.1875rem;font-weight:600;line-height:1.35;text-wrap:balance}
+.speed .bars div{display:flex;align-items:center;gap:16px;min-height:3.25rem}
+.speed .bars i{flex:none;width:max(3px,calc((100% - var(--n))*var(--v)));height:2.5rem;border-radius:min(9px,calc(var(--v)*200px));background:var(--green)}
+.speed .bars b{font-size:3.25rem;font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
+.speed .bars .cpu{color:var(--mute)}
+.speed .bars .cpu i{background:var(--mute)}
+.speed .bars .cpu b{color:var(--mute);font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+.speed .fine{color:var(--mute);font-size:.9375rem;max-width:74ch}
+.plans{padding:clamp(60px,10vh,112px) 0 0}
+.plans table{width:100%;border-collapse:collapse;margin-top:28px;background:var(--deep)}
+.plans th,.plans td{text-align:left;padding:13px 18px;border-top:1px solid var(--line);vertical-align:top}
+.plans tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+.plans thead th{font-size:1.25rem;border-top:0;background:var(--bg)}
+.plans thead th:last-child{color:var(--green)}
+.plans tbody th{font-weight:550;color:var(--mute);width:27%}
+.plans td{width:36.5%;font-variant-numeric:tabular-nums}
+.get{padding:clamp(72px,12vh,130px) 0 clamp(56px,9vh,96px);text-align:center}
+.get .box{display:grid;justify-items:center;gap:22px}
+.get img.icon{width:112px;height:112px}
+.get .stores{justify-content:center}
+.foot{border-top:1px solid var(--line);background:var(--deep)}
+.foot .box{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding-block:14px;font-size:1rem;color:var(--mute)}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+.foot span{margin-right:auto}
+.foot nav{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:0 26px;align-items:center}
+.foot nav b{font-weight:450}
+
+@media (min-width:900px){
+  .js .kit{--rh:clamp(33px,4.6vh,43px);--fan:clamp(84px,calc(84px + (100vw - 1024px)*.33),190px);--list:clamp(256px,22vw,280px);--gap:clamp(28px,5vw,84px)}
+  .js .kit .box{position:relative;height:calc(var(--rh)*14.8)}
+  .js .kit ol{display:block;overflow:visible;padding:0 0 0 var(--fan);width:calc(var(--fan) + var(--list));position:relative}
+  .js .kit li{display:block;border:0;border-radius:0;background:none;overflow:visible}
+  .js .kit li.gap{margin-top:calc(var(--rh)*.4)}
+  .js .kit li h3{padding:0;font-size:1.0625rem;letter-spacing:-.005em}
+  .js .kit h3 button{display:flex;align-items:center;gap:12px;width:100%;height:var(--rh);padding:0 14px 0 10px;border:0;border-radius:10px;background:none;text-align:left;font-weight:550;cursor:pointer;transition:background-color .16s,color .16s;color:#D5E7DC}
+  .js .kit [aria-pressed=true] h3 button,.js .kit li.on h3 button{background:var(--panel);color:#fff;font-weight:700}
+  .js .kit .more{position:absolute;left:calc(var(--fan) + var(--list) + var(--gap));top:0;width:calc(min(100vw,var(--wide) + 2*var(--pad)) - 2*var(--pad) - var(--fan) - var(--list) - var(--gap));height:calc(var(--rh)*14.8);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:center;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .24s var(--ease),visibility 0s .2s}
+  .js .kit li.on .more{visibility:visible;opacity:1;transform:none;transition:opacity .22s var(--ease),transform .26s var(--ease),visibility 0s}
+  .js .kit.key .more{transition:none!important}
+  .js .kit .more .shot{height:100%;width:auto;aspect-ratio:720/1304;border:1.5px solid #3E6A55;border-radius:22px;order:-1;box-shadow:0 30px 50px -24px rgba(0,0,0,.7)}
+  .js .kit .more p{padding:0;font-size:clamp(1.125rem,1.7vw,1.5rem);line-height:1.4;color:var(--ink);max-width:19em}
+  .js .kit .fan{display:block;position:absolute;left:var(--pad);top:0;width:calc(var(--fan) - 6px);height:100%}
+    .js .kit h3 small{display:block;margin-left:auto;white-space:nowrap;font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--g)}
+  .fan svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .fan path{fill:none;stroke:var(--g);stroke-width:1.6;opacity:.42;vector-effect:non-scaling-stroke;transition:opacity .2s}
+  .fan path.on{opacity:1;stroke-width:4}
+}
+@media (min-width:900px) and (pointer:coarse){.js .kit{--rh:44px}}
+html:not(.js) .kit .box{max-width:none;padding:0}
+html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/100% auto no-repeat}
+@media (min-width:1384px){html:not(.js) .kit ol{padding-inline:calc((100vw - 1240px)/2);scroll-padding-inline:calc((100vw - 1240px)/2)}}
+@media (hover:hover) and (pointer:fine){.js .kit h3 button:hover{background:rgba(59,216,121,.09)}}
+@media (max-width:1100px) and (min-width:900px){.js .kit .more p{font-size:1.0625rem}}
+@media (max-width:899px){
+  .bar nav a:nth-child(3){display:none}
+  .stage{--pw:min(33vw,280px);margin-right:0}
+  .hang{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding:4px var(--pad) 18px;scroll-padding-inline:var(--pad);gap:18px;scrollbar-width:thin}
+  .hang li{flex:0 0 min(74vw,300px);scroll-snap-align:start;margin-top:0!important}
+  .hang .shot{aspect-ratio:720/900}
+  .kit .box{padding:0}
+  .facts{padding-top:112px}
+  .parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts .box{gap:30px}
+  .facts .box{grid-template-columns:1fr}
+}
+@media (max-width:639px){
+  .hero .box{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .stage{--pw:min(64vw,300px);justify-self:center}
+}
+@media (max-width:560px){
+  .speed .bars{--n:5.6rem;gap:14px}
+  .speed .bars li{grid-template-columns:minmax(0,1fr);font-size:1.0625rem}
+  .speed .bars div{gap:12px;min-height:0}
+  .speed .bars i{height:2rem}
+  .speed .bars b{font-size:2.25rem}
+  .speed .bars .cpu b{font-size:1.25rem}
+  .parts{gap:30px 22px;margin-top:22px;font-size:.9375rem;line-height:1.4}
+  .parts h4{margin-bottom:8px;padding-bottom:10px;gap:9px;font-size:1.0625rem}
+  .parts h4 svg{width:21px;height:21px}
+  .parts li{padding:5px 0 5px 22px}
+  .parts li .star{left:3px;top:.62em;width:13px;height:13px}
+  .bar nav{display:none}
+  .stores img{height:46px}
+  .foot nav{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:0 28px;padding-bottom:6px}
+  .foot nav b{grid-column:1/-1;padding-top:8px}
+  .facts dl>div{grid-template-columns:100px minmax(0,1fr);gap:12px}
+  .plans th,.plans td{padding:11px 8px}
+  .plans tbody th{width:28%}
+  .plans thead th:first-child,.plans tbody th{padding-left:0}
+}
+@media (max-width:359px){.foot nav{gap:0 12px;font-size:.9375rem}}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .speed .bars i{clip-path:inset(0 0 0 0 round 9px);transition:clip-path .9s var(--ease)}
+  .speed .bars.wait i{clip-path:inset(0 100% 0 0 round 9px)}
+  .js .out>div{animation:out .9s var(--ease) backwards;animation-delay:calc(.45s + var(--n)*70ms)}
+  @keyframes out{from{transform:translateX(-420px)}}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+
+@media (min-width:900px){.js #tools{scroll-margin-top:-60px}}
+/* only for a larger default font: at 16px each of these is off or changes nothing */
+@media (min-width:900px){.js .kit li h3{font-size:min(1.0625rem,20px)}.js .kit h3 small{font-size:min(.875rem,14px)}}
+@media (min-width:900px) and (max-width:48rem){.js .kit .more p{font-size:min(.9375rem,19px);hyphens:auto;-webkit-hyphens:auto}}
+@media (max-width:26rem){.bar nav{display:none}}
+@media (max-width:21.5rem),(min-width:400px) and (max-width:22.9rem){.points{grid-template-columns:max-content}}
+@media (max-width:19.9rem){.plans table{font-size:1rem}.plans th,.plans td{padding-inline:5px}}
+@media (max-width:18.6rem){.brand img{display:none}.btn{padding:0 12px;font-size:.8125rem}}
+@media (max-width:15.9rem){.plans table{font-size:.8125rem}}
+</style>
+</head>
+<body>
+<div id="wave" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="box">
+    <a class="brand" href="./"><img src="assets/icon/icon.svg" width="34" height="34" alt="">VoiceLab</a>
+    <nav aria-label="Main">
+      <a href="#editor">Editor</a>
+      <a href="#tools">Tools</a>
+      <a href="#private">Privacy</a>
+    </nav>
+    <a class="btn" href="#get">Get the app</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" data-wave="-8 104 60 .7; 14 92 76 .85; 40 84 60 .8" data-wave-mid="-14 96 60 .8; 26 84 46 .8" data-wave-small="-14 49 70 .8">
+    <div class="box">
+      <div class="say">
+        <h1>Edit video, sound and voices. <span>Offline.</span></h1>
+        <p class="lead">AI captions, translation and new voices, right on your phone.</p>
+        <ul class="points"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Works in airplane mode</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></svg>No uploads</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>Speaks 31 languages</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>Free to start</li></ul>
+        <div class="stores">
+          <a href="https://apps.apple.com/app/id6761100598"><img src="assets/badges/app-store-en.svg" width="150" height="50" alt="Download on the App Store"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="assets/badges/google-play-en.png" width="168" height="50" alt="Get it on Google Play"></a>
+        </div>
+      </div>
+      <div class="stage" data-wave="e-6 62 34 .75; e40 62 20 0; 124 70 40 0" data-wave-mid="e-6 64 34 .8; e50 66 20 0; 130 74 40 0" data-wave-small="e-6 63 50 .8; e50 66 60 .3; 130 74 70 0">
+        <div class="phone"><picture><source type="image/avif" srcset="assets/screens/editor-440.avif 440w, assets/screens/editor-720.avif 720w" sizes="(min-width:900px) 380px, 64vw"><img src="assets/screens/editor-440.webp" srcset="assets/screens/editor-440.webp 440w, assets/screens/editor-720.webp 720w" sizes="(min-width:900px) 380px, 64vw" width="720" height="1456" alt="The editor with a lighthouse film: English and Spanish captions, speakers, a Spanish voice-over and music on the timeline" fetchpriority="high"></picture></div>
+        <div class="out" aria-hidden="true">
+          <div class="c" style="--y:650;--h:56;--n:0"><span>Especially then.</span><span>Night is falling over the bay.</span><span>And the light?</span><span>The light stays on until morning.</span><span>Who looks after it?</span><span>My grandfather did, for 40 years.</span><span>Every evening he climbed 112 steps.</span><span>Even when it stormed?</span></div>
+          <div class="c" style="--y:717;--h:56;--n:1"><span>Siempre.</span><span>Cae la noche.</span><span>La luz sigue encendida.</span><span>¿Quién la cuida?</span><span>Mi abuelo, cuarenta años.</span><span>Cada noche subía ciento doce escalones.</span><span>Siempre.</span></div>
+          <div class="p" style="--y:786;--h:92;--n:2"><span></span></div>
+          <div class="s" style="--y:890;--h:48;--n:3"><span style="color:#64D2FF"><i class="beat"></i></span></div>
+          <div class="v" style="--y:1006;--h:63;--n:4"><span>Siempre.</span><span style="margin-left:60px">Cae la noche.</span><span style="margin-left:34px">La luz sigue encendida.</span><span style="margin-left:70px">¿Quién la cuida?</span><span style="margin-left:26px">Mi abuelo, cuarenta años.</span></div>
+          <div class="m" style="--y:1152;--h:63;--n:5"><span style="color:#F7C98B"><i class="beat"></i></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="editor" id="editor" aria-labelledby="h-editor">
+    <div class="box">
+      <div class="head" data-wave="124 0 80 0; 100 34 90 .75" data-wave-small="130 60 70 0">
+        <h2 id="h-editor">The AI works on your timeline</h2>
+        <p class="lead">Cut and mix by hand. Leave captions, voices and sound to the AI.</p>
+      </div>
+      <ul class="hang" data-wave="74 16 80 .75; 44 40 120 .7; 14 30 100 .75; -12 44 90 .7; -30 60 60 0" data-wave-small="104 20 70 .7; 50 40 80 .6; -10 34 80 .6; -50 60 60 0">
+        <li><div class="shot" style="--ar:720/1130;--at:0"><picture><source type="image/avif" srcset="assets/screens/captions-440.avif 440w, assets/screens/captions-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="assets/screens/captions-440.webp" srcset="assets/screens/captions-440.webp 440w, assets/screens/captions-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="Caption styles in the editor with two languages on the video" loading="lazy" decoding="async"></picture></div>
+          <h3>Captions from the sound</h3><p>In two languages, in your style.</p></li>
+        <li><div class="shot" style="--ar:720/1010;--at:0"><picture><source type="image/avif" srcset="assets/screens/clone-voice-440.avif 440w, assets/screens/clone-voice-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="assets/screens/clone-voice-440.webp" srcset="assets/screens/clone-voice-440.webp 440w, assets/screens/clone-voice-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="Voice-over page: copy the voice of Emma from the clip" loading="lazy" decoding="async"></picture></div>
+          <h3>A new voice for any line</h3><p>Pick one or copy it from the clip.</p></li>
+        <li><div class="shot" style="--ar:720/960;--at:0"><picture><source type="image/avif" srcset="assets/screens/split-440.avif 440w, assets/screens/split-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="assets/screens/split-440.webp" srcset="assets/screens/split-440.webp 440w, assets/screens/split-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="Timeline with a voice track and a music track made from one clip" loading="lazy" decoding="async"></picture></div>
+          <h3>Speech and music apart</h3><p>Keep the talk, change the song.</p></li>
+        <li><div class="shot" style="--ar:720/1210;--at:100%"><picture><source type="image/avif" srcset="assets/screens/export-440.avif 440w, assets/screens/export-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="assets/screens/export-440.webp" srcset="assets/screens/export-440.webp 440w, assets/screens/export-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="Export page with quality, file type and captions per language" loading="lazy" decoding="async"></picture></div>
+          <h3>Export what you need</h3><p>Video, only sound or only text.</p></li>
+      </ul>
+    </div>
+    <div class="line" data-wave="-34 50 40 0">
+      <div class="box">
+        <div class="ruler"><h3>What the editor can do</h3><b><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg> done by the AI</b></div>
+        <div class="parts">
+          <div style="--c:#B99BFF"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM7 13h4M13 13h4"/></svg>Captions</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Auto captions</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Captions from a script</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Translate</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Fix punctuation</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Detect languages</li><li>Two languages at once</li></ul></div>
+          <div style="--c:#64D2FF"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM16 6.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5M13.5 15c3 0 5 1.5 6 4"/></svg>Speakers</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Find speakers</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Extract one speaker</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Replace a voice</li><li>Names on the video</li><li>Frame by speaker</li></ul></div>
+          <div style="--c:#3BD879"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>Voice</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Voice-over from text</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Cloned voice</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Dialogue voice-over</li><li>Record your own</li><li>Fit lines to their time</li></ul></div>
+          <div style="--c:#F2B45C"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-2.5-2.5M19 16a2.5 2.5 0 1 1-2.5-2.5"/></svg>Sound</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Clean up the voice</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Split voice and music</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Remove pauses</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Find sounds</li><li>Fades and volume points</li><li>Quieter while someone speaks</li></ul></div>
+          <div style="--c:#8FD3B4"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/></svg>Picture</h4><ul><li>Split, trim and crop</li><li>Layers, picture in picture, grid</li><li>Speed 0.25× to 4×</li><li>9:16, 1:1, 4:5 and 16:9</li><li>Blurred background</li><li>Text on the video</li></ul></div>
+          <div style="--c:#7FB6DC"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/></svg>Export</h4><ul><li>MP4 and MOV</li><li>Sound only or text only</li><li>SRT, VTT, ASS and TXT</li><li>MKV and WebM <span class="pro">Pro</span></li><li>Up to 4K, HDR <span class="pro">Pro</span></li><li>Switchable captions <span class="pro">Pro</span></li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools" id="tools" aria-labelledby="h-tools">
+    <div class="box">
+      <div class="head" data-wave="-34 0 40 0" data-wave-small="-50 -40 40 0; -12 -26 34 .8; 50 -24 34 .8; 112 -28 40 .8">
+        <h2 id="h-tools">14 tools for when you need one thing</h2>
+        <p class="lead">No project needed.</p>
+      </div>
+    </div>
+    <div class="kit" id="kit">
+      <div class="box">
+        <div class="fan" aria-hidden="true" data-wave="-20 50 90 .0; -6 50 60 .9; e-3 50 4 .9" data-wave-small="-"><svg viewBox="0 0 182 14.8" preserveAspectRatio="none"><path class="g1" d="M-6 7.4C60 7.4 80 0.50 182 0.50"/><path class="g1" d="M-6 7.4C60 7.4 80 1.50 182 1.50"/><path class="g1" d="M-6 7.4C60 7.4 80 2.50 182 2.50"/><path class="g1" d="M-6 7.4C60 7.4 80 3.50 182 3.50"/><path class="g1" d="M-6 7.4C60 7.4 80 4.50 182 4.50"/><path class="g2" d="M-6 7.4C60 7.4 80 5.90 182 5.90"/><path class="g2" d="M-6 7.4C60 7.4 80 6.90 182 6.90"/><path class="g2" d="M-6 7.4C60 7.4 80 7.90 182 7.90"/><path class="g2" d="M-6 7.4C60 7.4 80 8.90 182 8.90"/><path class="g2" d="M-6 7.4C60 7.4 80 9.90 182 9.90"/><path class="g3" d="M-6 7.4C60 7.4 80 11.30 182 11.30"/><path class="g3" d="M-6 7.4C60 7.4 80 12.30 182 12.30"/><path class="g3" d="M-6 7.4C60 7.4 80 13.30 182 13.30"/><path class="g3" d="M-6 7.4C60 7.4 80 14.30 182 14.30"/></svg></div>
+      <ol aria-label="The 14 tools">
+        <li class="g1">
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Transcribe</span><small>Speech &amp; text</small></h3>
+          <div class="more">
+            <p>Turns speech into text, live or from a file.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-transcribe-440.avif 440w, assets/screens/tool-transcribe-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-transcribe-440.webp" srcset="assets/screens/tool-transcribe-440.webp 440w, assets/screens/tool-transcribe-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Transcript of a meeting with a waveform, play button and timed lines" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g1">
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM7 13h4M13 13h4M7 16h7"/></svg><span>Subtitles</span></h3>
+          <div class="more">
+            <p>Fits your text to a recording as timed captions.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-subtitles-440.avif 440w, assets/screens/tool-subtitles-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-subtitles-440.webp" srcset="assets/screens/tool-subtitles-440.webp 440w, assets/screens/tool-subtitles-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Eleven captions with start times, each with a pencil to edit it" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g1">
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M8 4v2M6 6c0 4 3 7 6 8M10 6c-1 3-3 6-6 8M13 20l4-9 4 9M14.5 17h5"/></svg><span>Translate</span></h3>
+          <div class="more">
+            <p>Writes a foreign voice message in your language.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-translate-440.avif 440w, assets/screens/tool-translate-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-translate-440.webp" srcset="assets/screens/tool-translate-440.webp 440w, assets/screens/tool-translate-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="A German voice message with its English translation" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g1">
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v9M8 18v1M15 8a2 2 0 1 1 1 4l-1 3"/></svg><span>Punctuation</span></h3>
+          <div class="more">
+            <p>Adds commas, periods and capitals.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-punctuation-440.avif 440w, assets/screens/tool-punctuation-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-punctuation-440.webp" srcset="assets/screens/tool-punctuation-440.webp 440w, assets/screens/tool-punctuation-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Text with the added punctuation marked in green" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g1">
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg><span>Language ID</span></h3>
+          <div class="more">
+            <p>Tells you which languages are spoken.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-language-440.avif 440w, assets/screens/tool-language-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-language-440.webp" srcset="assets/screens/tool-language-440.webp 440w, assets/screens/tool-language-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="A clip with German, Spanish and English parts on a coloured bar" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g2 gap">
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>Speak</span><small>Voices</small></h3>
+          <div class="more">
+            <p>Reads text and documents aloud, in 31 languages.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-speak-440.avif 440w, assets/screens/tool-speak-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-speak-440.webp" srcset="assets/screens/tool-speak-440.webp 440w, assets/screens/tool-speak-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Finished audio with a waveform and the text to follow along" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g2">
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h10v7H8l-4 3zM14 9h6v7l-3-2h-5v-2"/></svg><span>Dialogue</span></h3>
+          <div class="more">
+            <p>Gives every speaker in your script a voice.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-dialogue-440.avif 440w, assets/screens/tool-dialogue-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-dialogue-440.webp" srcset="assets/screens/tool-dialogue-440.webp 440w, assets/screens/tool-dialogue-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="A dialogue between Emma and Ben with their lines on a timeline" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g2">
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM3 20c1-4 3.5-6 6-6s5 2 6 6M16 6c2 1 2 5 0 6M18.5 4c3.5 2 3.5 8 0 10"/></svg><span>Voice cloning</span></h3>
+          <div class="more">
+            <p>Copies a voice from 10 to 20 seconds. Yours, or with permission.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-cloning-440.avif 440w, assets/screens/tool-cloning-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-cloning-440.webp" srcset="assets/screens/tool-cloning-440.webp 440w, assets/screens/tool-cloning-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Voice cloning with a voice sample above and the new text below" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g2">
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM16 6.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5M13.5 15c3 0 5 1.5 6 4"/></svg><span>Who spoke when</span></h3>
+          <div class="more">
+            <p>Splits a conversation by speaker.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-who-440.avif 440w, assets/screens/tool-who-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-who-440.webp" srcset="assets/screens/tool-who-440.webp 440w, assets/screens/tool-who-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Two speakers with their parts of the conversation on two lanes" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g2">
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM5 20c1.5-4 4-6 7-6s5.5 2 7 6M3 4h3M18 4h3M3 4v3M21 4v3"/></svg><span>Isolate speaker</span></h3>
+          <div class="more">
+            <p>Keeps one voice, even when others talk over it.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-isolate-440.avif 440w, assets/screens/tool-isolate-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-isolate-440.webp" srcset="assets/screens/tool-isolate-440.webp 440w, assets/screens/tool-isolate-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Switch between the voice, the original and everything else" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g3 gap">
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg><span>Clean up</span><small>Audio</small></h3>
+          <div class="more">
+            <p>Takes the noise out of a recording.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-cleanup-440.avif 440w, assets/screens/tool-cleanup-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-cleanup-440.webp" srcset="assets/screens/tool-cleanup-440.webp 440w, assets/screens/tool-cleanup-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Before and after switch above the waveform of a cleaned recording" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g3">
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6M17 14l3 3-3 3"/></svg><span>Source separation</span></h3>
+          <div class="more">
+            <p>Pulls vocals and music apart.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-separation-440.avif 440w, assets/screens/tool-separation-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-separation-440.webp" srcset="assets/screens/tool-separation-440.webp 440w, assets/screens/tool-separation-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Switch between vocals, original and instrumental" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g3">
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9zM8 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg><span>Audio tagging</span></h3>
+          <div class="more">
+            <p>Recognises sounds and when they happen.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-tagging-440.avif 440w, assets/screens/tool-tagging-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-tagging-440.webp" srcset="assets/screens/tool-tagging-440.webp 440w, assets/screens/tool-tagging-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Timeline with a speech part and a music part" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g3">
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-5 3 10 3-8 2 3h5"/></svg><span>Speech activity</span></h3>
+          <div class="more">
+            <p>Finds the speech and saves it without pauses.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-activity-440.avif 440w, assets/screens/tool-activity-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-activity-440.webp" srcset="assets/screens/tool-activity-440.webp 440w, assets/screens/tool-activity-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Waveform with speech in green, and the numbers for speech, pauses and parts" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" id="private" aria-labelledby="h-private">
+    <div class="box">
+      <div class="stay" data-wave="e-20 -20 4 0; 150 -30 50 0; 104 -24 44 .8; 70 -20 38 .8; 36 -20 38 .8; -10 -14 50 .8; -40 30 60 0" data-wave-small="140 -16 40 0; 106 -14 34 .8; 50 -13 34 .8; -12 -14 34 .8; -50 20 40 0">
+        <h2 id="h-private">Your recordings stay on your phone</h2>
+        <p>The AI runs on the device, even on a plane. Your videos, audio and texts are not uploaded, and you need no account.</p>
+        <p class="fine">Online only for model downloads, purchases, ads, and usage and crash reports. <a href="privacy-policy.html">Privacy policy</a></p>
+      </div>
+      <dl>
+        <div><dt>Opens</dt><dd>Audio, video, text, PDF and <span>e-books</span></dd></div>
+        <div><dt>Saves</dt><dd>Audio, video, subtitles and text</dd></div>
+        <div><dt>Library</dt><dd>More voices, languages and models to download</dd></div>
+        <div><dt>App in</dt><dd lang="en">English, <span lang="de">Deutsch</span>, <span lang="es">Español</span>, <span lang="tr">Türkçe</span>, <span lang="vi">Tiếng Việt</span>, <span lang="ko">한국어</span>, <span lang="zh">中文</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ai-chip:start, filled from speeds.json by website-guides/gen_guides.py -->
+  <section class="speed" id="ai-chip" aria-labelledby="h-speed">
+    <div class="box">
+      <div class="head">
+        <h2 id="h-speed">Offline AI at up to 81× the speed</h2>
+        <p class="lead">The AI chip in newer Snapdragon phones can take over from the processor.</p>
+      </div>
+      <ul class="bars" role="list">
+        <li class="cpu" style="--v:0.0123">Processor <div><i></i><b>1×</b></div></li>
+        <li style="--v:1.0000">Who spoke when <div><i></i><b>81×</b></div></li>
+        <li style="--v:0.4457">Source separation <div><i></i><b>36×</b></div></li>
+        <li style="--v:0.2405">Transcribe, Translate, Language ID <div><i></i><b>19×</b></div></li>
+        <li style="--v:0.0773">Audio tagging <div><i></i><b>6.3×</b></div></li>
+      </ul>
+      <p class="fine">Measured for the fastest AI step of each tool, on a Galaxy S22+ with NPU Turbo against its processor. On iPhone and iPad you can choose Core ML. Everything also works without an AI chip.</p>
+    </div>
+  </section>
+  <!-- ai-chip:end -->
+
+  <section class="plans" aria-labelledby="h-plans">
+    <div class="box">
+      <h2 id="h-plans" data-wave="-40 60 80 0">Free to start, Pro without limits</h2>
+      <table>
+        <thead><tr><th><span class="vh">What you get</span></th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Per run or project</th><td>4 min or 1,500 characters</td><td>No limit</td></tr>
+          <tr><th scope="row">Per month</th><td>40 min and 12,000 characters</td><td>No limit</td></tr>
+          <tr><th scope="row">Export</th><td>1080p with a small mark</td><td>4K and HDR, no mark</td></tr>
+          <tr><th scope="row">Files</th><td>WAV, MP3, FLAC, TXT, MD</td><td>Plus video, PDF, <span class="nb">e-books</span> and more</td></tr>
+          <tr><th scope="row">Ads</th><td>Yes</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="get" id="get" aria-labelledby="h-get" data-wave="-10 6 70 .0; 14 28 62 .8; 50 33 40 .8; 86 30 62 .8; 110 22 80 .7" data-wave-small="-14 0 60 0; 16 18 60 .8; 50 24 50 .6; 84 16 60 .8; 114 30 60 .8">
+    <div class="box">
+      <img class="icon" src="assets/icon/icon.svg" width="112" height="112" alt="">
+      <h2 id="h-get">Open your first clip in VoiceLab</h2>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/id6761100598"><img src="assets/badges/app-store-en.svg" width="150" height="50" alt="Download on the App Store"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="assets/badges/google-play-en.png" width="168" height="50" alt="Get it on Google Play"></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="box">
+    <nav aria-label="Guides"><b>Guides</b><a href="add-captions-to-video-offline/">Add captions offline</a><a href="translate-video-offline/">Translate a video</a><a href="separate-vocals-and-music-on-phone/">Separate vocals</a><a href="clone-voice-on-phone/">Clone a voice</a><a href="transcribe-audio-offline/">Transcribe audio</a><a href="text-to-speech-offline/">Text to speech</a></nav>
+    <span>VoiceLab by XDcobra</span>
+    <a href="privacy-policy.html">Privacy policy</a>
+    <a href="terms-of-use.html">Terms of use</a>
+    <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+  </div>
+</footer>
+<script>
+(function(){
+  var d=document,root=d.documentElement;
+  addEventListener('scroll',function(){root.classList.toggle('moved',scrollY>8)},{passive:true});
+
+  /* 14 tools: list beside its screen where there is room */
+  var kit=d.querySelector('.kit'),rows=[].slice.call(kit.querySelectorAll('li')),wide=matchMedia('(min-width:900px)'),fan=[].slice.call(kit.querySelectorAll('.fan path'));
+  function pick(n,byKey){
+    kit.classList.toggle('key',!!byKey);
+    rows.forEach(function(r,i){r.classList.toggle('on',i===n);var b=r.querySelector('button');if(b)b.setAttribute('aria-pressed',String(i===n));if(fan[i])fan[i].classList.toggle('on',i===n)});
+  }
+  function shape(){
+    rows.forEach(function(r,i){
+      var h=r.querySelector('h3'),b=h.querySelector('button');
+      if(wide.matches&&!b){b=d.createElement('button');b.type='button';while(h.firstChild)b.appendChild(h.firstChild);h.appendChild(b);
+        b.addEventListener('click',function(e){pick(i,e.detail===0)});
+        b.addEventListener('keydown',function(e){var k={ArrowDown:1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();var n=(i+k+rows.length)%rows.length;pick(n,true);rows[n].querySelector('button').focus()});}
+      if(!wide.matches&&b){while(b.firstChild)h.appendChild(b.firstChild);b.remove()}
+    });
+    var on=rows.findIndex(function(r){return r.classList.contains('on')});pick(on<0?0:on,true);
+  }
+  shape();wide.addEventListener('change',shape);
+
+  /* rows that scroll sideways can be reached with the keyboard */
+  var side=[].slice.call(d.querySelectorAll('.hang,.kit ol'));
+  function reach(){side.forEach(function(s){if(getComputedStyle(s).overflowX==='auto'&&s.scrollWidth>s.clientWidth+2)s.tabIndex=0;else s.removeAttribute('tabindex')})}
+  reach();addEventListener('resize',reach);
+
+  /* speed bars grow once when they come into view; without this they are complete */
+  var bars=d.querySelector('.bars');
+  if(bars&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&bars.getBoundingClientRect().top>innerHeight){
+    bars.classList.add('wait');
+    var grow=new IntersectionObserver(function(es){if(es[0].isIntersecting){grow.disconnect();bars.classList.remove('wait')}},{threshold:.4});grow.observe(bars);
+    addEventListener('beforeprint',function(){bars.classList.remove('wait')});
+  }
+
+  /* The wave. One path through the page, set by data-wave="x y width light; ..." on
+     elements (x in % of the window, or of the element with an e; y in % of the
+     element). Drawn on tiles that scroll with the page, only near the window,
+     and only moving for a moment after the page opens or is scrolled. */
+  var box=d.getElementById('wave'),still=matchMedia('(prefers-reduced-motion: reduce)'),TILE=900,tiles=[],P=null,T=0,energy=1,head=still.matches?1e9:0,last=0,raf=0,W=0,H=0;
+  var COL=['59,216,121','169,141,248','79,196,234'];
+  function path(){
+    W=root.clientWidth;H=d.body.offsetHeight;var a=[],key=wide.matches?'wave':W>=640?'waveMid':'waveSmall';
+    d.querySelectorAll('[data-wave]').forEach(function(el){
+      var v=el.dataset[key]||(key==='waveMid'&&el.dataset.waveSmall)||el.dataset.wave,r=el.getBoundingClientRect();if(!r.width||v==='-')return;
+      v.split(';').forEach(function(q){var c=q.trim().split(/\s+/),e=c[0][0]==='e',x=parseFloat(e?c[0].slice(1):c[0])/100;
+        a.push([e?r.left+x*r.width:x*W,r.top+scrollY+parseFloat(c[1])/100*r.height,+c[2]*(wide.matches?1:.62),+c[3]])});
+    });
+    var X=[],Y=[],A=[],L=[],i,k,n,p0,p1,p2,p3,t,t2,t3,f,f2;
+    f=function(j,u,u2,u3){return .5*(2*p1[j]+(p2[j]-p0[j])*u+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*u2+(3*p1[j]-p0[j]-3*p2[j]+p3[j])*u3)};
+    for(i=0;i<a.length-1;i++){p0=a[i-1]||a[i];p1=a[i];p2=a[i+1];p3=a[i+2]||p2;n=Math.max(4,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/11));
+      for(k=0;k<n;k++){t=k/n;t2=t*t;t3=t2*t;X.push(f(0,t,t2,t3));Y.push(f(1,t,t2,t3));f2=t2*(3-2*t);A.push(p1[2]+(p2[2]-p1[2])*f2);L.push(p1[3]+(p2[3]-p1[3])*f2)}}
+    var N=X.length,NX=new Float32Array(N),NY=new Float32Array(N),S=new Float32Array(N),s=0,dx,dy,l;
+    for(i=0;i<N;i++){dx=X[Math.min(N-1,i+1)]-X[Math.max(0,i-1)];dy=Y[Math.min(N-1,i+1)]-Y[Math.max(0,i-1)];l=Math.hypot(dx,dy)||1;NX[i]=-dy/l;NY[i]=dx/l;if(i)s+=Math.hypot(X[i]-X[i-1],Y[i]-Y[i-1]);S[i]=s}
+    for(var r=0;r<3;r++)[NX,NY].forEach(function(V){var q=V.slice(),m,c;for(i=0;i<N;i++){m=0;c=0;for(k=-9;k<=9;k++)if(q[i+k]!==undefined){m+=q[i+k];c++}V[i]=m/c}});
+    P={X:X,Y:Y,A:A,L:L,NX:NX,NY:NY,S:S,N:N};
+  }
+  function lay(){
+    path();var n=Math.ceil(H/TILE),c;
+    while(tiles.length<n){c=d.createElement('canvas');c.style.top=tiles.length*TILE+'px';box.appendChild(c);tiles.push({c:c,near:false,at:tiles.length*TILE});see.observe(c);c.width=c.height=1;c.style.height=TILE+'px'}
+    while(tiles.length>n){c=tiles.pop();see.unobserve(c.c);c.c.remove()}
+    tiles.forEach(function(t){t.c.style.width=W+'px';t.h=Math.min(TILE,H-t.at);t.c.style.height=t.h+'px'});
+    paint();
+  }
+  function paint(){tiles.forEach(function(t){if(t.near)draw(t)})}
+  function draw(t){
+    var q=Math.min(devicePixelRatio||1,wide.matches?1.5:2),c=t.c,w=Math.round(W*q),h=Math.round(t.h*q),g=c.getContext('2d');
+    if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+    g.setTransform(q,0,0,q,0,-t.at*q);g.clearRect(0,t.at,W,t.h);
+    var X=P.X,Y=P.Y,NX=P.NX,NY=P.NY,A=P.A,L=P.L,S=P.S,lines=wide.matches?13:9,STEP=14,b,j,i,k,a,z,u,o,e1,e2,s,near,al;
+    g.lineJoin='round';
+    for(a=0;a<P.N-1;a+=STEP){
+      z=Math.min(P.N-1,a+STEP);if(S[a]>head)break;
+      near=false;for(i=a;i<=z;i+=3)if(Y[i]>t.at-260&&Y[i]<t.at+t.h+260){near=true;break}
+      if(!near)continue;al=(L[a]+L[z])/2;if(al<.02)continue;
+      for(b=0;b<3;b++){
+        for(j=0;j<=lines;j++){
+          u=j/lines;g.beginPath();
+          for(i=a;i<=z;i++){s=S[i];
+            e1=Math.sin(s*.0046+b*2.05+T*.7)+.32*Math.sin(s*.0102-T*.45+b*1.3);
+            e2=.8*Math.sin(s*.0039+b*2.6+1.3-T*.5)+.3*Math.sin(s*.0085+T*.6+b);
+            o=A[i]*(e1+(e2-e1)*u);
+            if(i===a)g.moveTo(X[i]+NX[i]*o,Y[i]+NY[i]*o);else g.lineTo(X[i]+NX[i]*o,Y[i]+NY[i]*o)}
+          k=j===0;g.lineWidth=k?2.6:j%4===0?1.5:1;g.strokeStyle='rgba('+COL[b]+','+(al*(k?.95:j%4===0?.5:.3)).toFixed(3)+')';g.stroke();
+        }
+      }
+    }
+  }
+  function tick(now){
+    raf=0;var dt=Math.min(.05,(now-last)/1000||.016);last=now;
+    var L=P.S[P.N-1];if(head<L)head+=dt*(1500+head*1.4);
+    T+=dt*energy;energy*=Math.exp(-dt/1.9);paint();
+    if((energy>.02||head<L)&&!d.hidden)go();
+  }
+  function go(){if(!raf&&!still.matches){raf=requestAnimationFrame(function(n){if(n-last>200)last=n-16;tick(n)})}}
+  var see=new IntersectionObserver(function(es){es.forEach(function(e){tiles.forEach(function(t){if(t.c===e.target){t.near=e.isIntersecting;if(t.near)draw(t);else t.c.width=t.c.height=1}})})},{rootMargin:'500px 0px'});
+  var wait=0,sy=scrollY;
+  lay();go();
+  addEventListener('scroll',function(){energy=Math.min(1,energy+Math.abs(scrollY-sy)/900);sy=scrollY;go()},{passive:true});
+  new ResizeObserver(function(){if(root.clientWidth===W&&d.body.offsetHeight===H)return;clearTimeout(wait);wait=setTimeout(lay,80)}).observe(d.body);
+  still.addEventListener('change',function(){head=1e9;paint();go()});
+  d.addEventListener('visibilitychange',go);
+})();
+</script>
+</body>
+</html>

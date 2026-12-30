@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoiceLab - Terms of Use</title>
+<meta name="theme-color" content="#0B2118">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Wix Madefor Display";src:url(assets/fonts/wix-madefor-display.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--blue:#0B2118;--navy:#0B2118;--light:#E4F3EA;--word:#0B6B38;--pad:clamp(20px,5vw,72px);--line:#A6CDB6;--focus:#0B6B38}
+*,*::before,*::after{box-sizing:border-box}
+html{background:#081A12;scroll-padding-top:88px;-webkit-text-size-adjust:100%;scrollbar-color:#3D6B54 #0B2118}
+body{margin:0;background:var(--light);color:var(--navy);font:450 1.0625rem/1.6 "Wix Madefor Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+::selection{background:#FFD84D;color:#2B2200}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.box{max-width:calc(1080px + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:12px;top:0;transform:translateY(-110%);z-index:20;background:#fff;color:var(--word);padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px;transform:none}
+
+.bar,.top{background:var(--blue);color:#fff;--focus:#3BD879}
+.bar{position:sticky;top:0;z-index:10}
+.bar .box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:700;font-size:1.1875rem;letter-spacing:-.02em;text-decoration:none}
+.brand img{display:block;border-radius:8px}
+.bar .other{display:flex;align-items:center;min-height:44px;font-weight:550;text-decoration:none}
+
+.top .box{padding-block:clamp(28px,6vh,64px) clamp(36px,7vh,72px)}
+h1{font-size:clamp(2.25rem,5.1vw,4rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.date{margin-top:14px;color:#A9C6B6}
+.short{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);margin-top:clamp(28px,5vh,48px)}
+.short li{border-top:1px solid #3BD879;padding:16px 0 20px;font-size:clamp(1.125rem,1.6vw,1.3125rem);font-weight:600;line-height:1.4}
+
+.parts{padding-block:clamp(20px,4vh,40px) clamp(56px,9vh,96px)}
+section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,11fr);gap:0 clamp(28px,5vw,64px);padding-block:clamp(28px,4.4vh,40px)}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.text{max-width:66ch}
+.text a{color:var(--word)}
+.text>*+*{margin-top:14px}
+.text ul{padding-left:1.15em}
+.text li+li{margin-top:8px}
+.text li::marker{color:var(--word)}
+.item{scroll-margin-top:96px}
+.text .item+.item{margin-top:30px}
+h3{font-size:1.125rem;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:6px}
+.item p+p{margin-top:12px}
+dl>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:2px 24px;padding-block:12px}
+dl>div:first-child{padding-top:0}
+dl>div:last-child{padding-bottom:0}
+.item strong{white-space:nowrap}
+dl>div+div{border-top:1px solid var(--line)}
+dt{font-weight:700}
+
+.foot{background:#081A12;color:#A9C6B6;--focus:#3BD879}
+.foot .box{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:28px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:#6FA287}
+.foot span{margin-right:auto}
+
+@media (min-width:861px){section h2{position:sticky;top:92px;align-self:start}}
+@media (max-width:860px){section{grid-template-columns:minmax(0,1fr);gap:12px 0}}
+@media (max-width:480px){.item strong{white-space:normal}}
+@media (max-width:620px){.short{grid-template-columns:minmax(0,1fr)}dl>div{grid-template-columns:minmax(0,1fr)}.foot span{width:100%}}
+@media (hover:hover) and (pointer:fine){.bar .other:hover{text-decoration:underline}.text a:hover,.foot a:hover{text-decoration-thickness:2px}}
+@media print{.bar,.foot,.skip{display:none}html,body,.top{background:#fff;color:#000}.date{color:#000}section{break-inside:avoid;grid-template-columns:1fr}section h2{position:static}}
+
+.pick{position:relative;display:flex;align-items:center;margin-left:auto}
+.pick select{appearance:none;-webkit-appearance:none;font:inherit;font-weight:550;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:10px;min-height:44px;padding:6px 38px 6px 14px;max-width:100%;cursor:pointer}
+.pick option{color:#111;background:#fff}
+.pick svg{position:absolute;right:13px;pointer-events:none}
+html:not([data-lang]) .pick{display:none}
+section h2,.text,h1{overflow-wrap:break-word}
+@media (max-width:620px){.bar .other{display:none!important}}
+@media (hover:hover) and (pointer:fine){.pick select:hover{background:rgba(255,255,255,.14)}}
+html[data-lang=en] [data-l]:not([data-l=en]){display:none!important}
+html[data-lang=de] [data-l]:not([data-l=de]){display:none!important}
+html[data-lang=es] [data-l]:not([data-l=es]){display:none!important}
+html[data-lang=tr] [data-l]:not([data-l=tr]){display:none!important}
+html[data-lang=vi] [data-l]:not([data-l=vi]){display:none!important}
+html[data-lang=ko] [data-l]:not([data-l=ko]){display:none!important}
+html[data-lang=zh] [data-l]:not([data-l=zh]){display:none!important}
+</style>
+<script>
+// ?lang=de first, then the languages of the browser, then English
+var titles={"en": "VoiceLab - Terms of Use"},picks={"en": "Language"},root=document.documentElement;
+function show(l){root.lang=l;root.dataset.lang=l;document.title=titles[l];var s=document.getElementById('lang');if(s){s.value=l;s.setAttribute('aria-label',picks[l])}}
+show([new URLSearchParams(location.search).get('lang')].concat(navigator.languages||[navigator.language]).map(function(x){return String(x||'').toLowerCase().split(/[-_]/)[0]}).filter(function(x){return titles.hasOwnProperty(x)})[0]||'en');
+</script>
+</head>
+<body>
+<a class="skip" href="#main" lang="en" data-l="en">Skip to the text</a>
+<header class="bar">
+<div class="box">
+<a class="brand" href="./"><img src="assets/icon/icon.svg" width="34" height="34" alt="">VoiceLab</a>
+<div class="pick"><select id="lang" autocomplete="off"><option value="en" lang="en">English</option></select><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></div>
+<a class="other" href="privacy-policy.html?lang=en" lang="en" data-l="en">Privacy policy</a>
+</div>
+</header>
+<main id="main">
+<article lang="en" data-l="en">
+<div class="top">
+<div class="box">
+<h1>VoiceLab Terms of Use</h1>
+<p class="date">Last updated: 30 December 2026</p>
+<ul class="short" aria-label="In short">
+<li>What you make with VoiceLab belongs to you.</li>
+<li>Clone a voice only if it is yours or its owner has agreed.</li>
+<li>Subscriptions renew until you cancel them in the store. Lifetime is paid once.</li>
+<li>Your legal rights as a consumer always apply.</li>
+</ul>
+</div>
+</div>
+<div class="box parts">
+<section id="contract">
+<h2>Who these terms are between</h2>
+<div class="text">
+<p>These terms apply between you and the maker of VoiceLab, called “Voice Lab: STT, TTS &amp; More” in the stores:</p>
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, Germany<br>
+Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+<p>The rules of the store you got VoiceLab from apply as well: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple’s Standard EULA</a> for the App Store and the <a href="https://play.google.com/about/play-terms/">Google Play terms</a> for Google Play. We are responsible for VoiceLab, not Apple or Google. If their rules and these terms differ, these terms apply between you and us.</p>
+</div>
+</section>
+<section id="use">
+<h2>Using VoiceLab</h2>
+<div class="text">
+<p>You may install and use VoiceLab on devices you own or control. You may not copy, change, sell or reverse engineer the app, unless the law or an open-source licence allows it.</p>
+<p>What VoiceLab can do depends on your device, the AI models you load and your plan. We cannot promise that every file, device or model works.</p>
+</div>
+</section>
+<section id="content">
+<h2>Your content</h2>
+<div class="text">
+<p>Your recordings, videos, texts and results belong to you, as far as the law gives you rights to them. We get no rights to them and cannot see them. The <a href="privacy-policy.html?lang=en">privacy policy</a> explains what is sent and why.</p>
+<p>Only record, edit, translate or share what you are allowed to. Get permission before you record other people, and do not use VoiceLab to break the law.</p>
+<p>Your projects and results are stored only on your device. Backups of your device do not include projects, and on Android no results either. Export what matters to you and keep a copy. We cannot restore it.</p>
+</div>
+</section>
+<section id="voices">
+<h2>Cloned and AI voices</h2>
+<div class="text">
+<ul>
+<li><strong>Permission:</strong> clone a voice only if it is yours or its owner has agreed to it.</li>
+<li><strong>No deception:</strong> do not use VoiceLab to pose as someone else, for fraud or for misleading deepfakes.</li>
+<li><strong>Openness:</strong> when you publish an AI voice, say that it is one wherever the law requires it.</li>
+</ul>
+</div>
+</section>
+<section id="results">
+<h2>Check the results</h2>
+<div class="text">
+<p>AI makes mistakes. A transcript can miss words, a translation can change the meaning, and a speaker can be mixed up with another one. Check the result before you rely on it or publish it.</p>
+</div>
+</section>
+<section id="pro">
+<h2>Free and Pro</h2>
+<div class="text">
+<p>The free version limits how much audio and text you can use in one go, each month and in one editor project. The app shows what you have left. We may change these limits if our costs or ad income change. We tell you in the app before we lower them. Pro removes these limits, the ads and the “Made with VoiceLab” mark on videos, and adds more formats and functions. The app lists them before you buy.</p>
+<dl>
+<div><dt>Plans</dt><dd>A monthly subscription or a one-time purchase called Lifetime. The app shows price and period before you buy, and how long an introductory price lasts.</dd></div>
+<div><dt>Renewal</dt><dd>Subscriptions renew for the same period until you cancel. Lifetime is paid once and has no end date.</dd></div>
+<div><dt>Cancelling</dt><dd>In your Apple Account at least 24 hours before the next renewal, or in Google Play before the next renewal. Deleting VoiceLab does not cancel a subscription.</dd></div>
+<div><dt>Refunds</dt><dd>Apple or Google handles payments and refunds. Your legal rights, including any right of withdrawal, still apply.</dd></div>
+<div><dt>New device</dt><dd>Sign in with the same store account and choose <strong>Restore purchases</strong>. Purchases do not move between the App Store and Google Play.</dd></div>
+</dl>
+</div>
+</section>
+<section id="others">
+<h2>Models and licences</h2>
+<div class="text">
+<p>AI models, voices and open-source parts have their own licences. Some limit commercial use. Check the licence of a model before you use it for work, also for models you add yourself.</p>
+</div>
+</section>
+<section id="updates">
+<h2>Changes to VoiceLab</h2>
+<div class="text">
+<p>You get the updates the law requires. We may also change VoiceLab for a good reason: security, a change in the law, new devices and systems, technical progress, or a service we depend on that changes or ends. This costs you nothing extra, and we tell you clearly what changes.</p>
+<p>If a change makes VoiceLab more than slightly worse for you, we tell you in good time beforehand, and you can end the contract free of charge within 30 days.</p>
+</div>
+</section>
+<section id="liability">
+<h2>Liability</h2>
+<div class="text">
+<p>We are fully liable for intent and gross negligence, for injury to life, body or health, under product liability law, and where we have given a guarantee or concealed a defect.</p>
+<p>For slight negligence we are liable only if we breach an essential duty. That is a duty that makes the contract possible in the first place and that you can rely on. In this case our liability is limited to the damage that is typical and foreseeable for this kind of contract.</p>
+<p>Your legal rights if VoiceLab is faulty stay as they are.</p>
+</div>
+</section>
+<section id="ending">
+<h2>Ending</h2>
+<div class="text">
+<p>You can stop using VoiceLab at any time by deleting it. This also deletes the projects and results in it, unless your device offers to keep them and you agree.</p>
+</div>
+</section>
+<section id="law">
+<h2>Law</h2>
+<div class="text">
+<p>German law applies. If you are a consumer in another country, you also keep the protection of the mandatory laws there, and you can go to court there.</p>
+</div>
+</section>
+<section id="changes">
+<h2>Changes to these terms</h2>
+<div class="text">
+<p>We publish new terms here with their date. They apply to an existing contract only if you agree.</p>
+</div>
+</section>
+</div>
+</article>
+</main>
+<footer class="foot">
+<div class="box">
+<span>VoiceLab by XDcobra</span>
+<a href="./">VoiceLab</a>
+<a href="privacy-policy.html?lang=en" lang="en" data-l="en">Privacy policy</a>
+<a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+</div>
+</footer>
+<script>
+show(root.dataset.lang);
+document.getElementById('lang').addEventListener('change',function(){
+  // the reader stays at the same section
+  var all=function(){return [].slice.call(document.querySelectorAll('article[data-l="'+root.dataset.lang+'"] section'))},at=-1,off=0;
+  all().forEach(function(s,i){var y=s.getBoundingClientRect().top;if(y<innerHeight/3){at=i;off=y}});
+  show(this.value);
+  var u=new URL(location.href);u.searchParams.set('lang',this.value);u.hash='';history.replaceState(null,'',u);
+  if(at>=0)scrollTo({top:scrollY+all()[at].getBoundingClientRect().top-Math.max(off,-40),behavior:'instant'});
+});
+</script>
+</body>
+</html>

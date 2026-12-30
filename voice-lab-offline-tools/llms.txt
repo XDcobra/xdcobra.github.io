@@ -34,9 +34,9 @@ All 14 run on the device. Input is a recording, a file or a clip from the app's 
 
 On newer Snapdragon phones, VoiceLab uses the AI chip, the NPU (through Qualcomm QNN), and some tools finish much sooner. On iPhone and iPad you can choose Core ML per model. Everything also works without an AI chip.
 
-Up to 31×: Source separation. Up to 3.7×: Transcribe. Speed of the AI model, without loading and saving: NPU Turbo against the processor of the same phone, measured on a Galaxy S22+.
+Up to 36×: Source separation. Up to 16×: Transcribe, Translate, Language ID. Measured for the fastest AI step of each tool, on a Galaxy S22+ with NPU Turbo against its processor.
 
-- [Up to 31× the speed with an AI chip](separate-vocals-and-music-on-phone/#ai-chip): the tools and how much faster they get
+- [Up to 36× the speed with an AI chip](separate-vocals-and-music-on-phone/#ai-chip): the tools and how much faster they get
 
 ## Guides
 

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perluna - Privacy Policy</title>
+<meta name="theme-color" content="#B12860">
+<link rel="icon" href="assets/icon/icon-96.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
+<style>@font-face{font-family:Figtree;src:url(assets/fonts/Figtree-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/fonts/Figtree-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/fonts/Figtree-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/fonts/Figtree-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+
+:root{--berry:#B12860;--ink:#2B1B24;--light:#FCE9F0;--word:#9E2054;--line:#E9BFD0;--focus:#9E2054;--pad:clamp(20px,5vw,72px)}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--ink);scroll-padding-top:88px;-webkit-text-size-adjust:100%;scrollbar-color:#E58DB0 #2B1B24}
+body{margin:0;background:var(--light);color:var(--ink);font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+::selection{background:#2B1B24;color:#fff}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.box{max-width:calc(1080px + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:12px;top:0;transform:translateY(-110%);z-index:20;background:#fff;color:var(--word);padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px;transform:none}
+
+.bar,.top{background:var(--berry);color:#fff;--focus:#fff}
+.bar{position:sticky;top:0;z-index:10}
+.bar .box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:700;font-size:1.1875rem;letter-spacing:-.01em}
+.brand img{display:block;border-radius:8px;box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+.bar .other{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+
+.top .box{padding-block:clamp(28px,6vh,64px) clamp(36px,7vh,72px)}
+h1{font-size:clamp(2.25rem,5.1vw,4rem);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.date{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:8px;color:#FFE3EE}
+.date a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600}
+.short{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);margin-top:clamp(20px,4vh,40px)}
+.short li{border-top:1px solid #E58DB0;padding:16px 0 20px;font-size:clamp(1.125rem,1.6vw,1.3125rem);font-weight:600;line-height:1.4}
+
+.parts{padding-block:clamp(20px,4vh,40px) clamp(56px,9vh,96px)}
+section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,11fr);gap:0 clamp(28px,5vw,64px);padding-block:clamp(28px,4.4vh,40px)}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.text{max-width:66ch}
+.text a{color:var(--word)}
+.text>*+*{margin-top:14px}
+.text ul{padding-left:1.15em}
+.text li+li{margin-top:8px}
+.text li::marker{color:var(--word)}
+.item{scroll-margin-top:96px}
+.text .item+.item{margin-top:30px}
+h3{font-size:1.125rem;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:6px}
+.item p+p{margin-top:12px}
+dl>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:2px 24px;padding-block:12px}
+dl>div:first-child{padding-top:0}
+dl>div:last-child{padding-bottom:0}
+dl>div+div{border-top:1px solid var(--line)}
+dt,strong{font-weight:700}
+
+.foot{background:var(--ink);color:#E9D3DE;--focus:#fff}
+.foot .box{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:28px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:#B98CA0}
+.foot span{margin-right:auto}
+
+@media (min-width:861px){section h2{position:sticky;top:92px;align-self:start}}
+@media (max-width:860px){section{grid-template-columns:minmax(0,1fr);gap:12px 0}}
+@media (max-width:620px){.short{grid-template-columns:minmax(0,1fr)}dl>div{grid-template-columns:minmax(0,1fr)}.foot span{width:100%}}
+@media (hover:hover) and (pointer:fine){.bar .other:hover{text-decoration:underline}.text a:hover,.foot a:hover,.date a:hover{text-decoration-thickness:2px}}
+@media print{.bar,.foot,.skip,.date a{display:none}html,body,.top{background:#fff;color:#000}.date{color:#000}section{break-inside:avoid;grid-template-columns:1fr}section h2{position:static}}
+
+.languages{position:relative;margin-left:auto;font-weight:600}
+.languages summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 13px;border:1.5px solid currentColor;border-radius:10px;cursor:pointer;list-style:none;white-space:nowrap}
+.languages summary::-webkit-details-marker{display:none}
+.languages summary span{display:flex;align-items:center;gap:10px}
+.languages svg{flex:none}
+.languages[open] svg{transform:rotate(180deg)}
+.flag{flex:none;width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0003;object-fit:cover}
+.languages div{position:absolute;z-index:2;right:0;top:calc(100% + 4px);min-width:100%;width:max-content;max-width:calc(100vw - 32px);overflow:hidden;border-radius:10px;background:#fff;color:var(--ink);box-shadow:0 6px 24px #0005}
+.languages a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;text-decoration:none}
+.languages a[aria-current]{background:var(--light);font-weight:700}
+.languages a:focus-visible{outline:3px solid var(--word);outline-offset:-4px}
+html:not([data-lang]) .languages{display:none}
+@media (max-width:380px){.bar .box{gap:0 10px}.languages summary{padding-inline:10px;gap:8px}.languages summary span{gap:8px}}
+[lang=vi]{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+[lang=vi] h1{line-height:1.15;letter-spacing:-.02em}
+@media (max-width:620px){html[data-lang] .bar .other{display:none}}
+@media (hover:hover) and (pointer:fine){.languages summary:hover{background:rgba(255,255,255,.14)}.languages a:hover{background:var(--light)}}
+@media print{.languages{display:none}}
+@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/BeVietnamPro-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/BeVietnamPro-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/BeVietnamPro-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/BeVietnamPro-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+html[data-lang=en] [data-l]:not([data-l=en]){display:none!important}
+html[data-lang=de] [data-l]:not([data-l=de]){display:none!important}
+html[data-lang=vi] [data-l]:not([data-l=vi]){display:none!important}
+</style>
+<script>
+// ?lang=de first, then the languages of the browser, then English
+var titles={"en": "Perluna - Privacy Policy", "de": "Perluna - Datenschutzerklärung", "vi": "Perluna - Chính sách quyền riêng tư"},picks={"en": "Language", "de": "Sprache", "vi": "Ngôn ngữ"},root=document.documentElement;
+function show(l){root.lang=l;root.dataset.lang=l;document.title=titles[l];var s=document.querySelector('.languages summary');if(s){s.setAttribute('aria-label',picks[l]+': '+s.querySelector('[lang='+l+']').textContent);document.querySelectorAll('.languages a').forEach(function(a){if(a.lang===l)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}}
+show([new URLSearchParams(location.search).get('lang')].concat(navigator.languages||[navigator.language]).map(function(x){return String(x||'').toLowerCase().split(/[-_]/)[0]}).filter(function(x){return titles.hasOwnProperty(x)})[0]||'en');
+</script>
+</head>
+<body>
+<a class="skip" href="#main" lang="en" data-l="en">Skip to the text</a>
+<a class="skip" href="#main" lang="de" data-l="de">Zum Text springen</a>
+<a class="skip" href="#main" lang="vi" data-l="vi">Chuyển đến nội dung</a>
+<header class="bar"><div class="box"><span class="brand"><img src="assets/icon/icon-96.png" width="32" height="32" alt="">Perluna</span>
+<details class="languages"><summary><span lang="en" data-l="en"><img class="flag" src="assets/flags/en.svg" width="24" height="18" alt="">English</span><span lang="de" data-l="de"><img class="flag" src="assets/flags/de.svg" width="24" height="18" alt="">Deutsch</span><span lang="vi" data-l="vi"><img class="flag" src="assets/flags/vi.svg" width="24" height="18" alt="">Tiếng Việt</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary><div><a href="?lang=en" lang="en"><img class="flag" src="assets/flags/en.svg" width="24" height="18" alt="">English</a><a href="?lang=de" lang="de"><img class="flag" src="assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="?lang=vi" lang="vi"><img class="flag" src="assets/flags/vi.svg" width="24" height="18" alt="">Tiếng Việt</a></div></details>
+<a class="other" href="terms-of-use.html?lang=en" lang="en" data-l="en">Terms of use</a>
+<a class="other" href="terms-of-use.html?lang=de" lang="de" data-l="de">Nutzungsbedingungen</a>
+<a class="other" href="terms-of-use.html?lang=vi" lang="vi" data-l="vi">Điều khoản sử dụng</a></div></header>
+<main id="main">
+<article lang="en" data-l="en">
+<div class="top"><div class="box">
+<h1>Perluna Privacy Policy</h1>
+<p class="date">Last updated: 30 December 2026</p>
+<ul class="short" aria-label="In short">
+<li>Your pill, your calendar and your reminders stay on your phone.</li>
+<li>No account, no ads, no usage statistics.</li>
+<li>Only partner mode shares something, and only if you want it to. We cannot read what is shared.</li>
+<li>Crash reports are off until you turn them on.</li>
+</ul>
+</div></div>
+<div class="box parts">
+<section id="responsible"><h2>Who is responsible</h2><div class="text">
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, Germany<br>
+Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+</div></section>
+<section id="phone"><h2>What stays on your phone</h2><div class="text">
+<p>Perluna stores your pill, your entries, your mood, the texts of your reminders and your alarms on your phone. We do not receive them. Your phone’s automatic backup leaves them out.</p>
+<p>Perluna does not ask for your location, contacts, photos or microphone. Without partner mode and crash reports, the app sends us nothing.</p>
+</div></section>
+<section id="sent"><h2>What is sent, and why</h2><div class="text">
+<div class="item" id="partner"><h3>Partner mode</h3>
+<p>You can invite one person who sees how your day is going and can remind you. Your phone then shares your first name, whether and when you took your pill today, the time of your first reminder and your days without a pill. Your mood for today is only added if you choose that. The plan covers yesterday and the next 14 days. The other phone shares a first name and the messages sent to you.</p>
+<p>Your phone encrypts all of this before sending. Only your two phones have the key. You can turn your mood on or off at any time under <strong>Share mood</strong>, and stop sharing for a while with <strong>Pause sharing</strong>. The other person is not told about either.</p></div>
+<div class="item" id="server"><h3>What our server knows</h3>
+<p>To connect the two phones, our server stores an ID for the connection, an address for push messages, whether each phone is an iPhone or an Android phone, and when updates and messages were sent. It also holds the encrypted content, which we cannot read. Each request also shows your IP address.</p></div>
+<div class="item" id="push"><h3>Push messages</h3>
+<p>Updates and messages travel through Google, and on an iPhone also through Apple. They see the push address, the kind of message and the time, but not the content. Google assigns the app an installation ID for this.</p></div>
+<div class="item" id="crash"><h3>Crash reports</h3>
+<p>If you turn on <strong>Send crash reports</strong> in the settings, Crashlytics from Google tells us where in the app an error happened. A report contains the time, your type of phone, the versions of system and app, and an installation ID. It does not contain your name, pill or entries.</p></div>
+<div class="item" id="link"><h3>The invitation link</h3>
+<p>If Perluna is not installed, the link opens a page of ours that shows the code. Google hosts it and sees the IP address. The code itself is not sent to the server.</p></div>
+<div class="item" id="emails"><h3>Emails to us</h3>
+<p>If you write to us, we use your address and message to answer you.</p></div>
+<div class="item" id="website"><h3>This website</h3>
+<p>GitHub hosts these pages and sees your IP address when you open them. We use no cookies and no analytics here.</p></div>
+</div></section>
+<section id="legal-basis"><h2>Legal basis</h2><div class="text">
+<p>Whether you took your pill and how you feel is health data. The GDPR protects it in particular. We rely on:</p>
+<ul>
+<li><strong>your explicit consent</strong> (Art. 6(1)(a) and Art. 9(2)(a)) for what you share in partner mode. You give it when you create an invitation, after the app has shown you what is shared,</li>
+<li><strong>your consent</strong> (Art. 6(1)(a)) for crash reports,</li>
+<li><strong>our contract with you</strong> (Art. 6(1)(b)) for the data of the invited person, and for answering emails,</li>
+<li><strong>our legitimate interest</strong> (Art. 6(1)(f)) in a secure and reliable server and website, for IP addresses and logs.</li>
+</ul>
+<p>You can withdraw your consent at any time. Under <strong>Settings → Partner</strong> you can turn off your mood, pause or disconnect. Crash reports have a switch in the settings. This does not affect what happened before.</p>
+<p>You do not have to give us any data. Reminders, alarms and calendar work without it.</p>
+</div></section>
+<section id="recipients"><h2>Who receives data</h2><div class="text">
+<p>The person you invite, and the providers named above: <a href="https://policies.google.com/privacy">Google</a> runs our server, the push messages and the crash reports on our behalf, <a href="https://www.apple.com/legal/privacy/">Apple</a> delivers pushes to iPhones, and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> hosts this website. Authorities receive data only if the law requires it. We do not sell data, and we do not use it for advertising or for automated decisions about you.</p>
+<p>Our database is in Belgium. Google, Apple and GitHub may also process data in the United States and other countries. Transfers from Europe rely on an adequacy decision or the EU’s standard contractual clauses. Write to us if you want a copy.</p>
+</div></section>
+<section id="kept"><h2>How long data is kept</h2><div class="text">
+<dl>
+<div><dt>On your phone</dt><dd>Until you delete it or remove the app.</dd></div>
+<div><dt>Unused invitation</dt><dd>It is valid for 24 hours and is then deleted.</dd></div>
+<div><dt>Connection and last encrypted update</dt><dd>Until one of you disconnects. Otherwise 90 days after either phone last contacted the server.</dd></div>
+<div><dt>Messages</dt><dd>Our server passes them on and does not store them. Google and Apple keep one for up to 30 minutes if your phone cannot be reached, an update for up to 24 hours.</dd></div>
+<div><dt>Server logs</dt><dd>30 days, with IP address and connection ID. Google keeps IP addresses for our web address for a few months to prevent abuse.</dd></div>
+<div><dt>Installation ID</dt><dd>Google keeps it until it is deleted. The app has this done when a connection or an open invitation ends. Google then needs up to 180 days to remove it everywhere. If crash reports are on, the app gets a new one.</dd></div>
+<div><dt>Crash reports</dt><dd>90 days at Google, which then removes them.</dd></div>
+<div><dt>Emails</dt><dd>Until your request is settled, or longer if the law requires it.</dd></div>
+</dl>
+</div></section>
+<section id="object"><h2>Your right to object</h2><div class="text">
+<p><strong>You can object at any time to processing based on our legitimate interest, for reasons that arise from your situation.</strong></p>
+</div></section>
+<section id="rights"><h2>Your other rights</h2><div class="text">
+<p>You can ask us for access to your data, receive it in a common format, and have it corrected, deleted or restricted. An email is enough. It is free, and we answer within one month.</p>
+<p>We do not know your name and cannot read what you share, so we usually cannot tell which connection is yours. The quickest way to delete it is <strong>Disconnect</strong> in the app. That deletes the connection on our server straight away.</p>
+<p>You can complain to us by email, or to a data protection authority, for example <a href="https://www.baden-wuerttemberg.datenschutz.de/">the one responsible for us in Baden-Württemberg</a>, the one where you live, or the ICO in the United Kingdom.</p>
+</div></section>
+<section id="security"><h2>Security</h2><div class="text">
+<p>Content in partner mode is encrypted on your phone with AES-256. Anyone who has the invitation link can use it once within 24 hours, so send it only to the person you mean.</p>
+<p>Your entries are protected by the lock of your phone. Perluna has no lock of its own.</p>
+</div></section>
+<section id="children"><h2>Young people</h2><div class="text">
+<p>Partner mode and crash reports need your consent. In Germany you can give it yourself from the age of 16, in other countries the age is between 13 and 16. If you are younger, a parent has to agree to these two. You can use everything else without sending us data.</p>
+</div></section>
+<section id="changes"><h2>Changes</h2><div class="text">
+<p>If Perluna or the law changes, we update this page and the date above. If we want to share or use more of your data, we ask you first.</p>
+</div></section>
+</div>
+</article>
+<article lang="de" data-l="de">
+<div class="top"><div class="box">
+<h1>Datenschutz&shy;erklärung für Perluna</h1>
+<p class="date">Stand: 30. Dezember 2026</p>
+<ul class="short" aria-label="Kurz gesagt">
+<li>Deine Pille, dein Kalender und deine Erinnerungen bleiben auf deinem Handy.</li>
+<li>Kein Konto, keine Werbung, keine Nutzungsstatistik.</li>
+<li>Nur der Partner-Modus teilt etwas, und nur, wenn du das willst. Lesen können wir es nicht.</li>
+<li>Absturzberichte sind aus, bis du sie einschaltest.</li>
+</ul>
+</div></div>
+<div class="box parts">
+<section id="de-responsible"><h2>Wer verantwortlich ist</h2><div class="text">
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, Deutschland<br>
+E-Mail: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+</div></section>
+<section id="de-phone"><h2>Was auf deinem Handy bleibt</h2><div class="text">
+<p>Perluna speichert deine Pille, deine Einträge, deine Stimmung, die Texte deiner Erinnerungen und deine Wecker auf deinem Handy. Wir bekommen sie nicht. Auch die automatische Sicherung deines Handys lässt sie aus.</p>
+<p>Perluna fragt nicht nach Standort, Kontakten, Fotos oder Mikrofon. Ohne Partner-Modus und Absturzberichte schickt uns die App nichts.</p>
+</div></section>
+<section id="de-sent"><h2>Was gesendet wird, und warum</h2><div class="text">
+<div class="item" id="de-partner"><h3>Partner-Modus</h3>
+<p>Du kannst eine Person einladen, die deinen Stand von heute sieht und dich erinnern kann. Dein Handy teilt dann deinen Vornamen, ob und wann du die Pille heute genommen hast, die Uhrzeit deiner ersten Erinnerung und deine Tage ohne Pille. Deine Stimmung von heute kommt nur dazu, wenn du das auswählst. Der Plan reicht von gestern bis in 14 Tagen. Das andere Handy teilt einen Vornamen und die Nachrichten an dich.</p>
+<p>Dein Handy verschlüsselt das alles vor dem Senden. Den Schlüssel haben nur eure beiden Handys. Mit <strong>Stimmung teilen</strong> schaltest du die Stimmung jederzeit ein oder aus, mit <strong>Teilen pausieren</strong> teilst du eine Weile gar nichts. Die andere Person erfährt von beidem nichts.</p></div>
+<div class="item" id="de-server"><h3>Was unser Server weiß</h3>
+<p>Damit sich die beiden Handys finden, speichert unser Server eine Kennung der Verbindung, eine Adresse für Push-Nachrichten, ob es ein iPhone oder ein Android-Handy ist, und wann ein Stand oder eine Nachricht kam. Dazu kommt der verschlüsselte Inhalt, den wir nicht lesen können. Bei jeder Anfrage ist auch deine IP-Adresse zu sehen.</p></div>
+<div class="item" id="de-push"><h3>Push-Nachrichten</h3>
+<p>Stand und Nachrichten laufen über Google, beim iPhone auch über Apple. Beide sehen die Push-Adresse, die Art der Nachricht und die Zeit, aber nicht den Inhalt. Google gibt der App dafür eine Installations-ID.</p></div>
+<div class="item" id="de-crash"><h3>Absturzberichte</h3>
+<p>Schaltest du in den Einstellungen <strong>Absturzberichte senden</strong> ein, meldet uns Crashlytics von Google, an welcher Stelle der App ein Fehler war. Ein Bericht enthält die Zeit, dein Handymodell, die Versionen von System und App und eine Installations-ID. Dein Name, deine Pille und deine Einträge stehen nicht darin.</p></div>
+<div class="item" id="de-link"><h3>Der Einladungslink</h3>
+<p>Ist Perluna nicht installiert, öffnet der Link eine Seite von uns, die den Code zeigt. Sie liegt bei Google, das dabei die IP-Adresse sieht. Der Code selbst wird nicht an den Server geschickt.</p></div>
+<div class="item" id="de-emails"><h3>E-Mails an uns</h3>
+<p>Schreibst du uns, benutzen wir deine Adresse und deine Nachricht, um dir zu antworten.</p></div>
+<div class="item" id="de-website"><h3>Diese Website</h3>
+<p>Diese Seiten liegen bei GitHub, das beim Öffnen deine IP-Adresse sieht. Cookies und Analyse gibt es hier nicht.</p></div>
+</div></section>
+<section id="de-legal-basis"><h2>Rechtsgrundlagen</h2><div class="text">
+<p>Ob du deine Pille genommen hast und wie es dir geht, sind Gesundheitsdaten. Die DSGVO schützt sie besonders. Wir stützen uns auf:</p>
+<ul>
+<li><strong>deine ausdrückliche Einwilligung</strong> (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a) für das, was du im Partner-Modus teilst. Du gibst sie, wenn du eine Einladung erstellst. Vorher zeigt dir die App, was geteilt wird,</li>
+<li><strong>deine Einwilligung</strong> (Art. 6 Abs. 1 lit. a) für Absturzberichte,</li>
+<li><strong>unseren Vertrag mit dir</strong> (Art. 6 Abs. 1 lit. b) für die Daten der eingeladenen Person und für Antworten auf E-Mails,</li>
+<li><strong>unser berechtigtes Interesse</strong> (Art. 6 Abs. 1 lit. f) an sicheren und zuverlässigen Servern und Webseiten, für IP-Adressen und Protokolle.</li>
+</ul>
+<p>Deine Einwilligung kannst du jederzeit widerrufen. Unter <strong>Einstellungen → Partner</strong> schaltest du die Stimmung aus, pausierst oder trennst die Verbindung. Absturzberichte haben einen Schalter in den Einstellungen. Was vorher passiert ist, bleibt davon unberührt.</p>
+<p>Du musst uns keine Daten geben. Erinnerungen, Wecker und Kalender funktionieren auch so.</p>
+</div></section>
+<section id="de-recipients"><h2>Wer Daten bekommt</h2><div class="text">
+<p>Die Person, die du einlädst, und die genannten Anbieter: <a href="https://policies.google.com/privacy">Google</a> betreibt in unserem Auftrag den Server, die Push-Nachrichten und die Absturzberichte, <a href="https://www.apple.com/legal/privacy/">Apple</a> stellt Push-Nachrichten auf iPhones zu, und bei <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> liegt diese Website. Behörden bekommen Daten nur, wenn das Gesetz es verlangt. Wir verkaufen keine Daten und benutzen sie nicht für Werbung oder automatische Entscheidungen über dich.</p>
+<p>Unsere Datenbank steht in Belgien. Google, Apple und GitHub können Daten auch in den USA und anderen Ländern verarbeiten. Grundlage dafür ist ein Angemessenheitsbeschluss der EU oder ihre Standardvertragsklauseln. Schreib uns, wenn du eine Kopie möchtest.</p>
+</div></section>
+<section id="de-kept"><h2>Wie lange Daten bleiben</h2><div class="text">
+<dl>
+<div><dt>Auf deinem Handy</dt><dd>Bis du sie oder die App löschst.</dd></div>
+<div><dt>Offene Einladung</dt><dd>Sie gilt 24 Stunden und wird danach gelöscht.</dd></div>
+<div><dt>Verbindung und letzter verschlüsselter Stand</dt><dd>Bis eine Person von euch trennt. Sonst bis 90 Tage, nachdem sich zuletzt eines der Handys gemeldet hat.</dd></div>
+<div><dt>Nachrichten</dt><dd>Unser Server gibt sie weiter und speichert sie nicht. Ist dein Handy nicht erreichbar, heben Google und Apple sie bis zu 30 Minuten auf, einen neuen Stand bis zu 24 Stunden.</dd></div>
+<div><dt>Protokolle des Servers</dt><dd>30 Tage, mit IP-Adresse und Kennung der Verbindung. Für unsere Webadresse behält Google IP-Adressen einige Monate, um Missbrauch zu erkennen.</dd></div>
+<div><dt>Installations-ID</dt><dd>Google behält sie, bis sie gelöscht wird. Das veranlasst die App, wenn eine Verbindung oder eine offene Einladung endet. Google braucht dann bis zu 180 Tage, um sie überall zu entfernen. Sind Absturzberichte an, bekommt die App eine neue.</dd></div>
+<div><dt>Absturzberichte</dt><dd>90 Tage bei Google, danach werden sie dort entfernt.</dd></div>
+<div><dt>E-Mails</dt><dd>Bis dein Anliegen erledigt ist, oder länger, wenn das Gesetz es verlangt.</dd></div>
+</dl>
+</div></section>
+<section id="de-object"><h2>Dein Recht auf Widerspruch</h2><div class="text">
+<p><strong>Verarbeiten wir Daten wegen unseres berechtigten Interesses, kannst du dem jederzeit widersprechen, aus Gründen, die sich aus deiner Situation ergeben.</strong></p>
+</div></section>
+<section id="de-rights"><h2>Deine weiteren Rechte</h2><div class="text">
+<p>Du kannst Auskunft über deine Daten verlangen, sie in einem üblichen Format bekommen und sie berichtigen, löschen oder einschränken lassen. Eine E-Mail genügt. Das ist kostenlos, und wir antworten innerhalb eines Monats.</p>
+<p>Wir kennen deinen Namen nicht und können nicht lesen, was du teilst. Deshalb wissen wir meist nicht, welche Verbindung deine ist. Am schnellsten löschst du sie in der App mit <strong>Verbindung trennen</strong>. Dann ist sie auf unserem Server sofort weg.</p>
+<p>Beschweren kannst du dich per E-Mail bei uns oder bei einer Datenschutzbehörde, zum Beispiel bei <a href="https://www.baden-wuerttemberg.datenschutz.de/">der für uns zuständigen in Baden-Württemberg</a> oder der an deinem Wohnort.</p>
+</div></section>
+<section id="de-security"><h2>Sicherheit</h2><div class="text">
+<p>Inhalte im Partner-Modus werden auf deinem Handy mit AES-256 verschlüsselt. Wer den Einladungslink hat, kann ihn innerhalb von 24 Stunden einmal benutzen. Schick ihn deshalb nur der Person, die du meinst.</p>
+<p>Deine Einträge schützt die Sperre deines Handys. Eine eigene Sperre hat Perluna nicht.</p>
+</div></section>
+<section id="de-children"><h2>Jugendliche</h2><div class="text">
+<p>Partner-Modus und Absturzberichte brauchen deine Einwilligung. In Deutschland kannst du sie ab 16 selbst geben, in anderen Ländern liegt das Alter zwischen 13 und 16. Bist du jünger, muss für diese beiden ein Elternteil zustimmen. Alles andere kannst du benutzen, ohne uns Daten zu schicken.</p>
+</div></section>
+<section id="de-changes"><h2>Änderungen</h2><div class="text">
+<p>Ändert sich Perluna oder das Gesetz, passen wir diese Seite und das Datum oben an. Wollen wir mehr von deinen Daten teilen oder benutzen, fragen wir dich vorher.</p>
+</div></section>
+</div>
+</article>
+<article lang="vi" data-l="vi">
+<div class="top"><div class="box">
+<h1>Chính sách quyền riêng tư của Perluna</h1>
+<p class="date">Cập nhật lần cuối: ngày 30 tháng 12 năm 2026</p>
+<ul class="short" aria-label="Tóm tắt">
+<li>Thuốc, lịch và lời nhắc của bạn ở lại trên điện thoại của bạn.</li>
+<li>Không tài khoản, không quảng cáo, không thống kê sử dụng.</li>
+<li>Chỉ chế độ người đồng hành mới chia sẻ, và chỉ khi bạn muốn. Chúng tôi không đọc được nội dung đó.</li>
+<li>Báo cáo sự cố luôn tắt cho đến khi bạn bật.</li>
+</ul>
+</div></div>
+<div class="box parts">
+<section id="vi-responsible"><h2>Ai chịu trách nhiệm</h2><div class="text">
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, Đức<br>
+Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+</div></section>
+<section id="vi-phone"><h2>Những gì ở lại trên điện thoại của bạn</h2><div class="text">
+<p>Perluna lưu loại thuốc, dữ liệu đã ghi, tâm trạng, nội dung lời nhắc và báo thức của bạn trên điện thoại của bạn. Chúng tôi không nhận được những dữ liệu này. Bản sao lưu tự động của điện thoại cũng không bao gồm chúng.</p>
+<p>Perluna không yêu cầu vị trí, danh bạ, ảnh hay micrô. Nếu không dùng chế độ người đồng hành và báo cáo sự cố, ứng dụng không gửi gì cho chúng tôi.</p>
+</div></section>
+<section id="vi-sent"><h2>Những gì được gửi đi, và vì sao</h2><div class="text">
+<div class="item" id="vi-partner"><h3>Chế độ người đồng hành</h3>
+<p>Bạn có thể mời một người xem tình trạng hôm nay của bạn và nhắc bạn. Khi đó điện thoại của bạn chia sẻ tên của bạn, hôm nay bạn đã uống thuốc chưa và lúc nào, giờ của lời nhắc đầu tiên và những ngày không uống thuốc. Tâm trạng hôm nay chỉ được thêm vào nếu bạn chọn chia sẻ. Kế hoạch gồm hôm qua và 14 ngày tới. Điện thoại kia chia sẻ tên và các tin nhắn gửi cho bạn.</p>
+<p>Điện thoại của bạn mã hóa tất cả trước khi gửi. Chỉ hai điện thoại của hai bạn có khóa. Bạn có thể bật hoặc tắt tâm trạng bất cứ lúc nào ở <strong>Chia sẻ tâm trạng</strong>, và ngừng chia sẻ một thời gian bằng <strong>Tạm dừng chia sẻ</strong>. Người kia không được thông báo về cả hai việc này.</p></div>
+<div class="item" id="vi-server"><h3>Máy chủ của chúng tôi biết gì</h3>
+<p>Để kết nối hai điện thoại, máy chủ của chúng tôi lưu một mã của kết nối, một địa chỉ để gửi thông báo đẩy, mỗi máy là iPhone hay điện thoại Android, và thời điểm gửi cập nhật và tin nhắn. Máy chủ cũng giữ nội dung đã mã hóa mà chúng tôi không đọc được. Mỗi yêu cầu cũng cho thấy địa chỉ IP của bạn.</p></div>
+<div class="item" id="vi-push"><h3>Thông báo đẩy</h3>
+<p>Cập nhật và tin nhắn đi qua Google, trên iPhone còn đi qua Apple. Họ thấy địa chỉ thông báo đẩy, loại tin và thời điểm, nhưng không thấy nội dung. Google cấp cho ứng dụng một mã cài đặt để làm việc này.</p></div>
+<div class="item" id="vi-crash"><h3>Báo cáo sự cố</h3>
+<p>Nếu bạn bật <strong>Gửi báo cáo sự cố</strong> trong phần cài đặt, Crashlytics của Google cho chúng tôi biết lỗi xảy ra ở đâu trong ứng dụng. Báo cáo gồm thời điểm, loại điện thoại, phiên bản hệ điều hành và ứng dụng, và một mã cài đặt. Báo cáo không chứa tên, loại thuốc hay dữ liệu bạn đã ghi.</p></div>
+<div class="item" id="vi-link"><h3>Liên kết mời</h3>
+<p>Nếu chưa cài Perluna, liên kết sẽ mở một trang của chúng tôi hiển thị mã mời. Trang này đặt tại Google, và Google thấy địa chỉ IP. Bản thân mã mời không được gửi đến máy chủ.</p></div>
+<div class="item" id="vi-emails"><h3>Email gửi cho chúng tôi</h3>
+<p>Nếu bạn viết cho chúng tôi, chúng tôi dùng địa chỉ và nội dung email để trả lời bạn.</p></div>
+<div class="item" id="vi-website"><h3>Trang web này</h3>
+<p>Các trang này đặt tại GitHub, và GitHub thấy địa chỉ IP của bạn khi bạn mở trang. Ở đây chúng tôi không dùng cookie và không phân tích truy cập.</p></div>
+</div></section>
+<section id="vi-legal-basis"><h2>Cơ sở pháp lý</h2><div class="text">
+<p>Việc bạn đã uống thuốc hay chưa và bạn cảm thấy thế nào là dữ liệu sức khỏe. GDPR (Quy định chung về bảo vệ dữ liệu của EU) bảo vệ đặc biệt loại dữ liệu này. Chúng tôi dựa vào:</p>
+<ul>
+<li><strong>sự đồng ý rõ ràng của bạn</strong> (điểm a khoản 1 Điều 6 và điểm a khoản 2 Điều 9) cho những gì bạn chia sẻ trong chế độ người đồng hành. Bạn đồng ý khi tạo lời mời, sau khi ứng dụng cho bạn thấy những gì được chia sẻ,</li>
+<li><strong>sự đồng ý của bạn</strong> (điểm a khoản 1 Điều 6) cho báo cáo sự cố,</li>
+<li><strong>hợp đồng giữa chúng tôi và bạn</strong> (điểm b khoản 1 Điều 6) cho dữ liệu của người được mời và cho việc trả lời email,</li>
+<li><strong>lợi ích chính đáng của chúng tôi</strong> (điểm f khoản 1 Điều 6) là máy chủ và trang web an toàn, ổn định, cho địa chỉ IP và nhật ký máy chủ.</li>
+</ul>
+<p>Bạn có thể rút lại sự đồng ý bất cứ lúc nào. Ở <strong>Cài đặt → Người đồng hành</strong>, bạn có thể tắt chia sẻ tâm trạng, tạm dừng hoặc ngắt kết nối. Báo cáo sự cố có công tắc trong phần cài đặt. Những gì đã diễn ra trước đó không bị ảnh hưởng.</p>
+<p>Bạn không bắt buộc phải cung cấp dữ liệu nào cho chúng tôi. Lời nhắc, báo thức và lịch vẫn hoạt động.</p>
+</div></section>
+<section id="vi-recipients"><h2>Ai nhận dữ liệu</h2><div class="text">
+<p>Người bạn mời, và các nhà cung cấp đã nêu: <a href="https://policies.google.com/privacy">Google</a> vận hành máy chủ, thông báo đẩy và báo cáo sự cố theo ủy quyền của chúng tôi, <a href="https://www.apple.com/legal/privacy/">Apple</a> chuyển thông báo đẩy đến iPhone, và <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> lưu trữ trang web này. Cơ quan nhà nước chỉ nhận dữ liệu khi pháp luật yêu cầu. Chúng tôi không bán dữ liệu, không dùng dữ liệu cho quảng cáo hay để tự động đưa ra quyết định về bạn.</p>
+<p>Cơ sở dữ liệu của chúng tôi đặt tại Bỉ. Google, Apple và GitHub cũng có thể xử lý dữ liệu tại Hoa Kỳ và các nước khác. Việc chuyển dữ liệu từ châu Âu dựa trên quyết định về mức độ bảo vệ đầy đủ hoặc các điều khoản hợp đồng tiêu chuẩn của EU. Hãy viết cho chúng tôi nếu bạn muốn nhận một bản sao.</p>
+</div></section>
+<section id="vi-kept"><h2>Dữ liệu được lưu bao lâu</h2><div class="text">
+<dl>
+<div><dt>Trên điện thoại của bạn</dt><dd>Cho đến khi bạn xóa dữ liệu hoặc gỡ ứng dụng.</dd></div>
+<div><dt>Lời mời chưa dùng</dt><dd>Có hiệu lực 24 giờ, sau đó bị xóa.</dd></div>
+<div><dt>Kết nối và cập nhật đã mã hóa gần nhất</dt><dd>Cho đến khi một trong hai người ngắt kết nối. Nếu không, 90 ngày sau lần cuối một trong hai điện thoại liên lạc với máy chủ.</dd></div>
+<div><dt>Tin nhắn</dt><dd>Máy chủ của chúng tôi chuyển tiếp và không lưu. Nếu không liên lạc được với điện thoại của bạn, Google và Apple giữ tin nhắn tối đa 30 phút, và giữ cập nhật tối đa 24 giờ.</dd></div>
+<div><dt>Nhật ký máy chủ</dt><dd>30 ngày, gồm địa chỉ IP và mã của kết nối. Với địa chỉ web của chúng tôi, Google giữ địa chỉ IP vài tháng để ngăn chặn lạm dụng.</dd></div>
+<div><dt>Mã cài đặt</dt><dd>Google giữ mã này cho đến khi nó bị xóa. Ứng dụng yêu cầu xóa khi một kết nối hoặc một lời mời đang chờ kết thúc. Sau đó Google cần tối đa 180 ngày để xóa ở mọi nơi. Nếu báo cáo sự cố đang bật, ứng dụng sẽ nhận một mã mới.</dd></div>
+<div><dt>Báo cáo sự cố</dt><dd>90 ngày tại Google, sau đó Google xóa.</dd></div>
+<div><dt>Email</dt><dd>Cho đến khi yêu cầu của bạn được giải quyết, hoặc lâu hơn nếu pháp luật yêu cầu.</dd></div>
+</dl>
+</div></section>
+<section id="vi-object"><h2>Quyền phản đối của bạn</h2><div class="text">
+<p><strong>Khi chúng tôi xử lý dữ liệu dựa trên lợi ích chính đáng, bạn có thể phản đối bất cứ lúc nào vì những lý do xuất phát từ hoàn cảnh của bạn.</strong></p>
+</div></section>
+<section id="vi-rights"><h2>Các quyền khác của bạn</h2><div class="text">
+<p>Bạn có thể yêu cầu truy cập dữ liệu của mình, nhận dữ liệu ở định dạng thông dụng, và yêu cầu sửa, xóa hoặc hạn chế xử lý. Chỉ cần gửi một email. Việc này miễn phí, và chúng tôi trả lời trong vòng một tháng.</p>
+<p>Chúng tôi không biết tên bạn và không đọc được những gì bạn chia sẻ, nên thường không biết kết nối nào là của bạn. Cách xóa nhanh nhất là chọn <strong>Ngắt kết nối</strong> trong ứng dụng. Khi đó kết nối bị xóa ngay trên máy chủ của chúng tôi.</p>
+<p>Bạn có thể khiếu nại với chúng tôi qua email, hoặc với một cơ quan bảo vệ dữ liệu, ví dụ <a href="https://www.baden-wuerttemberg.datenschutz.de/">cơ quan phụ trách chúng tôi tại Baden-Württemberg</a> hoặc cơ quan tại nơi bạn sống.</p>
+</div></section>
+<section id="vi-security"><h2>Bảo mật</h2><div class="text">
+<p>Nội dung trong chế độ người đồng hành được mã hóa trên điện thoại của bạn bằng AES-256. Ai có liên kết mời đều có thể dùng liên kết đó một lần trong vòng 24 giờ, vì vậy chỉ gửi cho đúng người bạn muốn mời.</p>
+<p>Dữ liệu bạn ghi được bảo vệ bằng khóa màn hình của điện thoại. Perluna không có khóa riêng.</p>
+</div></section>
+<section id="vi-children"><h2>Người trẻ tuổi</h2><div class="text">
+<p>Chế độ người đồng hành và báo cáo sự cố cần sự đồng ý của bạn. Ở Đức, bạn có thể tự đồng ý từ 16 tuổi, ở các nước khác trong EU độ tuổi này là từ 13 đến 16. Nếu bạn nhỏ tuổi hơn, cha hoặc mẹ phải đồng ý với hai chức năng này. Bạn có thể dùng mọi thứ còn lại mà không gửi dữ liệu cho chúng tôi.</p>
+</div></section>
+<section id="vi-changes"><h2>Thay đổi</h2><div class="text">
+<p>Nếu Perluna hoặc luật thay đổi, chúng tôi cập nhật trang này và ngày ở trên. Nếu muốn chia sẻ hoặc sử dụng thêm dữ liệu của bạn, chúng tôi sẽ hỏi bạn trước.</p>
+</div></section>
+</div>
+</article>
+</main>
+<footer class="foot"><div class="box"><span>Perluna</span>
+<a href="terms-of-use.html?lang=en" lang="en" data-l="en">Terms of use</a>
+<a href="terms-of-use.html?lang=de" lang="de" data-l="de">Nutzungsbedingungen</a>
+<a href="terms-of-use.html?lang=vi" lang="vi" data-l="vi">Điều khoản sử dụng</a>
+<a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></div></footer>
+<script>
+show(root.dataset.lang);
+var menu=document.querySelector('.languages'),button=menu.querySelector('summary');
+function away(e){if(!menu.contains(e.target))menu.open=false}
+document.addEventListener('click',away);document.addEventListener('focusin',away);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.open){menu.open=false;button.focus()}});
+menu.querySelector('div').addEventListener('click',function(e){
+  var link=e.target.closest('a');if(!link||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();menu.open=false;button.focus({preventScroll:true});
+  // the reader stays at the same section
+  var all=function(){return [].slice.call(document.querySelectorAll('article[data-l="'+root.dataset.lang+'"] section'))},at=-1,off=0;
+  all().forEach(function(s,i){var y=s.getBoundingClientRect().top;if(y<innerHeight/3){at=i;off=y}});
+  show(link.lang);
+  var u=new URL(location.href);u.searchParams.set('lang',link.lang);u.hash='';history.replaceState(null,'',u);
+  if(at>=0)scrollTo({top:scrollY+all()[at].getBoundingClientRect().top-Math.max(off,-40),behavior:'instant'});
+});
+</script>
+</body>
+</html>

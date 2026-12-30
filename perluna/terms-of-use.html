@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perluna - Terms of Use</title>
+<meta name="theme-color" content="#B12860">
+<link rel="icon" href="assets/icon/icon-96.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
+<style>@font-face{font-family:Figtree;src:url(assets/fonts/Figtree-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/fonts/Figtree-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/fonts/Figtree-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/fonts/Figtree-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+
+:root{--berry:#B12860;--ink:#2B1B24;--light:#FCE9F0;--word:#9E2054;--line:#E9BFD0;--focus:#9E2054;--pad:clamp(20px,5vw,72px)}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--ink);scroll-padding-top:88px;-webkit-text-size-adjust:100%;scrollbar-color:#E58DB0 #2B1B24}
+body{margin:0;background:var(--light);color:var(--ink);font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+::selection{background:#2B1B24;color:#fff}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.box{max-width:calc(1080px + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:12px;top:0;transform:translateY(-110%);z-index:20;background:#fff;color:var(--word);padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px;transform:none}
+
+.bar,.top{background:var(--berry);color:#fff;--focus:#fff}
+.bar{position:sticky;top:0;z-index:10}
+.bar .box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:700;font-size:1.1875rem;letter-spacing:-.01em}
+.brand img{display:block;border-radius:8px;box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+.bar .other{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+
+.top .box{padding-block:clamp(28px,6vh,64px) clamp(36px,7vh,72px)}
+h1{font-size:clamp(2.25rem,5.1vw,4rem);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.date{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:8px;color:#FFE3EE}
+.date a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600}
+.short{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);margin-top:clamp(20px,4vh,40px)}
+.short li{border-top:1px solid #E58DB0;padding:16px 0 20px;font-size:clamp(1.125rem,1.6vw,1.3125rem);font-weight:600;line-height:1.4}
+
+.parts{padding-block:clamp(20px,4vh,40px) clamp(56px,9vh,96px)}
+section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,11fr);gap:0 clamp(28px,5vw,64px);padding-block:clamp(28px,4.4vh,40px)}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.text{max-width:66ch}
+.text a{color:var(--word)}
+.text>*+*{margin-top:14px}
+.text ul{padding-left:1.15em}
+.text li+li{margin-top:8px}
+.text li::marker{color:var(--word)}
+.item{scroll-margin-top:96px}
+.text .item+.item{margin-top:30px}
+h3{font-size:1.125rem;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:6px}
+.item p+p{margin-top:12px}
+dl>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:2px 24px;padding-block:12px}
+dl>div:first-child{padding-top:0}
+dl>div:last-child{padding-bottom:0}
+dl>div+div{border-top:1px solid var(--line)}
+dt,strong{font-weight:700}
+
+.foot{background:var(--ink);color:#E9D3DE;--focus:#fff}
+.foot .box{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:28px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:#B98CA0}
+.foot span{margin-right:auto}
+
+@media (min-width:861px){section h2{position:sticky;top:92px;align-self:start}}
+@media (max-width:860px){section{grid-template-columns:minmax(0,1fr);gap:12px 0}}
+@media (max-width:620px){.short{grid-template-columns:minmax(0,1fr)}dl>div{grid-template-columns:minmax(0,1fr)}.foot span{width:100%}}
+@media (hover:hover) and (pointer:fine){.bar .other:hover{text-decoration:underline}.text a:hover,.foot a:hover,.date a:hover{text-decoration-thickness:2px}}
+@media print{.bar,.foot,.skip,.date a{display:none}html,body,.top{background:#fff;color:#000}.date{color:#000}section{break-inside:avoid;grid-template-columns:1fr}section h2{position:static}}
+
+.languages{position:relative;margin-left:auto;font-weight:600}
+.languages summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 13px;border:1.5px solid currentColor;border-radius:10px;cursor:pointer;list-style:none;white-space:nowrap}
+.languages summary::-webkit-details-marker{display:none}
+.languages summary span{display:flex;align-items:center;gap:10px}
+.languages svg{flex:none}
+.languages[open] svg{transform:rotate(180deg)}
+.flag{flex:none;width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0003;object-fit:cover}
+.languages div{position:absolute;z-index:2;right:0;top:calc(100% + 4px);min-width:100%;width:max-content;max-width:calc(100vw - 32px);overflow:hidden;border-radius:10px;background:#fff;color:var(--ink);box-shadow:0 6px 24px #0005}
+.languages a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;text-decoration:none}
+.languages a[aria-current]{background:var(--light);font-weight:700}
+.languages a:focus-visible{outline:3px solid var(--word);outline-offset:-4px}
+html:not([data-lang]) .languages{display:none}
+@media (max-width:380px){.bar .box{gap:0 10px}.languages summary{padding-inline:10px;gap:8px}.languages summary span{gap:8px}}
+[lang=vi]{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+[lang=vi] h1{line-height:1.15;letter-spacing:-.02em}
+@media (max-width:620px){html[data-lang] .bar .other{display:none}}
+@media (hover:hover) and (pointer:fine){.languages summary:hover{background:rgba(255,255,255,.14)}.languages a:hover{background:var(--light)}}
+@media print{.languages{display:none}}
+@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/BeVietnamPro-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/BeVietnamPro-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/BeVietnamPro-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url(assets/fonts/BeVietnamPro-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+html[data-lang=en] [data-l]:not([data-l=en]){display:none!important}
+html[data-lang=de] [data-l]:not([data-l=de]){display:none!important}
+html[data-lang=vi] [data-l]:not([data-l=vi]){display:none!important}
+</style>
+<script>
+// ?lang=de first, then the languages of the browser, then English
+var titles={"en": "Perluna - Terms of Use", "de": "Perluna - Nutzungsbedingungen", "vi": "Perluna - Điều khoản sử dụng"},picks={"en": "Language", "de": "Sprache", "vi": "Ngôn ngữ"},root=document.documentElement;
+function show(l){root.lang=l;root.dataset.lang=l;document.title=titles[l];var s=document.querySelector('.languages summary');if(s){s.setAttribute('aria-label',picks[l]+': '+s.querySelector('[lang='+l+']').textContent);document.querySelectorAll('.languages a').forEach(function(a){if(a.lang===l)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}}
+show([new URLSearchParams(location.search).get('lang')].concat(navigator.languages||[navigator.language]).map(function(x){return String(x||'').toLowerCase().split(/[-_]/)[0]}).filter(function(x){return titles.hasOwnProperty(x)})[0]||'en');
+</script>
+</head>
+<body>
+<a class="skip" href="#main" lang="en" data-l="en">Skip to the text</a>
+<a class="skip" href="#main" lang="de" data-l="de">Zum Text springen</a>
+<a class="skip" href="#main" lang="vi" data-l="vi">Chuyển đến nội dung</a>
+<header class="bar"><div class="box"><span class="brand"><img src="assets/icon/icon-96.png" width="32" height="32" alt="">Perluna</span>
+<details class="languages"><summary><span lang="en" data-l="en"><img class="flag" src="assets/flags/en.svg" width="24" height="18" alt="">English</span><span lang="de" data-l="de"><img class="flag" src="assets/flags/de.svg" width="24" height="18" alt="">Deutsch</span><span lang="vi" data-l="vi"><img class="flag" src="assets/flags/vi.svg" width="24" height="18" alt="">Tiếng Việt</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary><div><a href="?lang=en" lang="en"><img class="flag" src="assets/flags/en.svg" width="24" height="18" alt="">English</a><a href="?lang=de" lang="de"><img class="flag" src="assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="?lang=vi" lang="vi"><img class="flag" src="assets/flags/vi.svg" width="24" height="18" alt="">Tiếng Việt</a></div></details>
+<a class="other" href="privacy-policy.html?lang=en" lang="en" data-l="en">Privacy policy</a>
+<a class="other" href="privacy-policy.html?lang=de" lang="de" data-l="de">Datenschutz</a>
+<a class="other" href="privacy-policy.html?lang=vi" lang="vi" data-l="vi">Quyền riêng tư</a></div></header>
+<main id="main">
+<article lang="en" data-l="en">
+<div class="top"><div class="box">
+<h1>Perluna Terms of Use</h1>
+<p class="date">Last updated: 30 December 2026</p>
+<ul class="short" aria-label="In short">
+<li>Perluna reminds you. Your package leaflet, your pharmacy and your doctor advise you.</li>
+<li>A phone can fail or hold back a reminder. Do not rely on Perluna alone.</li>
+<li>Perluna is free, without ads and purchases.</li>
+<li>Your legal rights as a consumer always apply.</li>
+</ul>
+</div></div>
+<div class="box parts">
+<section id="contract"><h2>Who these terms are between</h2><div class="text">
+<p>These terms apply between you and the maker of Perluna:</p>
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, Germany<br>
+Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+<p>The rules of the store you got Perluna from apply as well: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple’s Standard EULA</a> for the App Store and the <a href="https://play.google.com/about/play-terms/">Google Play terms</a> for Google Play. We are responsible for Perluna, not Apple or Google. If their rules and these terms differ, these terms apply between you and us.</p>
+</div></section>
+<section id="medical"><h2>No medical advice</h2><div class="text">
+<p>Perluna reminds you of your pill and keeps a record of it. It does not know your health, does not check whether a pill suits you, and does not replace a doctor or pharmacist.</p>
+<ul>
+<li><strong>Missed pill:</strong> what your package leaflet says always applies. If the app marks a page as a draft, nobody with medical training has reviewed it. Do not follow it.</li>
+<li><strong>If in doubt,</strong> for example after vomiting, with other medicines, or if you have missed more than one pill, ask a pharmacy or a doctor.</li>
+<li><strong>If you may need emergency contraception,</strong> ask straight away. Every hour counts.</li>
+<li><strong>Check your setup:</strong> choose the pill, the pack and the start day as they are on your package, and correct wrong entries.</li>
+</ul>
+</div></section>
+<section id="reminders"><h2>Reminders can fail</h2><div class="text">
+<p>Perluna plans reminders and alarms on your phone. They can come late, stay silent or not come at all, for example if the phone is off or empty, if notifications are not allowed, if sound is off, if battery saving stops the app, or if you force it to close on Android.</p>
+<p>Under <strong>Settings → Reliability</strong> you see what your phone allows, and you can start a test alarm. Do this after setting up Perluna, after system updates and on a new phone. Think of a second way to remember your pill.</p>
+</div></section>
+<section id="entries"><h2>Your entries</h2><div class="text">
+<p>Your entries belong to you and are stored only on your phone. There is no copy. If you delete Perluna, lose your phone or change to a new one, they are gone, and we cannot restore them.</p>
+<p>The <a href="privacy-policy.html?lang=en">privacy policy</a> explains what partner mode shares.</p>
+</div></section>
+<section id="partner"><h2>Partner mode</h2><div class="text">
+<p>Partner mode is optional for both of you. Invite only someone you trust, and send the link only to that person. Nobody may pressure you to share something. You can pause or disconnect at any time.</p>
+<p>What the other person sees can be out of date. “No recent update” does not mean that a pill was missed. Partner mode needs the internet and our server, and we cannot promise that it always works. Your own reminders do not depend on it.</p>
+<p>Do not use messages to insult, threaten or monitor anyone.</p>
+</div></section>
+<section id="use"><h2>Using Perluna</h2><div class="text">
+<p>Perluna is free. If we ever offer something paid, you pay only if you choose to.</p>
+<p>The software in Perluna is under open-source licences. They give you their own rights, which these terms do not limit. The name Perluna and the icon belong to us.</p>
+</div></section>
+<section id="updates"><h2>Changes to Perluna</h2><div class="text">
+<p>You get the updates the law requires. We may also change Perluna for a good reason: security, a change in the law, new medical information, new devices and systems, or a service we depend on that changes, becomes too expensive or ends. This costs you nothing extra, and we tell you clearly what changes.</p>
+<p>If a change makes Perluna more than slightly worse for you, or if we end partner mode, we tell you in good time beforehand, and you can end the contract free of charge. You have 30 days from that notice or, if the change comes later, from the change.</p>
+</div></section>
+<section id="liability"><h2>Liability</h2><div class="text">
+<p>We are fully liable for intent and gross negligence, for injury to life, body or health, under product liability law, and where we have given a guarantee or concealed a defect.</p>
+<p>Otherwise, we are liable for slight negligence only if we breach an essential duty. That is a duty whose fulfilment makes the contract possible in the first place and that you can rely on us to keep. In this case our liability is limited to the damage that is typical and foreseeable for this kind of contract.</p>
+<p>Your legal rights if Perluna is faulty stay as they are.</p>
+</div></section>
+<section id="ending"><h2>Ending</h2><div class="text">
+<p>You can stop using Perluna at any time by deleting it. Disconnect in partner mode first, so that the connection on our server is deleted straight away.</p>
+</div></section>
+<section id="law"><h2>Law</h2><div class="text">
+<p>German law applies. If you are a consumer in another country, you also keep the protection of the mandatory laws there, and you can go to court there.</p>
+</div></section>
+<section id="changes"><h2>Changes to these terms</h2><div class="text">
+<p>We publish new terms here with their date. They apply to an existing contract only if you agree.</p>
+</div></section>
+</div>
+</article>
+<article lang="de" data-l="de">
+<div class="top"><div class="box">
+<h1>Nutzungs&shy;bedingungen für Perluna</h1>
+<p class="date">Stand: 30. Dezember 2026</p>
+<ul class="short" aria-label="Kurz gesagt">
+<li>Perluna erinnert dich. Beraten können dich Beipackzettel, Apotheke und Praxis.</li>
+<li>Ein Handy kann ausfallen oder eine Erinnerung aufhalten. Verlass dich nicht nur auf Perluna.</li>
+<li>Perluna ist kostenlos, ohne Werbung und ohne Käufe.</li>
+<li>Deine gesetzlichen Rechte als Verbraucherin oder Verbraucher gelten immer.</li>
+</ul>
+</div></div>
+<div class="box parts">
+<section id="de-contract"><h2>Zwischen wem das gilt</h2><div class="text">
+<p>Diese Bedingungen gelten zwischen dir und dem Anbieter von Perluna:</p>
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, Deutschland<br>
+E-Mail: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+<p>Dazu gelten die Regeln des Stores, aus dem du Perluna hast: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apples Standard-EULA</a> im App Store und die <a href="https://play.google.com/about/play-terms/">Nutzungsbedingungen von Google Play</a>. Für Perluna sind wir verantwortlich, nicht Apple oder Google. Weichen deren Regeln von diesen Bedingungen ab, gelten zwischen dir und uns diese Bedingungen.</p>
+</div></section>
+<section id="de-medical"><h2>Keine medizinische Beratung</h2><div class="text">
+<p>Perluna erinnert dich an deine Pille und hält fest, wann du sie genommen hast. Die App kennt deine Gesundheit nicht, prüft nicht, ob eine Pille zu dir passt, und ersetzt weder Praxis noch Apotheke.</p>
+<ul>
+<li><strong>Pille vergessen:</strong> Es gilt immer, was in deinem Beipackzettel steht. Nennt die App eine Seite „Entwurf“, hat sie niemand medizinisch geprüft. Richte dich nicht danach.</li>
+<li><strong>Im Zweifel</strong> frag in einer Apotheke oder Praxis, zum Beispiel nach Erbrechen, bei anderen Medikamenten oder wenn mehr als eine Pille fehlt.</li>
+<li><strong>Brauchst du vielleicht eine Notfallverhütung,</strong> frag sofort. Dabei zählt jede Stunde.</li>
+<li><strong>Prüf deine Angaben:</strong> Wähle Pille, Packung und Starttag so, wie sie auf deiner Packung stehen, und berichtige falsche Einträge.</li>
+</ul>
+</div></section>
+<section id="de-reminders"><h2>Erinnerungen können ausfallen</h2><div class="text">
+<p>Perluna plant Erinnerungen und Wecker auf deinem Handy. Sie können zu spät, ohne Ton oder gar nicht kommen, zum Beispiel wenn das Handy aus oder leer ist, Mitteilungen nicht erlaubt sind, der Ton aus ist, der Energiesparmodus die App stoppt oder du sie auf Android zum Beenden zwingst.</p>
+<p>Unter <strong>Einstellungen → Zuverlässigkeit</strong> siehst du, was dein Handy erlaubt, und kannst einen Testalarm starten. Mach das nach dem Einrichten, nach Updates des Systems und auf einem neuen Handy. Überleg dir auch einen zweiten Weg, an die Pille zu denken.</p>
+</div></section>
+<section id="de-entries"><h2>Deine Einträge</h2><div class="text">
+<p>Deine Einträge gehören dir und liegen nur auf deinem Handy. Eine Kopie gibt es nicht. Löschst du Perluna, verlierst du dein Handy oder wechselst du es, sind sie weg, und wir können sie nicht wiederherstellen.</p>
+<p>Was der Partner-Modus teilt, steht in der <a href="privacy-policy.html?lang=de">Datenschutzerklärung</a>.</p>
+</div></section>
+<section id="de-partner"><h2>Partner-Modus</h2><div class="text">
+<p>Der Partner-Modus ist für euch beide freiwillig. Lade nur jemanden ein, dem du vertraust, und schick den Link nur dieser Person. Niemand darf dich drängen, etwas zu teilen. Du kannst jederzeit pausieren oder die Verbindung trennen.</p>
+<p>Was die andere Person sieht, kann veraltet sein. „Kein aktueller Stand“ heißt nicht, dass eine Pille fehlt. Der Partner-Modus braucht Internet und unseren Server, und wir können nicht versprechen, dass er immer funktioniert. Deine eigenen Erinnerungen hängen nicht davon ab.</p>
+<p>Benutze Nachrichten nicht, um jemanden zu beleidigen, zu bedrohen oder zu überwachen.</p>
+</div></section>
+<section id="de-use"><h2>Perluna benutzen</h2><div class="text">
+<p>Perluna ist kostenlos. Sollten wir einmal etwas Bezahltes anbieten, zahlst du nur, wenn du dich dafür entscheidest.</p>
+<p>Die Software in Perluna steht unter Open-Source-Lizenzen. Sie geben dir eigene Rechte, die diese Bedingungen nicht einschränken. Der Name Perluna und das Icon gehören uns.</p>
+</div></section>
+<section id="de-updates"><h2>Änderungen an Perluna</h2><div class="text">
+<p>Du bekommst die Updates, die das Gesetz verlangt. Darüber hinaus dürfen wir Perluna aus triftigem Grund ändern: Sicherheit, neue Gesetze, neue medizinische Erkenntnisse, neue Geräte und Systeme oder ein Dienst, den wir brauchen und der sich ändert, zu teuer wird oder endet. Das kostet dich nichts, und wir sagen dir klar, was sich ändert.</p>
+<p>Wird Perluna durch eine Änderung für dich mehr als nur wenig schlechter oder beenden wir den Partner-Modus, sagen wir dir das rechtzeitig vorher. Du kannst den Vertrag dann kostenlos beenden. Dafür hast du 30 Tage ab dieser Information oder, wenn die Änderung später kommt, ab der Änderung.</p>
+</div></section>
+<section id="de-liability"><h2>Haftung</h2><div class="text">
+<p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz und wenn wir eine Garantie gegeben oder einen Mangel arglistig verschwiegen haben.</p>
+<p>Im Übrigen haften wir bei leichter Fahrlässigkeit nur, wenn wir eine wesentliche Pflicht verletzen. Das ist eine Pflicht, deren Erfüllung den Vertrag überhaupt erst möglich macht und auf deren Einhaltung du vertrauen darfst. Dann ist die Haftung auf den Schaden begrenzt, der für so einen Vertrag typisch und vorhersehbar ist.</p>
+<p>Deine gesetzlichen Rechte bei Mängeln bleiben, wie sie sind.</p>
+</div></section>
+<section id="de-ending"><h2>Beenden</h2><div class="text">
+<p>Du kannst jederzeit aufhören, indem du Perluna löschst. Trenne vorher die Verbindung im Partner-Modus, dann ist sie auf unserem Server sofort gelöscht.</p>
+</div></section>
+<section id="de-law"><h2>Recht</h2><div class="text">
+<p>Es gilt deutsches Recht. Lebst du als Verbraucherin oder Verbraucher in einem anderen Land, behältst du auch den Schutz der zwingenden Gesetze dort und kannst dort vor Gericht gehen.</p>
+</div></section>
+<section id="de-changes"><h2>Änderungen dieser Bedingungen</h2><div class="text">
+<p>Neue Bedingungen veröffentlichen wir hier mit Datum. Für einen bestehenden Vertrag gelten sie nur, wenn du zustimmst.</p>
+</div></section>
+</div>
+</article>
+<article lang="vi" data-l="vi">
+<div class="top"><div class="box">
+<h1>Điều khoản sử dụng của Perluna</h1>
+<p class="date">Cập nhật lần cuối: ngày 30 tháng 12 năm 2026</p>
+<ul class="short" aria-label="Tóm tắt">
+<li>Perluna nhắc bạn. Tờ hướng dẫn sử dụng thuốc, nhà thuốc và bác sĩ tư vấn cho bạn.</li>
+<li>Điện thoại có thể hỏng hoặc chặn lời nhắc. Đừng chỉ dựa vào Perluna.</li>
+<li>Perluna miễn phí, không quảng cáo và không bán gì trong ứng dụng.</li>
+<li>Các quyền theo luật của bạn với tư cách người tiêu dùng luôn có hiệu lực.</li>
+</ul>
+</div></div>
+<div class="box parts">
+<section id="vi-contract"><h2>Các bên của điều khoản này</h2><div class="text">
+<p>Các điều khoản này áp dụng giữa bạn và nhà cung cấp Perluna:</p>
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, Đức<br>
+Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+<p>Quy định của cửa hàng nơi bạn tải Perluna cũng áp dụng: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">EULA tiêu chuẩn của Apple</a> cho App Store và <a href="https://play.google.com/about/play-terms/">điều khoản của Google Play</a> cho Google Play. Chúng tôi chịu trách nhiệm về Perluna, không phải Apple hay Google. Nếu quy định của họ khác với các điều khoản này, các điều khoản này áp dụng giữa bạn và chúng tôi.</p>
+</div></section>
+<section id="vi-medical"><h2>Không phải tư vấn y khoa</h2><div class="text">
+<p>Perluna nhắc bạn uống thuốc tránh thai và ghi lại lúc bạn uống. Ứng dụng không biết tình trạng sức khỏe của bạn, không kiểm tra loại thuốc có hợp với bạn không, và không thay thế bác sĩ hay dược sĩ.</p>
+<ul>
+<li><strong>Quên thuốc:</strong> luôn làm theo tờ hướng dẫn sử dụng thuốc của bạn. Nếu ứng dụng ghi một trang là “Bản nháp”, trang đó chưa được người có chuyên môn y khoa kiểm duyệt. Đừng làm theo trang đó.</li>
+<li><strong>Khi không chắc,</strong> ví dụ sau khi nôn, khi dùng thuốc khác hoặc khi quên nhiều hơn một viên, hãy hỏi nhà thuốc hoặc bác sĩ.</li>
+<li><strong>Nếu bạn có thể cần tránh thai khẩn cấp,</strong> hãy hỏi ngay. Mỗi giờ đều quan trọng.</li>
+<li><strong>Kiểm tra thông tin bạn nhập:</strong> chọn thuốc, vỉ và ngày bắt đầu đúng như trên hộp thuốc, và sửa những mục ghi sai.</li>
+</ul>
+</div></section>
+<section id="vi-reminders"><h2>Lời nhắc có thể không đến</h2><div class="text">
+<p>Perluna lên lịch lời nhắc và báo thức trên điện thoại của bạn. Chúng có thể đến muộn, không có tiếng hoặc không đến, ví dụ khi điện thoại tắt hoặc hết pin, khi thông báo không được phép, khi âm thanh tắt, khi chế độ tiết kiệm pin dừng ứng dụng, hoặc khi bạn buộc dừng ứng dụng trên Android.</p>
+<p>Ở <strong>Cài đặt → Độ tin cậy</strong>, bạn thấy điện thoại cho phép những gì và có thể thử một báo thức. Hãy làm việc này sau khi thiết lập, sau khi cập nhật hệ điều hành và trên điện thoại mới. Hãy nghĩ thêm một cách khác để nhớ uống thuốc.</p>
+</div></section>
+<section id="vi-entries"><h2>Dữ liệu bạn ghi</h2><div class="text">
+<p>Dữ liệu bạn ghi thuộc về bạn và chỉ nằm trên điện thoại của bạn. Không có bản sao nào. Nếu bạn xóa Perluna, mất điện thoại hoặc đổi máy, dữ liệu sẽ mất và chúng tôi không thể khôi phục.</p>
+<p><a href="privacy-policy.html?lang=vi">Chính sách quyền riêng tư</a> giải thích chế độ người đồng hành chia sẻ những gì.</p>
+</div></section>
+<section id="vi-partner"><h2>Chế độ người đồng hành</h2><div class="text">
+<p>Chế độ người đồng hành là tự nguyện với cả hai người. Chỉ mời người bạn tin tưởng, và chỉ gửi liên kết cho người đó. Không ai được ép bạn chia sẻ. Bạn có thể tạm dừng hoặc ngắt kết nối bất cứ lúc nào.</p>
+<p>Những gì người kia thấy có thể đã cũ. “Chưa có cập nhật mới” không có nghĩa là bạn đã quên thuốc. Chế độ này cần internet và máy chủ của chúng tôi, và chúng tôi không thể hứa rằng nó luôn hoạt động. Lời nhắc của riêng bạn không phụ thuộc vào nó.</p>
+<p>Không dùng tin nhắn để xúc phạm, đe dọa hay theo dõi người khác.</p>
+</div></section>
+<section id="vi-use"><h2>Sử dụng Perluna</h2><div class="text">
+<p>Perluna miễn phí. Nếu sau này chúng tôi có phần trả phí, bạn chỉ trả tiền khi bạn chọn.</p>
+<p>Phần mềm trong Perluna theo các giấy phép nguồn mở. Các giấy phép đó cho bạn những quyền riêng mà điều khoản này không hạn chế. Tên Perluna và biểu tượng thuộc về chúng tôi.</p>
+</div></section>
+<section id="vi-updates"><h2>Thay đổi của Perluna</h2><div class="text">
+<p>Bạn nhận được các bản cập nhật mà pháp luật yêu cầu. Ngoài ra, chúng tôi có thể thay đổi Perluna khi có lý do chính đáng: bảo mật, luật thay đổi, kiến thức y khoa mới, thiết bị và hệ điều hành mới, hoặc một dịch vụ chúng tôi cần bị thay đổi, trở nên quá đắt hoặc ngừng hoạt động. Bạn không phải trả thêm tiền, và chúng tôi nói rõ những gì thay đổi.</p>
+<p>Nếu một thay đổi làm Perluna kém đi đối với bạn vượt quá mức không đáng kể, hoặc nếu chúng tôi ngừng chế độ người đồng hành, chúng tôi báo cho bạn trước một thời gian hợp lý, và bạn có thể chấm dứt hợp đồng mà không mất phí. Bạn có 30 ngày kể từ thông báo đó hoặc, nếu thay đổi diễn ra sau, kể từ khi thay đổi.</p>
+</div></section>
+<section id="vi-liability"><h2>Trách nhiệm pháp lý</h2><div class="text">
+<p>Chúng tôi chịu trách nhiệm không giới hạn đối với lỗi cố ý và sơ suất nghiêm trọng, đối với tổn hại đến tính mạng, thân thể hoặc sức khỏe, theo luật trách nhiệm sản phẩm, và khi chúng tôi đã đưa ra cam kết bảo đảm hoặc cố tình gian dối che giấu khuyết tật.</p>
+<p>Trong các trường hợp khác, với sơ suất nhẹ, chúng tôi chỉ chịu trách nhiệm nếu vi phạm một nghĩa vụ thiết yếu. Đó là nghĩa vụ mà nếu thiếu thì hợp đồng không thể thực hiện được, và bạn có thể tin rằng chúng tôi sẽ tuân thủ. Trong trường hợp này, trách nhiệm của chúng tôi giới hạn ở thiệt hại điển hình và có thể lường trước đối với loại hợp đồng này.</p>
+<p>Các quyền theo luật của bạn khi Perluna có khuyết tật vẫn được giữ nguyên.</p>
+</div></section>
+<section id="vi-ending"><h2>Ngừng sử dụng</h2><div class="text">
+<p>Bạn có thể ngừng dùng Perluna bất cứ lúc nào bằng cách xóa ứng dụng. Trước đó hãy ngắt kết nối trong chế độ người đồng hành, khi đó kết nối bị xóa ngay trên máy chủ của chúng tôi.</p>
+</div></section>
+<section id="vi-law"><h2>Luật áp dụng</h2><div class="text">
+<p>Luật của Đức được áp dụng. Nếu bạn là người tiêu dùng ở nước khác, bạn vẫn được các quy định bắt buộc của luật nước đó bảo vệ và có thể khởi kiện tại đó.</p>
+</div></section>
+<section id="vi-changes"><h2>Thay đổi điều khoản này</h2><div class="text">
+<p>Chúng tôi đăng điều khoản mới tại đây kèm ngày. Với hợp đồng đang có, điều khoản mới chỉ áp dụng khi bạn đồng ý.</p>
+</div></section>
+</div>
+</article>
+</main>
+<footer class="foot"><div class="box"><span>Perluna</span>
+<a href="privacy-policy.html?lang=en" lang="en" data-l="en">Privacy policy</a>
+<a href="privacy-policy.html?lang=de" lang="de" data-l="de">Datenschutz</a>
+<a href="privacy-policy.html?lang=vi" lang="vi" data-l="vi">Quyền riêng tư</a>
+<a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></div></footer>
+<script>
+show(root.dataset.lang);
+var menu=document.querySelector('.languages'),button=menu.querySelector('summary');
+function away(e){if(!menu.contains(e.target))menu.open=false}
+document.addEventListener('click',away);document.addEventListener('focusin',away);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.open){menu.open=false;button.focus()}});
+menu.querySelector('div').addEventListener('click',function(e){
+  var link=e.target.closest('a');if(!link||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();menu.open=false;button.focus({preventScroll:true});
+  // the reader stays at the same section
+  var all=function(){return [].slice.call(document.querySelectorAll('article[data-l="'+root.dataset.lang+'"] section'))},at=-1,off=0;
+  all().forEach(function(s,i){var y=s.getBoundingClientRect().top;if(y<innerHeight/3){at=i;off=y}});
+  show(link.lang);
+  var u=new URL(location.href);u.searchParams.set('lang',link.lang);u.hash='';history.replaceState(null,'',u);
+  if(at>=0)scrollTo({top:scrollY+all()[at].getBoundingClientRect().top-Math.max(off,-40),behavior:'instant'});
+});
+</script>
+</body>
+</html>

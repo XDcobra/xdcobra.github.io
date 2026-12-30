@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="de">
+<!-- localized by i18n.py -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perluna: erinnert dich an die Pille, bis du bestätigst</title>
+<meta name="description" content="Perluna erinnert dich an deine Antibabypille und fragt nach, bis du bestätigst. Erst leise, am Ende als Wecker. Ohne Internet, ohne Konto und ohne Werbung.">
+<meta name="theme-color" content="#BC2A66">
+<link rel="canonical" href="https://xdcobra.github.io/perluna/de/">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/icon/icon.webp" type="image/webp">
+<link rel="apple-touch-icon" href="../assets/icon/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xdcobra.github.io/perluna/de/">
+<meta property="og:title" content="Perluna: erinnert dich an die Pille, bis du bestätigst">
+<meta property="og:description" content="Erst leise, am Ende als Wecker. Ohne Internet, ohne Konto und ohne Werbung.">
+<meta property="og:image" content="https://xdcobra.github.io/perluna/assets/share-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eine Pillenpackung neben Perluna auf einem Handy">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/wix-madefor-display.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js'</script>
+<style>
+@font-face{font-family:"Wix Madefor Display";src:url(../assets/fonts/wix-madefor-display.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Wix Madefor Display";src:url(../assets/fonts/wix-madefor-display-vi.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+:root{
+  --berry:#BC2A66;--night:#2B1B24;--deep:#1D1118;--light:#FCE9F0;--word:#A62159;
+  --bg:var(--berry);--ink:#fff;--say:#FFE9F1;--line:#DD7BA4;--edge:#F0A5C3;--focus:#fff;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --pad:clamp(20px,5vw,72px);--wide:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--deep);scroll-padding-top:84px;-webkit-text-size-adjust:100%;scrollbar-color:#F0A5C3 #2B1B24}
+body{margin:0;background:var(--berry);color:var(--ink);font:450 1.0625rem/1.55 "Wix Madefor Display",system-ui,sans-serif;overflow-x:clip;position:relative;-webkit-font-smoothing:antialiased}
+::selection{background:#F5C84B;color:#2B1B24}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(min(2.5rem,9.3vw),4.9vw,4.5rem)}
+h2{font-size:clamp(2rem,3.7vw,3.35rem)}
+h3{font-size:1.375rem;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:var(--edge)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit;background:none}
+[hidden]{display:none!important}
+.box{max-width:calc(var(--wide) + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.lead{color:var(--say);font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.5;max-width:54ch}
+.fine{font-size:1rem;color:var(--say)}
+.skip{position:absolute;left:12px;top:0;transform:translateY(-110%);z-index:20;background:#fff;color:var(--word);padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px;transform:none}
+section{position:relative}
+main{overflow-x:clip}
+.line,.facts,.foot{--say:#EAD5DF;--line:#5A3E4C;--edge:#A9849A;background:var(--night);color:var(--ink)}
+.tools,.day{--ink:#2B1B24;--say:#5E4552;--line:#E9BFD0;--edge:#DFA6BD;--focus:#A62159;background:var(--light);color:var(--ink)}
+.un{display:none}
+
+/* loose tablets on the seams */
+.way{position:absolute;left:0;right:0;top:0;height:0;z-index:3;pointer-events:none}
+.w{position:absolute;left:calc(var(--x)*1%);top:var(--y);width:var(--h);transform:translate(-50%,-50%) rotate(var(--r));will-change:transform}
+
+/* bar on top */
+.bar{position:sticky;top:0;z-index:10;background:var(--berry);border-bottom:1px solid transparent;transition:border-color .2s}
+.moved .bar{border-color:var(--line)}
+.bar .box{display:flex;align-items:center;gap:0 clamp(14px,2.6vw,34px);min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.1875rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px}
+.brand img{border-radius:8px;box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
+.bar nav{display:flex;gap:clamp(4px,1.6vw,20px)}
+.bar nav a{display:flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;color:#fff;font-weight:550}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:#fff;color:var(--word);font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s}
+.btn:active,.stores a:active{transform:scale(.97)}
+.stores{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.stores a{display:block;border-radius:9px;transition:transform .16s var(--ease)}
+.stores img{height:50px;width:auto}
+.soon{font-weight:600;min-height:50px;display:flex;align-items:center;text-wrap:balance}
+
+/* the phone: a plain outline around the real screen */
+.phone{--u:calc(var(--pw)/720);width:var(--pw);position:relative;background:var(--deep);border-radius:calc(var(--u)*62);box-shadow:0 0 0 calc(var(--u)*16) var(--deep),0 0 0 calc(var(--u)*16 + 1.5px) #F0A5C3,0 40px 60px -18px rgba(43,5,22,.6)}
+.phone img{width:100%;border-radius:calc(var(--u)*46)}
+
+/* hero: the pack, and the phone that asks for today's pill */
+.hero{padding:clamp(20px,4.6vh,48px) 0 clamp(72px,11vh,110px);overflow-x:clip}
+.hero .box{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(20px,2.4vw,44px);align-items:start}
+.hero .say{display:grid;gap:clamp(16px,2.6vh,26px);padding-top:clamp(4px,3vh,36px);max-width:660px}
+.hero h1 span{display:block;width:max-content;max-width:100%;margin:.15em 0 0 -.06em;padding:.05em .4em .13em;border-radius:1em;background:#fff;color:var(--word);transform:rotate(-2.5deg);box-shadow:inset 0 -.06em .03em #F6C9DA,0 .22em .34em -.08em rgba(43,5,22,.5)}
+.points{display:flex;flex-wrap:wrap;gap:12px clamp(16px,2.4vw,32px);font-weight:600}
+.points li{display:flex;align-items:center;gap:10px}
+.points svg{width:23px;height:23px;flex:none;color:#FFD9E6}
+.stage{--pw:clamp(196px,min(24.5vw,calc((100svh - 236px)/2.17)),360px);position:relative;margin:14px 16px 0 0;padding-left:calc(var(--pw)*.86)}
+.pack{position:absolute;left:calc(var(--pw)*-.06);top:calc(var(--pw)*.12);width:calc(var(--pw)*1.38)}
+.pack img{width:100%}
+.gone{position:absolute;left:37.69%;top:74.78%;width:18.46%;opacity:0;transition:opacity .18s}
+.spot{position:absolute;left:39%;top:75.8%;width:15.5%;aspect-ratio:1;border-radius:50%;cursor:pointer}
+.after{position:absolute;inset:0;opacity:0;transition:opacity .22s var(--ease)}
+.taken .gone,.taken .after{opacity:1}
+.press{position:absolute;left:6.3%;width:87.4%;top:79.4%;height:6.9%;border:0;border-radius:99px;color:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.press.on{top:85%}
+.press:active{background:rgba(43,5,22,.16)}
+.on>.do,.is-done .do{display:none}.on>.un,.is-done .un{display:inline}
+
+/* the day: from a quiet morning to the alarm in the evening */
+.day{padding-top:clamp(84px,12vh,116px)}
+.head{display:grid;gap:14px}
+.bands{margin-top:clamp(28px,5vh,48px)}
+.bands li{transition:background-color .45s var(--ease),color .3s}
+.bands .box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) auto;align-items:center;gap:8px clamp(20px,3vw,48px)}
+.bands time{font-weight:700;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.what{font-size:clamp(1.125rem,1.9vw,1.5rem);line-height:1.35;font-weight:600}
+.b0{background:#FAD6E3;--b:18px}.b0 time{font-size:clamp(2.25rem,4vw,3.25rem)}
+.b1{background:#F3A9C5;--b:24px}.b1 time{font-size:clamp(2.75rem,5.8vw,4.75rem)}
+.b2{background:var(--berry);color:#fff;--b:32px;--focus:#fff}.b2 time{font-size:clamp(3.5rem,8.2vw,7rem)}
+.b3{background:var(--night);color:#fff;--b:44px;--focus:#fff}.b3 time{font-size:clamp(4.5rem,12vw,10.5rem)}
+.bands .box{padding-block:var(--b)}
+.done,.calm{display:none}
+.tap{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;min-width:8.6em;padding:0 22px;border:0;border-radius:26px;background:#fff;color:var(--word);font-weight:700;cursor:pointer;box-shadow:inset 0 -3px 1px #F6C9DA,0 10px 16px -8px rgba(43,5,22,.5);transition:transform .16s var(--ease),opacity .2s}
+.tap svg{width:20px;height:20px;flex:none}
+.tap:active{transform:scale(.97)}
+.is-done{background:#fff;color:#2B1B24;--focus:#A62159}
+.is-done .asks,.is-calm .asks{display:none}.is-done .done,.is-calm .calm{display:block}
+.is-done .tap{background:var(--light);box-shadow:none}.is-done .tap svg{display:none}
+.is-calm{background:var(--light);color:#7A5F6D}
+.is-calm .tap,.is-past .tap{visibility:hidden}
+
+/* what else it does: a row to swipe; with room, a list beside its screen */
+.tools{padding:clamp(72px,11vh,104px) 0 clamp(84px,12vh,116px)}
+.kit{margin-top:28px}
+.kit ol{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 22px;scroll-padding-inline:var(--pad);scrollbar-width:thin;scrollbar-color:#CE7C9C transparent;overscroll-behavior-x:contain}
+.kit li{flex:0 0 min(76vw,310px);scroll-snap-align:start;display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:22px;background:#fff;overflow:hidden}
+.kit li h3{display:flex;align-items:center;gap:11px;padding:16px 18px 6px;font-size:1.1875rem}
+.kit svg.i{width:24px;height:24px;flex:none;color:var(--word)}
+.kit .more{display:flex;flex-direction:column;flex:1}
+.kit .more p{padding:0 18px 16px;color:var(--say);font-size:1rem;line-height:1.45;flex:1}
+.shot{overflow:hidden;background:#fff}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.kit .more .shot{border-top:1.5px solid var(--line);aspect-ratio:720/980}
+.count{margin:2px var(--pad) 0;color:var(--say);font-variant-numeric:tabular-nums}
+
+/* two people */
+.two{padding:clamp(92px,13vh,124px) 0 clamp(92px,13vh,124px)}
+.two .box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,4vw,72px);align-items:center}
+.tell{display:grid;gap:18px}
+.tell dl{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(20px,3vw,44px);margin-top:14px}
+.tell dt{font-weight:700;font-size:1.1875rem;padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.tell dd{padding:4px 0;color:var(--say);line-height:1.4}
+.pair{--pw:clamp(180px,20.5vw,290px);display:flex;gap:clamp(24px,2.6vw,40px);margin-right:10px}
+.pair figure:nth-child(2){margin-top:64px}
+.pair figcaption{margin-top:26px;font-weight:600;max-width:var(--pw)}
+
+/* everything, six quiet lists */
+.line>.box{padding-block:clamp(84px,12vh,112px) clamp(56px,8vh,80px)}
+.line h2{font-size:clamp(1.625rem,2.7vw,2.375rem)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,5vw,72px);margin-top:32px}
+.parts h3{margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;font-size:1.1875rem;letter-spacing:-.01em}
+.parts h3 svg{flex:none;width:24px;height:24px;color:#FF9CBF}
+.parts li{padding:4px 0 4px 35px;color:var(--say)}
+
+/* private */
+.facts{padding:clamp(56px,8vh,80px) 0 clamp(100px,14vh,132px)}
+.facts .box{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,104px);align-items:center}
+.facts .shot{border-radius:26px;border:1.5px solid var(--edge);background:#1B1117;aspect-ratio:720/1010;max-width:400px;width:100%;justify-self:end;box-shadow:0 34px 50px -24px rgba(0,0,0,.7)}
+.stay{display:grid;gap:18px}
+.stay p{color:var(--say);max-width:58ch}
+.stay dl{display:grid;margin-top:10px}
+.stay dl>div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid var(--line)}
+.stay dl>div:last-child{border-bottom:1px solid var(--line)}
+.stay dt{font-weight:700}
+.stay dd{color:var(--say)}
+.get{padding:clamp(100px,15vh,150px) 0 clamp(64px,10vh,104px);text-align:center}
+.get .box{display:grid;justify-items:center;gap:22px}
+.get img.icon{width:112px;height:112px;border-radius:26px;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 22px 34px -14px rgba(43,5,22,.6)}
+.get .stores{justify-content:center}
+.foot{background:var(--deep)}
+.foot .box{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding-block:14px;font-size:1rem;color:var(--say)}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+.foot span{margin-right:auto}
+
+@media (min-width:900px){
+  .js .kit{--rh:max(clamp(48px,6.6vh,60px),2.6rem);--list:clamp(250px,24vw,310px);--gap:clamp(36px,6vw,96px);--high:clamp(560px,76vh,680px)}
+  .js .kit .box{position:relative;height:var(--high)}
+  .js .kit ol{display:grid;align-content:center;height:100%;overflow:visible;padding:0;width:var(--list);gap:0}
+  .js .kit li{display:block;border:0;border-radius:0;background:none;overflow:visible}
+  .js .kit li h3{padding:0;font-size:1.125rem;letter-spacing:-.005em}
+  .js .kit h3 button{display:flex;align-items:center;gap:13px;width:100%;height:var(--rh);padding:0 20px 0 16px;border:0;border-radius:999px;text-align:left;font-weight:550;cursor:pointer;transition:background-color .16s,color .16s,box-shadow .22s var(--ease)}
+  .js .kit li.on h3 button{background:#fff;color:var(--word);font-weight:700;box-shadow:inset 0 -3px 1px #F6C9DA,0 12px 18px -8px rgba(43,5,22,.42)}
+  .js .kit .more{position:absolute;left:calc(var(--pad) + var(--list) + var(--gap));right:var(--pad);top:0;height:var(--high);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .24s var(--ease),visibility 0s .2s}
+  .js .kit li.on .more{visibility:visible;opacity:1;transform:none;transition:opacity .22s var(--ease),transform .26s var(--ease),visibility 0s}
+  .js .kit.key .more,.js .kit.key h3 button{transition:none!important}
+  .js .kit .more .shot{height:var(--high);width:auto;aspect-ratio:720/1565;border:1.5px solid var(--edge);border-radius:26px;order:-1;box-shadow:0 30px 44px -22px rgba(43,5,22,.5)}
+  .js .kit .more p{padding:0;font-size:clamp(1.125rem,1.9vw,1.625rem);line-height:1.4;color:var(--ink);max-width:17em}
+  .js .kit .more p::before{content:attr(data-name);content:attr(data-name)/"";display:block;margin-bottom:.3em;font-size:clamp(1.75rem,3vw,2.625rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+  .js .count{display:none}
+}
+html:not(.js) .kit .box{max-width:none;padding:0}
+@media (hover:hover) and (pointer:fine){
+  .bar nav a:hover{text-decoration:underline;text-decoration-color:#fff}.btn:hover{background:#FFE3ED}.stores a:hover{transform:translateY(-2px)}
+  .js .kit li:not(.on) h3 button:hover{background:rgba(166,33,89,.1)}
+  .tap:hover{background:#FFF3F7}.is-done .tap:hover{background:#F9D9E4}
+  .press:hover{background:rgba(43,5,22,.12)}
+}
+@media (max-width:1100px){.w.l{display:none}}
+@media (min-width:900px) and (max-width:1240px){h1{font-size:4.1vw}}
+@media (max-width:1100px) and (min-width:900px){.two .box{grid-template-columns:minmax(0,1fr)}.pair{justify-self:center;--pw:270px}}
+@media (max-width:899px){
+  .kit .box{padding:0}
+  .hero .box{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .stage{--pw:min(56vw,280px);justify-self:end;margin-right:8px;padding-left:0}
+  .pack{left:calc(var(--pw)*-.74);width:calc(var(--pw)*1.26)}
+  .two .box,.facts .box{grid-template-columns:minmax(0,1fr)}
+  .pair{--pw:min(39vw,270px);justify-self:center;margin:8px 0 0;gap:7vw}
+  .pair figure:nth-child(2){margin-top:40px}
+  .facts .shot{order:2;justify-self:center}
+  .parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .w{--z:.8;width:calc(var(--h)*.8)}
+}
+@media (min-width:520px) and (max-width:899px){.stage{justify-self:center;left:18%}}
+@media (max-width:640px){
+  .bands .box{grid-template-columns:minmax(0,1fr) auto}
+  .bands time{grid-column:1/-1}
+  .what{font-size:1.125rem}
+  .tap{min-width:7.4em;min-height:48px;padding:0 16px}
+}
+@media (max-width:560px){
+  .points{gap:11px 14px;font-size:.9375rem}.points li{gap:7px}.points svg{width:20px;height:20px}
+  .parts{gap:30px 22px;margin-top:22px;font-size:1rem;line-height:1.4}
+  .parts h3{padding-bottom:10px;gap:9px;font-size:1.0625rem}
+  .parts h3 svg{width:21px;height:21px}
+  .parts li{padding:5px 0}
+  .bar .box{gap:0 8px}.bar nav{gap:0}.bar nav a{padding:0 7px;font-size:1rem}
+  .stores img{height:46px}
+  .stay dl>div{grid-template-columns:7.4em minmax(0,1fr);gap:12px}
+}
+@media (max-width:430px){.bar nav a{padding:0 5px;font-size:.9375rem}.bar .box{gap:0 4px}.brand{gap:7px}}
+@media (max-width:359px){.bar nav{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  /* today's button asks for a tap, twice, then rests */
+  .js .hero:not(.used) .press::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px #CE3672;opacity:0;animation:ask 1.5s var(--ease) 1.2s 3}
+  @keyframes ask{0%{opacity:.9;transform:none}100%{opacity:0;transform:scale(1.07,1.5)}}
+}
+/* very large text (em: the reader's own font size): columns become lines */
+@media (max-width:20em){.tell dl,.parts{grid-template-columns:minmax(0,1fr)}.stay dl>div{grid-template-columns:minmax(0,1fr);gap:4px}.foot a{overflow-wrap:anywhere;min-width:0}}
+@media (max-width:13em){h1{font-size:2rem}h2{font-size:1.75rem}.bands .box{grid-template-columns:minmax(0,1fr)}.bands time{font-size:2.75rem!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+/* Language menu and one-view suggestion */
+.bar .box{height:auto;min-height:64px;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
+.bar nav{flex-wrap:wrap}
+.bar .btn{white-space:normal;max-width:100%;justify-content:center;text-align:center}
+.languages{position:relative;max-width:100%;font-weight:550}
+.languages summary{display:flex;align-items:center;gap:10px;padding:6px 13px;min-height:44px;border:1.5px solid currentColor;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}
+.languages svg{flex:none;margin-left:auto}
+.languages .flag{flex:none;width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0003;object-fit:cover}
+.languages[open] svg{transform:rotate(180deg)}
+.languages div{position:absolute;z-index:2;right:0;top:calc(100% + 4px);min-width:100%;width:max-content;max-width:calc(100vw - 32px);max-height:60dvh;overflow:auto;border-radius:10px;background:#fff;color:#2B1B24;box-shadow:0 6px 24px #0005}
+.languages a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;text-decoration:none}
+.languages a[aria-current],.languages a:hover{background:#FCE9F0;font-weight:700}
+.languages a:focus-visible{outline:3px solid #A62159;outline-offset:-4px}
+.languages summary:focus-visible,.suggestion :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.languages summary:hover{background:#ffffff19}
+.suggestion:not([hidden]){display:flex;justify-content:center;align-items:center;background:#fff;color:#2B1B24;padding-inline:12px;gap:8px}
+.suggestion a,.suggestion button{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:inherit}
+.suggestion button{border:0;background:none;font-size:1.5rem;cursor:pointer}
+body{overflow-wrap:anywhere}
+.hero h1 span{max-width:100%}
+.js .kit li.on h3 button{transform:none}
+@media(max-width:14rem){.hero h1{font-size:1.75rem}}
+@media(min-width:900px){
+  .js .kit h3 button{min-height:var(--rh);height:auto}
+  .js .kit h3 small{white-space:normal}
+}
+.points li,.all dt,.facts dd span,.nb{white-space:normal}
+main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(zh) :is(h1,h2,h3,h4){word-break:keep-all;overflow-wrap:anywhere}
+html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
+@media(max-width:58rem){.bar nav{display:none}}
+@media(max-width:34rem){
+  html{scroll-padding-top:84px}
+  .bar .box{gap:6px 8px;padding-block:6px}
+  .bar .brand{gap:6px}
+  .bar .btn{padding:4px 12px}
+  .languages summary{padding-inline:9px;gap:7px}
+  .bar .brand img{display:none}
+  .bar .btn{margin-left:auto}
+  html:is(:lang(es),:lang(tr),:lang(vi)) .bar .btn{display:none} /* too long for one line */
+  .bar .box:has(.btn) .languages{margin-left:auto}
+  .bar .box:has(.btn) .brand{margin-right:0}
+}
+@media(max-width:23rem){
+  html:lang(zh) .hero h1{font-size:2.2rem}
+  .bar .btn{display:none} /* the store buttons are right below */
+  .all dl>div{grid-template-columns:1fr;gap:0}
+  .chip ol>li{grid-template-columns:1fr}
+  .speed .bars div{flex-wrap:wrap}
+}
+@media print{.languages,.suggestion{display:none!important}}
+
+/* Perluna */
+.hero h1 span{max-width:none}
+.press{overflow-wrap:normal}
+html:lang(vi) .hero h1{line-height:1.16}
+html:lang(vi) .hero h1 span{padding:.02em .4em .06em}
+@media(max-width:899px){html:lang(de) h1{font-size:min(2.375rem,8.8vw)}}
+@media(min-width:900px){html:lang(de) h1{font-size:clamp(2.25rem,4.1vw,3.9rem)}html:lang(vi) h1{font-size:clamp(2.25rem,4.1vw,4rem)}}
+html:lang(de) .tap{min-width:9.6em}
+@media(max-width:360px){html:lang(de) .tap{min-width:0}}
+</style>
+<link rel="alternate" hreflang="en" href="https://xdcobra.github.io/perluna/">
+<link rel="alternate" hreflang="de" href="https://xdcobra.github.io/perluna/de/">
+<link rel="alternate" hreflang="vi" href="https://xdcobra.github.io/perluna/vi/">
+<link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/perluna/">
+<meta property="og:locale" content="de_DE">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="suggestion" hidden><a></a><button type="button" aria-label="Schließen">×</button></div>
+<header class="bar">
+  <div class="box">
+    <a class="brand" href="./"><img src="../assets/icon/icon.webp" width="34" height="34" alt="">Perluna</a>
+    <nav aria-label="Hauptmenü">
+      <a href="#reminders">Erinnerungen</a>
+      <a href="#partner">Zu zweit</a>
+      <a href="#private">Datenschutz</a>
+    </nav>
+    <details class="languages">
+  <summary aria-label="Sprache · Deutsch"><img class="flag" src="../assets/flags/de.svg" width="24" height="18" alt="">Deutsch<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
+  <div><a href="../" lang="en" hreflang="en"><img class="flag" src="../assets/flags/en.svg" width="24" height="18" alt="">English</a><a href="./" lang="de" hreflang="de" aria-current="page"><img class="flag" src="../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="../vi/" lang="vi" hreflang="vi"><img class="flag" src="../assets/flags/vi.svg" width="24" height="18" alt="">Tiếng Việt</a></div>
+</details>
+    
+  </div>
+</header>
+<script>
+(() => {
+  const menu = document.querySelector('.languages')
+  const choices = [...menu.querySelectorAll('a')]
+  const hint = document.querySelector('.suggestion')
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "vi": "Xem trang này bằng tiếng Việt"}
+  const preferred = (navigator.languages || [navigator.language])
+    .map(code => code.toLowerCase().split(/[-_]/)[0])
+    .find(code => Object.hasOwn(messages, code))
+  const link = choices.find(a => a.lang === preferred)
+  const update = () => {
+    for (const a of choices) a.hash = location.hash
+    if (link) hint.querySelector('a').href = link.href
+  }
+  update()
+  addEventListener('hashchange', update)
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
+  hint.querySelector('button').onclick = () => { hint.hidden = true }
+  if (link && !link.hasAttribute('aria-current') &&
+      (!document.referrer || new URL(document.referrer).origin !== location.origin)) {
+    const a = hint.querySelector('a')
+    a.lang = preferred
+    a.textContent = messages[preferred]
+    hint.hidden = false
+  }
+})()
+
+</script>
+<main id="main">
+  <section class="hero" id="hero">
+    <div class="box">
+      <div class="say">
+        <h1>Erinnert dich an die Pille, <span>bis du bestätigst.</span></h1>
+        <p class="lead">Für deine tägliche Antibabypille. Tippe auf „Genommen“, und Perluna ist für heute still.</p>
+        <ul class="points"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Geht ohne Internet</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20M8.500 4.800A4 4 0 0 1 15.200 9.500M4 20c.8-4 3.700-6 7-6 .8 0 1.600.1 2.300.4M17 17.500c1.200.8 1.800 1.700 2 2.500"/></svg>Kein Konto</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4zM17.500 9.500l4 5M21.500 9.500l-4 5"/></svg>Keine Werbung</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 9h6M9 12h4"/></svg>Eigener Text auf dem Sperrbildschirm</li></ul>
+        <p class="soon">Bald im App Store und bei Google Play</p>
+      </div>
+      <div class="stage">
+        <div class="pack"><picture><source type="image/avif" srcset="../assets/art/pack.avif"><img src="../assets/art/pack.webp" width="1000" height="1415" alt=""></picture><picture class=gone><source type="image/avif" srcset="../assets/art/gone.avif"><img src="../assets/art/gone.webp" width="185" height="185" alt=""></picture><i class="spot"></i></div>
+        <div class="phone"><picture><source type="image/avif" srcset="../assets/screens/due-de-440.avif 440w, ../assets/screens/due-de-720.avif 720w" sizes="(min-width:900px) 380px, 60vw"><img src="../assets/screens/due-de-440.webp" srcset="../assets/screens/due-de-440.webp 440w, ../assets/screens/due-de-720.webp 720w" sizes="(min-width:900px) 380px, 60vw" width="720" height="1565" alt="Perluna um 08:12: Pille 14 von 28 ist dran, die nächste Erinnerung kommt um 08:30" fetchpriority="high"></picture><div class="after"><picture><source type="image/avif" srcset="../assets/screens/taken-de-440.avif 440w, ../assets/screens/taken-de-720.avif 720w" sizes="(min-width:900px) 380px, 60vw"><img src="../assets/screens/taken-de-440.webp" srcset="../assets/screens/taken-de-440.webp 440w, ../assets/screens/taken-de-720.webp 720w" sizes="(min-width:900px) 380px, 60vw" width="720" height="1565" alt="Perluna nach dem Tippen: um 08:12 genommen, für heute erledigt, und die Frage Wie geht es dir?" fetchpriority="high"></picture></div><button type="button" class="press" hidden><span class="do">Genommen</span><span class="un">Rückgängig</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="reminders" aria-labelledby="h-day">
+    <div class="way" aria-hidden="true"><span class="w " style="--x:15;--y:-6px;--h:104px;--r:0deg" data-d="0.12"><picture><source type="image/avif" srcset="../assets/art/t0.avif"><img src="../assets/art/t0.webp" width="260" height="260" alt="" loading="lazy" decoding="async"></picture></span><span class="w l" style="--x:46;--y:16px;--h:74px;--r:20deg" data-d="0.05"><picture><source type="image/avif" srcset="../assets/art/t1.avif"><img src="../assets/art/t1.webp" width="260" height="260" alt="" loading="lazy" decoding="async"></picture></span><span class="w " style="--x:82;--y:8px;--h:88px;--r:-10deg" data-d="0.09"><picture><source type="image/avif" srcset="../assets/art/t3.avif"><img src="../assets/art/t3.webp" width="260" height="260" alt="" loading="lazy" decoding="async"></picture></span></div>
+    <div class="box head">
+      <h2 id="h-day">Vier Erinnerungen, jede lauter</h2>
+      <p class="lead">Wegwischen zählt nicht. Die Uhrzeiten bestimmst du.</p>
+    </div>
+    <ol class="bands">
+      <li class="b0">
+        <div class="box">
+          <time>08:00</time>
+          <div class="what"><p class="asks">Eine leise Mitteilung</p><p class="done">Genommen</p><p class="calm">Heute nicht mehr nötig</p></div>
+          <button type="button" class="tap" hidden><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.700 4.700L19.500 7.300"/></svg><span class="do">Genommen</span><span class="un">Rückgängig</span></button>
+        </div>
+      </li>
+      <li class="b1">
+        <div class="box">
+          <time>08:30</time>
+          <div class="what"><p class="asks">Jetzt mit Ton</p><p class="done">Genommen</p><p class="calm">Heute nicht mehr nötig</p></div>
+          <button type="button" class="tap" hidden><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.700 4.700L19.500 7.300"/></svg><span class="do">Genommen</span><span class="un">Rückgängig</span></button>
+        </div>
+      </li>
+      <li class="b2">
+        <div class="box">
+          <time>09:00</time>
+          <div class="what"><p class="asks">Klingelt 30 Sekunden</p><p class="done">Genommen</p><p class="calm">Heute nicht mehr nötig</p></div>
+          <button type="button" class="tap" hidden><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.700 4.700L19.500 7.300"/></svg><span class="do">Genommen</span><span class="un">Rückgängig</span></button>
+        </div>
+      </li>
+      <li class="b3">
+        <div class="box">
+          <time>19:00</time>
+          <div class="what"><p class="asks">Klingelt, bis du reagierst</p><p class="done">Genommen</p><p class="calm">Heute nicht mehr nötig</p></div>
+          <button type="button" class="tap" hidden><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.700 4.700L19.500 7.300"/></svg><span class="do">Genommen</span><span class="un">Rückgängig</span></button>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="tools" id="more" aria-labelledby="h-tools">
+    <div class="box">
+      <div class="head">
+        <h2 id="h-tools">Für jeden Tag gemacht</h2>
+      </div>
+    </div>
+    <div class="kit" id="kit">
+      <div class="box">
+      <ol aria-label="Was Perluna dir zeigt">
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8.500 14.500l2 2 4-4"/></svg><span>Kalender</span></h3>
+          <div class="more">
+            <p data-name="Kalender">Zeigt deine Packung und wann du jede Pille genommen hast.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/calendar-de-440.avif 440w, ../assets/screens/calendar-de-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/calendar-de-440.webp" srcset="../assets/screens/calendar-de-440.webp 440w, ../assets/screens/calendar-de-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Kalender mit einer Packung von 28 Pillen, 14 davon abgehakt" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 9h6M9 12h4"/></svg><span>Sperrbildschirm</span></h3>
+          <div class="more">
+            <p data-name="Sperrbildschirm">Bittet dich auf Wunsch, die Pflanze zu gießen.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/plant-de-440.avif 440w, ../assets/screens/plant-de-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/plant-de-440.webp" srcset="../assets/screens/plant-de-440.webp 440w, ../assets/screens/plant-de-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Auswahl des Textes für den Sperrbildschirm: eine Mitteilung mit Pflanze gießen" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500a8.500 8.500 0 1 1 0 17 8.500 8.500 0 0 1 0-17zM8.500 14c.8 1.300 2 2 3.500 2s2.700-.7 3.500-2M9 9.800v.1M15 9.800v.1"/></svg><span>Stimmung</span></h3>
+          <div class="more">
+            <p data-name="Stimmung">Fragt nach der Pille, wie es dir geht. Immer freiwillig.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/moodcal-de-440.avif 440w, ../assets/screens/moodcal-de-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/moodcal-de-440.webp" srcset="../assets/screens/moodcal-de-440.webp 440w, ../assets/screens/moodcal-de-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Dezember mit einem Gesicht für jeden Tag: 10 Tage gut, 3 okay, 1 nicht so gut" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h16v7H4z"/></svg><span>Widget</span></h3>
+          <div class="more">
+            <p data-name="Widget">Zeigt, ob deine Pille noch offen ist. Ein Tipp bestätigt sie.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/home-de-440.avif 440w, ../assets/screens/home-de-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/home-de-440.webp" srcset="../assets/screens/home-de-440.webp 440w, ../assets/screens/home-de-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Startbildschirm mit dem Perluna-Widget ganz oben: Zeit für deine Pille, seit 08:00 Uhr offen, mit dem Knopf Genommen" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM12 9.500V13l2.500 1.500M4 6.500 7 4M20 6.500 17 4"/></svg><span>Wecker</span></h3>
+          <div class="more">
+            <p data-name="Wecker">Weckt dich auf Wunsch an jedem Wochentag zu einer anderen Zeit.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/alarm-de-440.avif 440w, ../assets/screens/alarm-de-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/alarm-de-440.webp" srcset="../assets/screens/alarm-de-440.webp 440w, ../assets/screens/alarm-de-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Wecker für morgen um 06:45 mit einer Uhrzeit für jeden Wochentag" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM8 10v.1M12 10v.1M16 10v.1M8 14v.1M12 14v.1M16 14v.1"/></svg><span>Schema</span></h3>
+          <div class="more">
+            <p data-name="Schema">Passt zu 21 + 7, 24 + 4, 28 Tagen oder deinem eigenen Plan.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/plan-de-440.avif 440w, ../assets/screens/plan-de-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/plan-de-440.webp" srcset="../assets/screens/plan-de-440.webp 440w, ../assets/screens/plan-de-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Auswahl des Schemas, 24 + 4 ist gewählt" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg><span>Dunkles Design</span></h3>
+          <div class="more">
+            <p data-name="Dunkles Design">Für die Pille im Bett.</p>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/dark-de-440.avif 440w, ../assets/screens/dark-de-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/dark-de-440.webp" srcset="../assets/screens/dark-de-440.webp 440w, ../assets/screens/dark-de-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Heute in dunklen Farben" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+      </ol>
+      <p class="count" aria-hidden="true" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="two" id="partner" aria-labelledby="h-two">
+    <div class="way" aria-hidden="true"><span class="w " style="--x:13;--y:-4px;--h:96px;--r:0deg" data-d="0.12"><picture><source type="image/avif" srcset="../assets/art/t2.avif"><img src="../assets/art/t2.webp" width="260" height="260" alt="" loading="lazy" decoding="async"></picture></span><span class="w l" style="--x:48;--y:14px;--h:72px;--r:30deg" data-d="0.05"><picture><source type="image/avif" srcset="../assets/art/t3.avif"><img src="../assets/art/t3.webp" width="260" height="260" alt="" loading="lazy" decoding="async"></picture></span><span class="w " style="--x:85;--y:-8px;--h:90px;--r:60deg" data-d="0.09"><picture><source type="image/avif" srcset="../assets/art/t0.avif"><img src="../assets/art/t0.webp" width="260" height="260" alt="" loading="lazy" decoding="async"></picture></span></div>
+    <div class="box">
+      <div class="tell">
+        <h2 id="h-two">Lass jemanden mitdenken</h2>
+        <p class="lead">Lade eine Person ein. Sie kann dir eine Erinnerung schicken.</p>
+        <dl>
+          <div><dt>Das sieht sie</dt><dd>Deinen Vornamen</dd><dd>Ob und wann du die Pille heute genommen hast</dd><dd>Die Uhrzeit deiner ersten Erinnerung und deine pillenfreien Tage</dd><dd>Deine Stimmung von heute, nur wenn du sie teilst</dd></div>
+          <div><dt>Das sieht sie nie</dt><dd>Welche Pille du nimmst</dd><dd>Deinen Kalender</dd><dd>Deine anderen Erinnerungen und Wecker</dd></div>
+        </dl>
+        <p class="fine">Ende-zu-Ende-verschlüsselt, wir können nichts davon lesen. Du kannst jederzeit aufhören.</p>
+      </div>
+      <div class="pair">
+        <figure><div class="phone"><picture><source type="image/avif" srcset="../assets/screens/partner-de-440.avif 440w, ../assets/screens/partner-de-720.avif 720w" sizes="(min-width:900px) 290px, 42vw"><img src="../assets/screens/partner-de-440.webp" srcset="../assets/screens/partner-de-440.webp 440w, ../assets/screens/partner-de-720.webp 720w" sizes="(min-width:900px) 290px, 42vw" width="720" height="1565" alt="Bens Handy: Mia hat noch nicht bestätigt, mit dem Knopf Mia erinnern" loading="lazy" decoding="async"></picture></div><figcaption>Ben schickt eine Erinnerung.</figcaption></figure>
+        <figure><div class="phone"><picture><source type="image/avif" srcset="../assets/screens/message-de-440.avif 440w, ../assets/screens/message-de-720.avif 720w" sizes="(min-width:900px) 290px, 42vw"><img src="../assets/screens/message-de-440.webp" srcset="../assets/screens/message-de-440.webp 440w, ../assets/screens/message-de-720.webp 720w" sizes="(min-width:900px) 290px, 42vw" width="720" height="1565" alt="Mias Handy: eine Nachricht von Ben, Deine Pille wartet auf dich. Kuss!" loading="lazy" decoding="async"></picture></div><figcaption>Sie erscheint auf Mias Handy.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="line" aria-labelledby="h-all">
+    <div class="way" aria-hidden="true"><span class="w " style="--x:18;--y:-4px;--h:96px;--r:0deg" data-d="0.12"><picture><source type="image/avif" srcset="../assets/art/t1.avif"><img src="../assets/art/t1.webp" width="260" height="260" alt="" loading="lazy" decoding="async"></picture></span><span class="w l" style="--x:50;--y:14px;--h:70px;--r:40deg" data-d="0.05"><picture><source type="image/avif" srcset="../assets/art/t0.avif"><img src="../assets/art/t0.webp" width="260" height="260" alt="" loading="lazy" decoding="async"></picture></span><span class="w " style="--x:83;--y:2px;--h:88px;--r:10deg" data-d="0.08"><picture><source type="image/avif" srcset="../assets/art/t2.avif"><img src="../assets/art/t2.webp" width="260" height="260" alt="" loading="lazy" decoding="async"></picture></span></div>
+    <div class="box">
+      <h2 id="h-all">Was Perluna kann</h2>
+      <div class="parts">
+          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20.500h4"/></svg>Erinnern</h3><ul><li>Eigene Zeiten und Texte</li><li>Später: in 15, 30 oder 60 Minuten</li><li>Auch nach einem Neustart</li></ul></div>
+          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8.500 14.500l2 2 4-4"/></svg>Nachsehen</h3><ul><li>Nach Packung oder Monat</li><li>Tage später eintragen oder ändern</li><li>Eine Stimmung für jeden Tag</li><li>Rückgängig mit einem Tipp</li></ul></div>
+          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM8 10v.1M12 10v.1M16 10v.1M8 14v.1M12 14v.1M16 14v.1"/></svg>Dein Plan</h3><ul><li>21 + 7, 24 + 4, 26 + 2, 28</li><li>Langzyklus mit 84 Pillen</li><li>Eigene Anzahl an Tagen</li><li>Keine Erinnerung an Pausentagen</li></ul></div>
+          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM12 9.500V13l2.500 1.500M4 6.500 7 4M20 6.500 17 4"/></svg>Aufwachen</h3><ul><li>Als eigener Wecker</li><li>Eine Uhrzeit für jeden Wochentag</li><li>Die Pille gleich auf dem Wecker</li><li>Ausschalten heißt nicht „genommen“</li></ul></div>
+          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 9h6M9 12h4"/></svg>Für dich behalten</h3><ul><li>Pille, Pflanze, Trinken oder eigener Text</li><li>Anderer Text auf dem Widget</li><li>Nachrichten vom Partner verdeckt</li></ul></div>
+          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500l7 2.500v5.500c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6zM9 12l2.200 2.200L15 10.400"/></svg>Sich verlassen</h3><ul><li>Prüft, ob Mitteilungen ankommen können</li><li>Sagt, was du einstellen musst</li><li>Hat einen Testalarm</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" id="private" aria-labelledby="h-private">
+    <div class="box">
+      <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/nightcal-de-440.avif 440w, ../assets/screens/nightcal-de-720.avif 720w" sizes="(min-width:900px) 400px, 86vw"><img src="../assets/screens/nightcal-de-440.webp" srcset="../assets/screens/nightcal-de-440.webp 440w, ../assets/screens/nightcal-de-720.webp 720w" sizes="(min-width:900px) 400px, 86vw" width="720" height="1565" alt="Der Kalender in dunklen Farben, mit den Uhrzeiten der letzten Pillen" loading="lazy" decoding="async"></picture></div>
+      <div class="stay">
+        <h2 id="h-private">Dein Kalender bleibt auf deinem Handy</h2>
+        <p>Deine Pille, deine Stimmung und deine Wecker auch. Wir bekommen sie nicht.</p>
+        <p class="fine">Internet nur für den Partner-Modus und für Absturzberichte, wenn du sie einschaltest. <a href="../privacy-policy.html?lang=de">Datenschutzerklärung</a></p>
+      <dl>
+        <div><dt>Konto</dt><dd>Gibt es nicht</dd></div>
+        <div><dt>Werbung und Statistik</dt><dd>Gibt es nicht</dd></div>
+        <div><dt>Sprachen der App</dt><dd lang="en">English, <span lang="de">Deutsch</span>, <span lang="vi">Tiếng Việt</span></dd></div>
+        <div><dt>Auf dem iPhone</dt><dd>Das Klingeln für 30 Sekunden braucht eingeschalteten Ton. Vor iOS 26 gilt das auch für die letzte Erinnerung, die dann nach 5 Minuten aufhört. Bestätigen im Widget geht ab iOS 17.</dd></div>
+        <div><dt>Bitte beachten</dt><dd>Perluna erinnert dich. Es ersetzt weder die Packungsbeilage noch ärztlichen Rat.</dd></div>
+      </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="get" id="get" aria-labelledby="h-get">
+    <div class="way" aria-hidden="true"><span class="w " style="--x:16;--y:-4px;--h:104px;--r:0deg" data-d="0.12"><picture><source type="image/avif" srcset="../assets/art/t0.avif"><img src="../assets/art/t0.webp" width="260" height="260" alt="" loading="lazy" decoding="async"></picture></span><span class="w l" style="--x:37;--y:18px;--h:70px;--r:0deg" data-d="0.05"><picture><source type="image/avif" srcset="../assets/art/t1.avif"><img src="../assets/art/t1.webp" width="260" height="260" alt="" loading="lazy" decoding="async"></picture></span><span class="w l" style="--x:64;--y:12px;--h:78px;--r:30deg" data-d="0.07"><picture><source type="image/avif" srcset="../assets/art/t2.avif"><img src="../assets/art/t2.webp" width="260" height="260" alt="" loading="lazy" decoding="async"></picture></span><span class="w " style="--x:84;--y:-6px;--h:96px;--r:-20deg" data-d="0.1"><picture><source type="image/avif" srcset="../assets/art/t3.avif"><img src="../assets/art/t3.webp" width="260" height="260" alt="" loading="lazy" decoding="async"></picture></span></div>
+    <div class="box">
+      <img class="icon" src="../assets/icon/icon.webp" width="112" height="112" alt="">
+      <h2 id="h-get">Lass Perluna an die Pille denken</h2>
+      <p class="soon">Bald im App Store und bei Google Play</p>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="box">
+    <span>Perluna von XDcobra</span>
+    <a href="../../voice-lab-offline-tools/">VoiceLab</a>
+    <a href="../../doclab/">DocLab</a>
+    <a href="../privacy-policy.html?lang=de">Datenschutzerklärung</a>
+    <a href="../terms-of-use.html?lang=de">Nutzungsbedingungen</a>
+    <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+  </div>
+</footer>
+<script>
+(function(){
+  var d=document,root=d.documentElement,all=function(q,e){return [].slice.call((e||d).querySelectorAll(q))};
+  addEventListener('scroll',function(){root.classList.toggle('moved',scrollY>8)},{passive:true});
+
+  /* the tap on "Taken", on the phone or on the pill of today */
+  var hero=d.getElementById('hero'),press=hero.querySelector('.press'),spot=hero.querySelector('.spot');
+  function take(){var on=hero.classList.toggle('taken');hero.classList.add('used');press.classList.toggle('on',on)}
+  press.hidden=false;press.addEventListener('click',take);spot.addEventListener('click',take);
+
+  /* four reminders: after "Taken" the later ones are not needed */
+  var rows=all('.bands li'),at=-1;
+  function calm(n){at=n;rows.forEach(function(r,i){r.classList.toggle('is-done',i===n);r.classList.toggle('is-calm',n>=0&&i>n);r.classList.toggle('is-past',n>=0&&i<n);
+    var b=r.querySelector('.tap');b.disabled=n>=0&&i!==n;b.setAttribute('aria-label',r.querySelector('time').textContent+', '+b.querySelector(i===n?'.un':'.do').textContent)})}
+  rows.forEach(function(r,i){var b=r.querySelector('.tap');b.hidden=false;b.addEventListener('click',function(){calm(at===i?-1:i)})});calm(-1);
+
+  /* list beside its screen where there is room */
+  var kit=d.querySelector('.kit'),items=all('li',kit),wide=matchMedia('(min-width:900px)');
+  function pick(n,byKey){kit.classList.toggle('key',!!byKey);items.forEach(function(r,i){r.classList.toggle('on',i===n);var b=r.querySelector('h3 button');if(b)b.setAttribute('aria-pressed',String(i===n))})}
+  function shape(){
+    items.forEach(function(r,i){
+      var h=r.querySelector('h3'),b=h.querySelector('button');
+      if(wide.matches&&!b){b=d.createElement('button');b.type='button';while(h.firstChild)b.appendChild(h.firstChild);h.appendChild(b);
+        b.addEventListener('click',function(e){pick(i,e.detail===0)});
+        b.addEventListener('keydown',function(e){var k={ArrowDown:1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();var n=(i+k+items.length)%items.length;pick(n,true);items[n].querySelector('button').focus()});}
+      if(!wide.matches&&b){while(b.firstChild)h.appendChild(b.firstChild);b.remove()}
+    });
+    var on=items.findIndex(function(r){return r.classList.contains('on')});pick(on<0?0:on,true);
+  }
+  shape();wide.addEventListener('change',shape);
+
+  /* how far the row goes, where it is swiped */
+  var ol=kit.querySelector('ol'),count=kit.querySelector('.count');
+  (function(rows){
+    function tell(){var x=ol.scrollLeft+ol.clientWidth/2,n=0;if(ol.scrollLeft<8)n=0;else if(ol.scrollLeft+ol.clientWidth>ol.scrollWidth-8)n=rows.length-1;
+      else rows.forEach(function(r,i){if(r.offsetLeft-ol.offsetLeft<=x)n=i});count.textContent="{current} von {total}".replace('{current}',n+1).replace('{total}',rows.length)}
+    count.hidden=false;tell();ol.addEventListener('scroll',tell,{passive:true});
+  })(items);
+  function reach(){if(getComputedStyle(ol).overflowX==='auto'&&ol.scrollWidth>ol.clientWidth+2)ol.tabIndex=0;else ol.removeAttribute('tabindex')}
+  reach();addEventListener('resize',reach);
+
+  /* The loose tablets drift a little against the page while it is scrolled. Only those near the window move. */
+  var still=matchMedia('(prefers-reduced-motion: reduce)'),W=all('.w').map(function(e){return{e:e,d:+e.dataset.d,r:getComputedStyle(e).getPropertyValue('--r'),y:0,p:0,near:false}}),raf=0;
+  function where(){var s=scrollY,m=innerHeight/2;W.forEach(function(w){w.p=w.e.parentNode.getBoundingClientRect().top+s-m})}
+  function step(){
+    raf=0;var more=false,s=scrollY;
+    W.forEach(function(w){if(!w.near)return;
+      var to=Math.max(-26,Math.min(26,(w.p-s)*w.d*-.5)),n=w.y+(to-w.y)*.16;if(Math.abs(to-n)<.1)n=to;else more=true;
+      if(n!==w.y){w.y=n;w.e.style.transform='translate(-50%,calc(-50% + '+n.toFixed(2)+'px)) rotate('+w.r+')'}});
+    if(more)go();
+  }
+  function go(){if(!raf&&!still.matches&&!d.hidden)raf=requestAnimationFrame(step)}
+  var see=new IntersectionObserver(function(es){es.forEach(function(x){W.forEach(function(w){if(w.e===x.target)w.near=x.isIntersecting})});go()},{rootMargin:'200px 0px'});
+  where();W.forEach(function(w){see.observe(w.e)});
+  addEventListener('scroll',go,{passive:true});
+  new ResizeObserver(function(){where();go()}).observe(d.body);
+  still.addEventListener('change',function(){if(still.matches)W.forEach(function(w){w.y=0;w.e.style.transform=''});else go()});
+})();
+</script>
+</body>
+</html>

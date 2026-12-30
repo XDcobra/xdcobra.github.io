@@ -148,6 +148,17 @@ header,main,footer{position:relative;z-index:1}
 .facts dt{font-weight:700}
 .facts dd{color:#CFE3D7}
 .facts dd span,.nb{white-space:nowrap}
+/* AI chip: bars to scale, --v is the share of the longest one */
+.speed{padding:clamp(60px,10vh,112px) 0 0;scroll-margin-top:-20px}
+.speed .bars{--n:8.6rem;display:grid;gap:18px;margin:clamp(28px,4.5vh,44px) 0 24px}
+.speed .bars li{display:grid;grid-template-columns:min(17rem,30%) minmax(0,1fr);gap:4px 28px;align-items:center;font-size:1.1875rem;font-weight:600;line-height:1.35;text-wrap:balance}
+.speed .bars div{display:flex;align-items:center;gap:16px;min-height:3.25rem}
+.speed .bars i{flex:none;width:max(3px,calc((100% - var(--n))*var(--v)));height:2.5rem;border-radius:min(9px,calc(var(--v)*200px));background:var(--green)}
+.speed .bars b{font-size:3.25rem;font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
+.speed .bars .cpu{color:var(--mute)}
+.speed .bars .cpu i{background:var(--mute)}
+.speed .bars .cpu b{color:var(--mute);font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+.speed .fine{color:var(--mute);font-size:.9375rem;max-width:74ch}
 .plans{padding:clamp(60px,10vh,112px) 0 0}
 .plans table{width:100%;border-collapse:collapse;margin-top:28px;background:var(--deep)}
 .plans th,.plans td{text-align:left;padding:13px 18px;border-top:1px solid var(--line);vertical-align:top}
@@ -210,6 +221,12 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
   .stage{--pw:min(64vw,300px);justify-self:center}
 }
 @media (max-width:560px){
+  .speed .bars{--n:5.6rem;gap:14px}
+  .speed .bars li{grid-template-columns:minmax(0,1fr);font-size:1.0625rem}
+  .speed .bars div{gap:12px;min-height:0}
+  .speed .bars i{height:2rem}
+  .speed .bars b{font-size:2.25rem}
+  .speed .bars .cpu b{font-size:1.25rem}
   .parts{gap:30px 22px;margin-top:22px;font-size:.9375rem;line-height:1.4}
   .parts h4{margin-bottom:8px;padding-bottom:10px;gap:9px;font-size:1.0625rem}
   .parts h4 svg{width:21px;height:21px}
@@ -217,7 +234,7 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
   .parts li .star{left:3px;top:.62em;width:13px;height:13px}
   .bar nav{display:none}
   .stores img{height:46px}
-  .foot nav{display:grid;grid-template-columns:repeat(2,max-content);gap:0 28px;padding-bottom:6px}
+  .foot nav{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:0 28px;padding-bottom:6px}
   .foot nav b{grid-column:1/-1;padding-top:8px}
   .facts dl>div{grid-template-columns:100px minmax(0,1fr);gap:12px}
   .plans th,.plans td{padding:11px 8px}
@@ -227,6 +244,8 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
 @media (max-width:359px){.foot nav{gap:0 12px;font-size:.9375rem}}
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
+  .speed .bars i{clip-path:inset(0 0 0 0 round 9px);transition:clip-path .9s var(--ease)}
+  .speed .bars.wait i{clip-path:inset(0 100% 0 0 round 9px)}
   .js .out>div{animation:out .9s var(--ease) backwards;animation-delay:calc(.45s + var(--n)*70ms)}
   @keyframes out{from{transform:translateX(-420px)}}
 }
@@ -437,6 +456,23 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
     </div>
   </section>
 
+  <!-- ai-chip:start, filled from speeds.json by website-guides/gen_guides.py -->
+  <section class="speed" id="ai-chip" aria-labelledby="h-speed">
+    <div class="box">
+      <div class="head">
+        <h2 id="h-speed">Offline AI at up to 36× the speed</h2>
+        <p class="lead">The AI chip in newer Snapdragon phones can take over from the processor.</p>
+      </div>
+      <ul class="bars" role="list">
+        <li class="cpu" style="--v:0.0275">Processor <div><i></i><b>1×</b></div></li>
+        <li style="--v:1.0000">Source separation <div><i></i><b>36×</b></div></li>
+        <li style="--v:0.4512">Transcribe, Translate, Language ID <div><i></i><b>16×</b></div></li>
+      </ul>
+      <p class="fine">Measured for the fastest AI step of each tool, on a Galaxy S22+ with NPU Turbo against its processor. On iPhone and iPad you can choose Core ML. Everything also works without an AI chip.</p>
+    </div>
+  </section>
+  <!-- ai-chip:end -->
+
   <section class="plans" aria-labelledby="h-plans">
     <div class="box">
       <h2 id="h-plans" data-wave="-40 60 80 0">Free to start, Pro without limits</h2>
@@ -500,6 +536,14 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
   var side=[].slice.call(d.querySelectorAll('.hang,.kit ol'));
   function reach(){side.forEach(function(s){if(getComputedStyle(s).overflowX==='auto'&&s.scrollWidth>s.clientWidth+2)s.tabIndex=0;else s.removeAttribute('tabindex')})}
   reach();addEventListener('resize',reach);
+
+  /* speed bars grow once when they come into view; without this they are complete */
+  var bars=d.querySelector('.bars');
+  if(bars&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&bars.getBoundingClientRect().top>innerHeight){
+    bars.classList.add('wait');
+    var grow=new IntersectionObserver(function(es){if(es[0].isIntersecting){grow.disconnect();bars.classList.remove('wait')}},{threshold:.4});grow.observe(bars);
+    addEventListener('beforeprint',function(){bars.classList.remove('wait')});
+  }
 
   /* The wave. One path through the page, set by data-wave="x y width light; ..." on
      elements (x in % of the window, or of the element with an e; y in % of the

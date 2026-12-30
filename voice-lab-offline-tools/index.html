@@ -46,7 +46,7 @@ h3{font-size:1.375rem;font-weight:700;letter-spacing:-.015em;line-height:1.2}
 p{text-wrap:pretty}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:#6fa287}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
-button{font:inherit;color:inherit}
+button{font:inherit;color:inherit;background:none}
 .box{max-width:calc(var(--wide) + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
 .lead{color:#CFE3D7;font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.5;max-width:58ch}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--green);color:#06150d;padding:12px 18px;border-radius:10px;font-weight:700}
@@ -139,7 +139,7 @@ header,main,footer{position:relative;z-index:1}
 .facts dl>div:last-child{border-bottom:1px solid var(--line)}
 .facts dt{font-weight:700}
 .facts dd{color:#CFE3D7}
-.facts dd span{white-space:nowrap}
+.facts dd span,.nb{white-space:nowrap}
 .plans{padding:clamp(60px,10vh,112px) 0 0}
 .plans table{width:100%;border-collapse:collapse;margin-top:28px;background:var(--deep)}
 .plans th,.plans td{text-align:left;padding:13px 18px;border-top:1px solid var(--line);vertical-align:top}
@@ -241,12 +241,12 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
     <div class="box">
       <div class="say">
         <h1>Edit video, sound and voices on your phone</h1>
-        <p class="lead">VoiceLab is a full editor with the AI built in. It writes your captions, translates them, speaks them in a new voice and splits speech from music. All of that runs offline.</p>
+        <p class="lead">Captions, translation and new voices, made by AI. All offline.</p>
         <div class="stores">
           <a href="https://apps.apple.com/app/id6761100598"><img src="assets/badges/app-store-en.svg" width="150" height="50" alt="Download on the App Store"></a>
           <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="assets/badges/google-play-en.png" width="168" height="50" alt="Get it on Google Play"></a>
         </div>
-        <p class="fine">Free for iPhone, iPad and Android. Pro lifts the limits.</p>
+        <p class="fine">Free on iPhone, iPad and Android</p>
       </div>
       <div class="stage" data-wave="e-6 62 34 .75; e40 62 20 0; 124 70 40 0" data-wave-mid="e-6 64 34 .8; e50 66 20 0; 130 74 40 0" data-wave-small="e-6 63 50 .8; e50 66 60 .3; 130 74 70 0">
         <div class="phone"><picture><source type="image/avif" srcset="assets/screens/editor-440.avif 440w, assets/screens/editor-720.avif 720w" sizes="(min-width:900px) 380px, 64vw"><img src="assets/screens/editor-440.webp" srcset="assets/screens/editor-440.webp 440w, assets/screens/editor-720.webp 720w" sizes="(min-width:900px) 380px, 64vw" width="720" height="1456" alt="The editor with a lighthouse film: English and Spanish captions, speakers, a Spanish voice-over and music on the timeline" fetchpriority="high"></picture></div>
@@ -266,17 +266,17 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
     <div class="box">
       <div class="head" data-wave="124 0 80 0; 100 34 90 .75" data-wave-small="130 60 70 0">
         <h2 id="h-editor">The AI works on your timeline</h2>
-        <p class="lead">Cut, layer and mix by hand, with photos, videos and sound from your phone. When you need captions, another language or a new voice, open AI tools. The result lands on a track of its own, ready to change.</p>
+        <p class="lead">Cut and mix by hand. Leave captions, voices and sound to the AI.</p>
       </div>
       <ul class="hang" data-wave="74 16 80 .75; 44 40 120 .7; 14 30 100 .75; -12 44 90 .7; -30 60 60 0" data-wave-small="104 20 70 .7; 50 40 80 .6; -10 34 80 .6; -50 60 60 0">
         <li><div class="shot" style="--ar:720/1130;--at:0"><picture><source type="image/avif" srcset="assets/screens/captions-440.avif 440w, assets/screens/captions-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="assets/screens/captions-440.webp" srcset="assets/screens/captions-440.webp 440w, assets/screens/captions-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="Caption styles in the editor with two languages on the video" loading="lazy" decoding="async"></picture></div>
-          <h3>Captions from the sound</h3><p>Auto captions listen to your clip and time every line. Translate them, show two languages at once and pick a style.</p></li>
+          <h3>Captions from the sound</h3><p>In two languages, in your style.</p></li>
         <li><div class="shot" style="--ar:720/1010;--at:0"><picture><source type="image/avif" srcset="assets/screens/clone-voice-440.avif 440w, assets/screens/clone-voice-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="assets/screens/clone-voice-440.webp" srcset="assets/screens/clone-voice-440.webp 440w, assets/screens/clone-voice-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="Voice-over page: copy the voice of Emma from the clip" loading="lazy" decoding="async"></picture></div>
-          <h3>A new voice for any line</h3><p>Choose a voice or copy one from the clip. The new lines are fitted to the time of the old ones, and the original gets quieter.</p></li>
+          <h3>A new voice for any line</h3><p>Pick one or copy it from the clip.</p></li>
         <li><div class="shot" style="--ar:720/960;--at:0"><picture><source type="image/avif" srcset="assets/screens/split-440.avif 440w, assets/screens/split-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="assets/screens/split-440.webp" srcset="assets/screens/split-440.webp 440w, assets/screens/split-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="Timeline with a voice track and a music track made from one clip" loading="lazy" decoding="async"></picture></div>
-          <h3>Speech and music apart</h3><p>One recording becomes two tracks. Keep the talk, change the song.</p></li>
+          <h3>Speech and music apart</h3><p>Keep the talk, change the song.</p></li>
         <li><div class="shot" style="--ar:720/1210;--at:100%"><picture><source type="image/avif" srcset="assets/screens/export-440.avif 440w, assets/screens/export-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="assets/screens/export-440.webp" srcset="assets/screens/export-440.webp 440w, assets/screens/export-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="Export page with quality, file type and captions per language" loading="lazy" decoding="async"></picture></div>
-          <h3>Out as you need it</h3><p>Video, only the sound or only the text. Decide for each language if its captions are burned in.</p></li>
+          <h3>Export what you need</h3><p>Video, only sound or only text.</p></li>
       </ul>
     </div>
     <div class="line" data-wave="-34 50 40 0">
@@ -298,7 +298,7 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
     <div class="box">
       <div class="head" data-wave="-34 0 40 0" data-wave-small="-50 -40 40 0; -12 -26 34 .8; 50 -24 34 .8; 112 -28 40 .8">
         <h2 id="h-tools">14 tools for when you need one thing</h2>
-        <p class="lead">No project needed. Record, pick a file or type, and take the result with you.</p>
+        <p class="lead">No project needed.</p>
       </div>
     </div>
     <div class="kit" id="kit">
@@ -308,98 +308,98 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
         <li class="g1">
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Transcribe</span><small>Speech &amp; text</small></h3>
           <div class="more">
-            <p>Speech into text, live or from a file. Every line keeps its time, so a tap plays that spot.</p>
+            <p>Turns speech into text, live or from a file.</p>
             <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-transcribe-440.avif 440w, assets/screens/tool-transcribe-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-transcribe-440.webp" srcset="assets/screens/tool-transcribe-440.webp 440w, assets/screens/tool-transcribe-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Transcript of a meeting with a waveform, play button and timed lines" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g1">
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM7 13h4M13 13h4M7 16h7"/></svg><span>Subtitles</span></h3>
           <div class="more">
-            <p>Give it a recording and its text, and it times every caption. Saves SRT, VTT, ASS or TTML.</p>
+            <p>Fits your text to a recording as timed captions.</p>
             <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-subtitles-440.avif 440w, assets/screens/tool-subtitles-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-subtitles-440.webp" srcset="assets/screens/tool-subtitles-440.webp 440w, assets/screens/tool-subtitles-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Eleven captions with start times, each with a pencil to edit it" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g1">
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M8 4v2M6 6c0 4 3 7 6 8M10 6c-1 3-3 6-6 8M13 20l4-9 4 9M14.5 17h5"/></svg><span>Translate</span></h3>
           <div class="more">
-            <p>A voice message in another language, written down in yours.</p>
+            <p>Writes a foreign voice message in your language.</p>
             <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-translate-440.avif 440w, assets/screens/tool-translate-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-translate-440.webp" srcset="assets/screens/tool-translate-440.webp 440w, assets/screens/tool-translate-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="A German voice message with its English translation" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g1">
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v9M8 18v1M15 8a2 2 0 1 1 1 4l-1 3"/></svg><span>Punctuation</span></h3>
           <div class="more">
-            <p>Adds commas, periods and capitals to plain text. Tap a mark to take it back.</p>
+            <p>Adds commas, periods and capitals.</p>
             <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-punctuation-440.avif 440w, assets/screens/tool-punctuation-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-punctuation-440.webp" srcset="assets/screens/tool-punctuation-440.webp 440w, assets/screens/tool-punctuation-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Text with the added punctuation marked in green" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g1">
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg><span>Language ID</span></h3>
           <div class="more">
-            <p>Tells you which language is spoken, also when it changes within one recording.</p>
+            <p>Tells you which languages are spoken.</p>
             <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-language-440.avif 440w, assets/screens/tool-language-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-language-440.webp" srcset="assets/screens/tool-language-440.webp 440w, assets/screens/tool-language-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="A clip with German, Spanish and English parts on a coloured bar" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g2 gap">
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>Speak</span><small>Voices</small></h3>
           <div class="more">
-            <p>Text and documents read aloud. The voice model that comes with the app speaks 31 languages.</p>
+            <p>Reads text and documents aloud, in 31 languages.</p>
             <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-speak-440.avif 440w, assets/screens/tool-speak-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-speak-440.webp" srcset="assets/screens/tool-speak-440.webp 440w, assets/screens/tool-speak-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Finished audio with a waveform and the text to follow along" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g2">
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h10v7H8l-4 3zM14 9h6v7l-3-2h-5v-2"/></svg><span>Dialogue</span></h3>
           <div class="more">
-            <p>Write a conversation like a chat and give every speaker a voice.</p>
+            <p>Gives every speaker in your script a voice.</p>
             <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-dialogue-440.avif 440w, assets/screens/tool-dialogue-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-dialogue-440.webp" srcset="assets/screens/tool-dialogue-440.webp 440w, assets/screens/tool-dialogue-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="A dialogue between Emma and Ben with their lines on a timeline" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g2">
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM3 20c1-4 3.5-6 6-6s5 2 6 6M16 6c2 1 2 5 0 6M18.5 4c3.5 2 3.5 8 0 10"/></svg><span>Voice cloning</span></h3>
           <div class="more">
-            <p>Record 10 to 20 seconds of a voice, then type what it should say. For your own voice, or with permission.</p>
+            <p>Copies a voice from 10 to 20 seconds. Yours, or with permission.</p>
             <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-cloning-440.avif 440w, assets/screens/tool-cloning-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-cloning-440.webp" srcset="assets/screens/tool-cloning-440.webp 440w, assets/screens/tool-cloning-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Voice cloning with a voice sample above and the new text below" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g2">
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM16 6.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5M13.5 15c3 0 5 1.5 6 4"/></svg><span>Who spoke when</span></h3>
           <div class="more">
-            <p>Splits a conversation by speaker. Play or save just one person.</p>
+            <p>Splits a conversation by speaker.</p>
             <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-who-440.avif 440w, assets/screens/tool-who-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-who-440.webp" srcset="assets/screens/tool-who-440.webp 440w, assets/screens/tool-who-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Two speakers with their parts of the conversation on two lanes" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g2">
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM5 20c1.5-4 4-6 7-6s5.5 2 7 6M3 4h3M18 4h3M3 4v3M21 4v3"/></svg><span>Isolate speaker</span></h3>
           <div class="more">
-            <p>Keeps one voice from a mix, even when others talk at the same time.</p>
+            <p>Keeps one voice, even when others talk over it.</p>
             <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-isolate-440.avif 440w, assets/screens/tool-isolate-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-isolate-440.webp" srcset="assets/screens/tool-isolate-440.webp 440w, assets/screens/tool-isolate-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Switch between the voice, the original and everything else" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g3 gap">
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg><span>Clean up</span><small>Audio</small></h3>
           <div class="more">
-            <p>Takes noise out of a recording. Switch between before and after while it plays.</p>
+            <p>Takes the noise out of a recording.</p>
             <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-cleanup-440.avif 440w, assets/screens/tool-cleanup-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-cleanup-440.webp" srcset="assets/screens/tool-cleanup-440.webp 440w, assets/screens/tool-cleanup-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Before and after switch above the waveform of a cleaned recording" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g3">
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6M17 14l3 3-3 3"/></svg><span>Source separation</span></h3>
           <div class="more">
-            <p>Pulls vocals and instrumental apart and saves each one.</p>
+            <p>Pulls vocals and music apart.</p>
             <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-separation-440.avif 440w, assets/screens/tool-separation-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-separation-440.webp" srcset="assets/screens/tool-separation-440.webp 440w, assets/screens/tool-separation-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Switch between vocals, original and instrumental" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g3">
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9zM8 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg><span>Audio tagging</span></h3>
           <div class="more">
-            <p>Recognises sounds and shows when each one happens.</p>
+            <p>Recognises sounds and when they happen.</p>
             <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-tagging-440.avif 440w, assets/screens/tool-tagging-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-tagging-440.webp" srcset="assets/screens/tool-tagging-440.webp 440w, assets/screens/tool-tagging-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Timeline with a speech part and a music part" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g3">
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-5 3 10 3-8 2 3h5"/></svg><span>Speech activity</span></h3>
           <div class="more">
-            <p>Finds where speech starts and stops, and saves it without the pauses.</p>
+            <p>Finds the speech and saves it without pauses.</p>
             <div class="shot"><picture><source type="image/avif" srcset="assets/screens/tool-activity-440.avif 440w, assets/screens/tool-activity-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-activity-440.webp" srcset="assets/screens/tool-activity-440.webp 440w, assets/screens/tool-activity-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Waveform with speech in green, and the numbers for speech, pauses and parts" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
@@ -412,14 +412,13 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
     <div class="box">
       <div class="stay" data-wave="e-20 -20 4 0; 150 -30 50 0; 104 -24 44 .8; 70 -20 38 .8; 36 -20 38 .8; -10 -14 50 .8; -40 30 60 0" data-wave-small="140 -16 40 0; 106 -14 34 .8; 50 -13 34 .8; -12 -14 34 .8; -50 20 40 0">
         <h2 id="h-private">Your recordings stay on your phone</h2>
-        <p>The models run on the device, on Free and on Pro. Your videos, audio and texts are not uploaded, so captions and voices also work on a plane.</p>
-        <p>What does use the internet: downloading more models, purchases, ads on Free, and usage and crash reports without your content. The <a href="privacy-policy.html">privacy policy</a> lists all of it.</p>
+        <p>The AI runs on the device, even on a plane. Your videos, audio and texts are not uploaded.</p>
+        <p class="fine">Online only for model downloads, purchases, ads, and usage and crash reports. <a href="privacy-policy.html">Privacy policy</a></p>
       </div>
       <dl>
-        <div><dt>In</dt><dd>Record in the app, open a file, take one from History, or share it to VoiceLab from another app. Audio, video, text, PDF and e-books.</dd></div>
-        <div><dt>Out</dt><dd>Copy, save or share. Audio from WAV to MP3 and OPUS, video, subtitles and plain text.</dd></div>
-        <div><dt>History</dt><dd>Results are kept, so you can open them again or use them in the next tool.</dd></div>
-        <div><dt>Library</dt><dd>Some models are included. Download more for other languages, other voices or better accuracy, or add your own source.</dd></div>
+        <div><dt>Opens</dt><dd>Audio, video, text, PDF and <span>e-books</span></dd></div>
+        <div><dt>Saves</dt><dd>Audio, video, subtitles and text</dd></div>
+        <div><dt>Library</dt><dd>More voices, languages and models to download</dd></div>
         <div><dt>App in</dt><dd lang="en">English, <span lang="de">Deutsch</span>, <span lang="es">Español</span>, <span lang="tr">Türkçe</span>, <span lang="vi">Tiếng Việt</span>, <span lang="ko">한국어</span>, <span lang="zh">中文</span></dd></div>
       </dl>
     </div>
@@ -431,11 +430,10 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
       <table>
         <thead><tr><th><span class="vh">What you get</span></th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Editor and 14 tools</th><td>Included</td><td>Included</td></tr>
-          <tr><th scope="row">One run or editor project</th><td>4 minutes or 1,500 characters</td><td>No limit</td></tr>
-          <tr><th scope="row">One month</th><td>40 minutes and 12,000 characters</td><td>No limit</td></tr>
-          <tr><th scope="row">Editor export</th><td>Up to 1080p, with a small mark</td><td>Up to 4K and HDR, no mark</td></tr>
-          <tr><th scope="row">Files for the tools</th><td>WAV, MP3, FLAC, TXT, MD</td><td>Also video, PDF, e-books and more audio formats</td></tr>
+          <tr><th scope="row">Per run or project</th><td>4 min or 1,500 characters</td><td>No limit</td></tr>
+          <tr><th scope="row">Per month</th><td>40 min and 12,000 characters</td><td>No limit</td></tr>
+          <tr><th scope="row">Export</th><td>1080p with a small mark</td><td>4K and HDR, no mark</td></tr>
+          <tr><th scope="row">Files</th><td>WAV, MP3, FLAC, TXT, MD</td><td>Plus video, PDF, <span class="nb">e-books</span> and more</td></tr>
           <tr><th scope="row">Ads</th><td>Yes</td><td>None</td></tr>
         </tbody>
       </table>

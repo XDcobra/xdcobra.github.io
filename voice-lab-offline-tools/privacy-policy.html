@@ -1,450 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Voice Lab: STT, TTS &amp; More - Privacy Policy</title>
-    <meta name="theme-color" content="#0B2118">
-    <link rel="icon" href="favicon.ico" sizes="32x32">
-    <link rel="icon" href="assets/icon/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
-    <style>
-        @font-face { font-family: "Wix Madefor Display"; src: url(assets/fonts/wix-madefor-display.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
-        html { background: #0B2118; color-scheme: dark; scrollbar-color: #3d6b54 #0B2118; }
-        ::selection { background: #3BD879; color: #06150d; }
-        :focus-visible { outline: 3px solid #3BD879; outline-offset: 3px; border-radius: 4px; }
-        .home { display: inline-block; margin-bottom: 14px; }
-        .home img { display: block; width: 48px; height: 48px; }
-        body { overflow-wrap: break-word; }
-        :root {
-            --ink: #ECF6EF;
-            --muted: #A9C6B6;
-            --accent: #3BD879;
-            --panel: #122C20;
-        }
-        body {
-            font-family: "Wix Madefor Display", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-            line-height: 1.7;
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 28px 20px 60px;
-            color: var(--ink);
-            background: #0B2118;
-        }
-        h1 {
-            color: var(--ink);
-            border-bottom: 3px solid var(--accent);
-            padding-bottom: 12px;
-        }
-        h2 {
-            color: var(--accent);
-            margin-top: 30px;
-        }
-        h3 {
-            margin-top: 22px;
-        }
-        .last-updated {
-            color: var(--muted);
-            font-style: italic;
-            margin-bottom: 28px;
-        }
-        .contact {
-            background-color: var(--panel);
-            padding: 16px 18px;
-            border-radius: 10px;
-            margin-top: 30px;
-        }
-        a {
-            color: var(--accent);
-        }
-        ul {
-            padding-left: 20px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoiceLab - Privacy Policy</title>
+<meta name="theme-color" content="#0B2118">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Wix Madefor Display";src:url(assets/fonts/wix-madefor-display.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--blue:#0B2118;--navy:#0B2118;--light:#E4F3EA;--word:#0B6B38;--pad:clamp(20px,5vw,72px);--line:#A6CDB6;--focus:#0B6B38}
+*,*::before,*::after{box-sizing:border-box}
+html{background:#081A12;scroll-padding-top:88px;-webkit-text-size-adjust:100%;scrollbar-color:#3D6B54 #0B2118}
+body{margin:0;background:var(--light);color:var(--navy);font:450 1.0625rem/1.6 "Wix Madefor Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+::selection{background:#FFD84D;color:#2B2200}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.box{max-width:calc(1080px + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:12px;top:0;transform:translateY(-110%);z-index:20;background:#fff;color:var(--word);padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px;transform:none}
+
+.bar,.top{background:var(--blue);color:#fff;--focus:#3BD879}
+.bar{position:sticky;top:0;z-index:10}
+.bar .box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:700;font-size:1.1875rem;letter-spacing:-.02em;text-decoration:none}
+.brand img{display:block;border-radius:8px}
+.bar .other{display:flex;align-items:center;min-height:44px;font-weight:550;text-decoration:none}
+
+.top .box{padding-block:clamp(28px,6vh,64px) clamp(36px,7vh,72px)}
+h1{font-size:clamp(2.25rem,5.1vw,4rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.date{margin-top:14px;color:#A9C6B6}
+.short{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);margin-top:clamp(28px,5vh,48px)}
+.short li{border-top:1px solid #3BD879;padding:16px 0 20px;font-size:clamp(1.125rem,1.6vw,1.3125rem);font-weight:600;line-height:1.4}
+
+main{padding-block:clamp(20px,4vh,40px) clamp(56px,9vh,96px)}
+section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,11fr);gap:0 clamp(28px,5vw,64px);padding-block:clamp(28px,4.4vh,40px)}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.text{max-width:66ch}
+.text a{color:var(--word)}
+.text>*+*{margin-top:14px}
+.text ul{padding-left:1.15em}
+.text li+li{margin-top:8px}
+.text li::marker{color:var(--word)}
+.item{scroll-margin-top:96px}
+.text .item+.item{margin-top:30px}
+h3{font-size:1.125rem;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:6px}
+.item p+p{margin-top:12px}
+dl>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:2px 24px;padding-block:12px}
+dl>div:first-child{padding-top:0}
+dl>div:last-child{padding-bottom:0}
+.item strong{white-space:nowrap}
+dl>div+div{border-top:1px solid var(--line)}
+dt{font-weight:700}
+
+.foot{background:#081A12;color:#A9C6B6;--focus:#3BD879}
+.foot .box{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:28px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:#6FA287}
+.foot span{margin-right:auto}
+
+@media (min-width:861px){section h2{position:sticky;top:92px;align-self:start}}
+@media (max-width:860px){section{grid-template-columns:minmax(0,1fr);gap:12px 0}}
+@media (max-width:340px){.item strong{white-space:normal}}
+@media (max-width:620px){.short{grid-template-columns:minmax(0,1fr)}dl>div{grid-template-columns:minmax(0,1fr)}.foot span{width:100%}}
+@media (hover:hover) and (pointer:fine){.bar .other:hover{text-decoration:underline}.text a:hover,.foot a:hover{text-decoration-thickness:2px}}
+@media print{.bar,.foot,.skip{display:none}html,body,.top{background:#fff;color:#000}.date{color:#000}section{break-inside:avoid;grid-template-columns:1fr}section h2{position:static}}
+</style>
 </head>
 <body>
-    <a class="home" href="./"><img src="assets/icon/icon.svg" width="48" height="48" alt="VoiceLab"></a>
-    <h1>Privacy Policy</h1>
-    <p class="last-updated">Last updated: 6 June 2026</p>
-
-    <h2>1. Controller</h2>
-    <p>
-        The controller responsible for data processing in connection with this app is:<br>
-        <strong>Felix Krebs</strong><br>
-        Rotweg 38, 71686 Remseck am Neckar<br>
-        Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
-    </p>
-
-    <h2>2. Overview</h2>
-    <p>
-        <strong>Voice Lab: STT, TTS &amp; More</strong> (listed on the App Store and Google Play; in-app branding: <strong>VoiceLab</strong>)
-        is an on-device speech toolkit
-        for exploring features such as speech-to-text, text-to-speech, translation, voice cloning, voice activity detection,
-        diarization, enhancement, and separation. You can use the app without registration and without creating a login account.
-        This privacy policy explains which data is processed when you use the app and for which purposes.
-    </p>
-    <p>
-        The app does not provide login accounts or user profiles. We do not ask for your name or email to use the app.
-        The app creates a <strong>persistent random device identifier</strong> stored in the iOS Keychain (or the Android equivalent
-        secure storage). This identifier is not your name or email. It is used to link subscription restore (RevenueCat), anonymous
-        usage metering, crash diagnostics, and optional feedback on the same device over time.
-    </p>
-    <p>
-        Third-party advertising SDKs may additionally process identifiers such as the Advertising ID (IDFA on iOS) when you consent,
-        as described in section 3.2.
-    </p>
-
-    <h2>3. Data collection and processing</h2>
-
-    <h3>3.1 Data processed locally by the app</h3>
-    <p>
-        The app processes the following data locally on your device:
-    </p>
-    <ul>
-        <li><strong>Audio files or recordings you provide:</strong> Audio is processed on-device for speech tasks such as STT, TTS, VAD, diarization, enhancement, and separation.</li>
-        <li><strong>Model files and metadata:</strong> Downloaded model files, checksums, and local manifest data (e.g. download timestamp, last-used timestamp) are stored locally to manage offline use.</li>
-        <li><strong>Model settings and app preferences:</strong> Selected models, decoding parameters, and UI preferences are stored locally.</li>
-    </ul>
-    <p>
-        These locally stored data are not accessed by us as the provider and are not transmitted to our own servers.
-        We only process personal data if you contact us directly, for example via email.
-    </p>
-    <p>
-        <strong>We do not train machine learning or speech models on your audio, transcripts, synthesized speech, or other session content.</strong>
-        On-device inference uses pre-trained models you download; your recordings and generated outputs are not sent to us or to third-party model hosts for training or model-improvement purposes.
-    </p>
-
-    <h3>3.2 Advertising via Google AdMob</h3>
-    <p>
-        This app uses Google AdMob to display ads. For users in the EEA/UK/CH, the service is provided by Google Ireland Limited;
-        in other regions, it may be provided by Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA.
-    </p>
-    <p><strong>Data that may be processed by Google AdMob in particular include:</strong></p>
-    <ul>
-        <li>Advertising ID of your device (e.g. Android Advertising ID)</li>
-        <li>IP address</li>
-        <li>Device information (device type, operating system version, language settings)</li>
-        <li>App usage data (e.g. which ads are shown or clicked)</li>
-        <li>Approximate location data (e.g. derived from the IP address), where applicable</li>
-    </ul>
-    <p>
-        <strong>Purposes of processing by AdMob:</strong> Serving and measuring ads, reach measurement, fraud prevention,
-        improving the services and, where applicable, serving personalised ads based on your usage and interests.
-    </p>
-    <p>
-        <strong>Data sharing:</strong> The data listed above are transmitted to Google (AdMob) as a third party for advertising,
-        measurement, and fraud-prevention purposes.
-    </p>
-    <p>
-        <strong>Legal basis:</strong> Where required (in particular for users in the European Economic Area, the United Kingdom and Switzerland),
-        we obtain your consent before using personalised advertising. In those cases, processing is based on your consent (Art. 6(1)(a) GDPR).
-        In other cases, processing is based on our legitimate interest in financing and operating the app through advertising (Art. 6(1)(f) GDPR).
-    </p>
-    <p>
-        For users in the EEA/UK/CH, consents are obtained in accordance with Google’s EU User Consent Policy via an appropriate consent framework
-        (e.g. Google User Messaging Platform / UMP SDK or a compatible Consent Management Platform). If you do not give consent to personalised ads,
-        only non-personalised ads are shown or ads are suppressed.
-    </p>
-    <p>
-        <strong>iOS tracking permission (ATT):</strong> On iOS, access to the advertising identifier (IDFA) is additionally subject to Apple’s
-        App Tracking Transparency (ATT) permission prompt. If you do not grant permission, tracking across apps/websites for advertising purposes is restricted by iOS.
-    </p>
-    <p>
-        <strong>Changing your choice:</strong> You can change ad privacy choices in the app at any time via
-        <em>Settings → Advertising → Privacy Options</em>, and on iOS also via system tracking settings.
-    </p>
-    <p>
-        <strong>Google privacy information:</strong><br>
-        Further information on how Google processes data in connection with AdMob can be found at:<br>
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-            https://policies.google.com/privacy
-        </a><br>
-        Information on how Google uses data from apps and websites that use Google services can be found at:<br>
-        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
-            https://policies.google.com/technologies/partner-sites
-        </a>
-    </p>
-    <p>
-        <strong>Opt-out from personalised ads:</strong><br>
-        You can disable personalised advertising, for example in the Android settings, such as:<br>
-        <em>Settings → Google → Ads → “Opt out of personalised advertising”</em> (labels may differ depending on the Android version).
-        You can also reset your advertising ID in your device settings.
-    </p>
-
-    <h3>3.3 Crash and error reporting (Firebase Crashlytics)</h3>
-    <p>
-        This app uses Firebase Crashlytics, a service operated by Google, to collect crash reports and non-fatal error reports.
-        This helps us improve the stability of the app and fix bugs, especially in combination with the various speech models and configurations the app supports.
-    </p>
-    <p><strong>Data that may be processed by Crashlytics includes:</strong></p>
-    <ul>
-        <li>Crash and error reports (stack traces, error messages)</li>
-        <li>Device and app information (device model, operating system version, app version, build type)</li>
-        <li>Technical context we attach to reports (e.g. feature in use such as speech-to-text or text-to-speech, model type, truncated file or model paths). We do not attach names, email addresses or other directly identifying information.</li>
-    </ul>
-    <p>
-        <strong>Purposes:</strong> Analysing crashes and errors, improving app stability and fixing defects. The technical context (e.g. model type) helps us identify which configurations or models are affected.
-    </p>
-    <p>
-        <strong>Data sharing:</strong> The data listed above are transmitted to Google (Firebase) as the provider of Crashlytics. Processing is carried out by Google in accordance with its privacy policy.
-    </p>
-    <p>
-        <strong>Legal basis:</strong> We rely on our legitimate interest in ensuring the technical stability and quality of the app (Art. 6(1)(f) GDPR). You may object to this processing by contacting us; we will then review whether we can restrict or discontinue sending crash and error data in your case.
-    </p>
-    <p>
-        <strong>Firebase / Google privacy information:</strong><br>
-        <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">
-            https://firebase.google.com/support/privacy
-        </a><br>
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-            https://policies.google.com/privacy
-        </a>
-    </p>
-
-    <h3>3.4 Model downloads from GitHub Releases</h3>
-    <p>
-        The app lets you download speech models directly from the official sherpa-onnx GitHub Releases page. These downloads are
-        initiated by you and stored locally on your device so the models can be used offline.
-    </p>
-    <p><strong>Data that may be processed when downloading models:</strong></p>
-    <ul>
-        <li>IP address</li>
-        <li>Device and network information (e.g. device type, operating system, connection type)</li>
-        <li>Download metadata (e.g. file requested, timestamp, size)</li>
-    </ul>
-    <p>
-        To verify integrity, the app may compute cryptographic checksums (SHA-256) of downloaded model files on your device. These
-        checksum calculations are performed locally and are not transmitted to our servers.
-    </p>
-    <p>
-        Downloads are served by GitHub (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) or its infrastructure
-        providers. GitHub may process the data above in accordance with its privacy policy.
-    </p>
-    <p>
-        <strong>GitHub privacy information:</strong><br>
-        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer">
-            https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement
-        </a>
-    </p>
-
-    <h3>3.5 Usage metering and configuration (Firebase Firestore)</h3>
-    <p>
-        To enforce free-tier usage limits and keep limits consistent across reinstalls on the same device, the app syncs
-        <strong>anonymous usage counters</strong> with Google Firebase Firestore. These counters reflect how much of the free monthly
-        budget you have used (for example speech minutes and text characters). They do <strong>not</strong> include audio recordings,
-        transcripts, synthesized speech, or other content of your sessions.
-    </p>
-    <p><strong>Data processed may include:</strong></p>
-    <ul>
-        <li>The persistent device identifier (see section 2) as the document key</li>
-        <li>Numeric counters per calendar month (speech minutes used, text characters used, including free-tier and total tallies)</li>
-        <li>Timestamps of the last sync</li>
-        <li>Technical write identifiers used to avoid duplicate counting when offline</li>
-    </ul>
-    <p>
-        The app may also read remote configuration from Firestore (for example <code>app_config/limits</code>) to adjust free-tier
-        limits without requiring an app update. This read does not transmit your audio or text content.
-    </p>
-    <p>
-        <strong>Purposes:</strong> Operating the free tier fairly, preventing abuse, and applying published usage limits.
-    </p>
-    <p>
-        <strong>Legal basis:</strong> Legitimate interest in operating the free tier and performing the contract for free-tier use
-        (Art. 6(1)(b) and Art. 6(1)(f) GDPR), where applicable.
-    </p>
-    <p>
-        To request erasure of Firestore documents linked to your device identifier, contact us using the email address in section 12.
-    </p>
-
-    <h3>3.6 In-app feedback (Firebase Firestore)</h3>
-    <p>
-        If you choose to send feedback (for example from Settings or via thumbs up/down on a result screen), the app transmits
-        <strong>only what you type</strong> together with technical metadata. Feedback is private support input and is not published
-        in the app or shown to other users.
-    </p>
-    <p><strong>Data processed may include:</strong></p>
-    <ul>
-        <li>Your comment text (subject to client-side profanity and spam checks)</li>
-        <li>The persistent device identifier (section 2)</li>
-        <li>Feature and model identifiers, app version, platform, and feedback type</li>
-        <li>Timestamps</li>
-    </ul>
-    <p>
-        <strong>No audio files or transcripts are attached</strong> to feedback submissions. Storage location: Firestore
-        <code>feedback</code> collection.
-    </p>
-    <p>
-        <strong>Purposes:</strong> Improving the app, investigating issues, and understanding feature usage.
-    </p>
-    <p>
-        <strong>Legal basis:</strong> Your consent when you submit feedback (Art. 6(1)(a) GDPR) and legitimate interest in product
-        improvement (Art. 6(1)(f) GDPR).
-    </p>
-
-    <h3>3.7 Hugging Face and custom model sources</h3>
-    <p>
-        You may initiate downloads of speech models from <strong>Hugging Face</strong> (<code>huggingface.co</code>) or from
-        <strong>user-configured HTTPS URLs</strong> (custom model catalogs). These downloads are started by you; model files are
-        stored locally on your device.
-    </p>
-    <p><strong>Data that may be processed when you download from these sources includes:</strong></p>
-    <ul>
-        <li>IP address and request metadata (handled by the remote host and its infrastructure)</li>
-        <li>Download URLs and file identifiers you request</li>
-        <li>An optional Hugging Face access token you enter in the app, stored locally on your device for authenticated downloads. This token is not an app login account or user profile.</li>
-    </ul>
-    <p>
-        <strong>No audio</strong> from your sessions is uploaded to Hugging Face or custom catalog hosts through these download flows.
-        You are responsible for complying with each model’s license and the host’s terms of use.
-    </p>
-    <p>
-        <strong>Hugging Face privacy information:</strong><br>
-        <a href="https://huggingface.co/privacy" target="_blank" rel="noopener noreferrer">
-            https://huggingface.co/privacy
-        </a>
-    </p>
-
-    <h2>4. Permissions</h2>
-    <p>The app may request the following permissions depending on the features you use:</p>
-    <ul>
-        <li><strong>Internet access:</strong> To fetch resources and serve ads.</li>
-        <li><strong>Network status:</strong> To check whether a network connection is available and which type of connection is used.</li>
-        <li><strong>Microphone (optional):</strong> Only if you choose to record audio—for example live speech-to-text, voice cloning reference clips, or other on-device speech features. Audio is processed on your device.</li>
-        <li><strong>Local network (optional):</strong> If you configure a model catalog or download URL on your local network (for example a home or office server), the app may connect to that address. This is initiated by you; we do not scan your network.</li>
-    </ul>
-    <p>
-        Permissions can be reviewed and revoked in your device settings at any time.
-    </p>
-
-    <h2>5. Disclosure of data to third parties</h2>
-    <p>
-        We only disclose your personal data in the following cases:
-    </p>
-    <ul>
-        <li>
-            <strong>Google AdMob:</strong> As described above, certain data are transmitted to Google in order to serve and measure advertising.
-        </li>
-        <li>
-            <strong>Google Firebase (Crashlytics):</strong> Crash and error reports together with technical and device information are transmitted to Google as described in section 3.3 (Crash and error reporting).
-        </li>
-        <li>
-            <strong>GitHub (model downloads):</strong> When you download models from the official sherpa-onnx GitHub Releases page,
-            your device connects to GitHub servers and transmits data necessary to deliver the files (see section 3.4).
-        </li>
-        <li>
-            <strong>Google Firebase (Firestore):</strong> Anonymous usage counters, remote limit configuration reads, and optional feedback
-            are transmitted to Google as described in sections 3.5 and 3.6.
-        </li>
-        <li>
-            <strong>Hugging Face and custom HTTPS catalogs:</strong> When you download models from sources you configure, your device
-            connects to those hosts as described in section 3.7.
-        </li>
-        <li>
-            <strong>Legal obligations:</strong> Where we are legally obliged to do so, we may disclose data to authorities or other third parties,
-            for example in the context of statutory disclosure obligations.
-        </li>
-    </ul>
-
-    <h2>6. In-app purchases and subscriptions (RevenueCat / StoreKit / Google Play Billing)</h2>
-    <p>
-        We offer optional paid plans (for example monthly subscription or lifetime purchase). Payments are processed by Apple App Store and Google Play.
-        We do not receive or store your full payment card details.
-    </p>
-    <ul>
-        <li><strong>Data processed for purchase handling:</strong> Store transaction status, product identifiers, entitlement status, and technical receipt-related metadata.</li>
-        <li><strong>Device identifier:</strong> RevenueCat receives the app’s persistent device identifier as <code>appUserID</code> to correlate entitlements and support restore purchases across reinstalls on the same device. This is not a login account.</li>
-        <li><strong>Processors/providers:</strong> Apple, Google, and RevenueCat (as subscription infrastructure provider) may process technical purchase metadata to validate purchases and restore entitlements.</li>
-        <li><strong>Purpose:</strong> Provide paid features, verify purchases, prevent fraud, and support restore purchases.</li>
-        <li><strong>Legal basis:</strong> Art. 6(1)(b) GDPR (contract performance) and, where required, Art. 6(1)(f) GDPR (legitimate interest in secure billing operations).</li>
-    </ul>
-    <p>
-        RevenueCat privacy information:
-        <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">
-            https://www.revenuecat.com/privacy
-        </a>
-    </p>
-
-    <h2>7. Storage periods</h2>
-    <ul>
-        <li>
-            <strong>Local app data:</strong> Local configurations, saved audio and settings are stored only on your device until you delete them
-            within the app or uninstall the app.
-        </li>
-        <li>
-            <strong>Data processed by AdMob / Google:</strong> The storage periods for data processed by Google are determined by Google’s policies.
-            You can find details in Google’s privacy policy (see link above).
-        </li>
-        <li>
-            <strong>Crash and error reports (Crashlytics):</strong> Crashlytics data are stored and processed by Google in accordance with Firebase's data retention and privacy practices. We use the reports for analysis and bug fixing; we do not retain a separate copy of raw crash data beyond what is available in the Firebase console.
-        </li>
-        <li>
-            <strong>Usage metering and feedback (Firestore):</strong> Monthly usage counters and optional feedback are retained in Firebase
-            for as long as needed to operate limits and support. You may request erasure of device-linked Firestore data by contacting us
-            (section 12).
-        </li>
-        <li>
-            <strong>Communication via email:</strong> If you contact us by email, we store your request and the contact details you provide
-            for as long as necessary to handle your request and as required by statutory retention obligations.
-        </li>
-    </ul>
-
-    <h2>8. Your rights</h2>
-    <p>You have the following rights under the GDPR with regard to your personal data:</p>
-    <ul>
-        <li><strong>Right of access</strong> (Art. 15 GDPR)</li>
-        <li><strong>Right to rectification</strong> (Art. 16 GDPR)</li>
-        <li><strong>Right to erasure</strong> (Art. 17 GDPR)</li>
-        <li><strong>Right to restriction of processing</strong> (Art. 18 GDPR)</li>
-        <li><strong>Right to object</strong> to certain processing (Art. 21 GDPR)</li>
-        <li><strong>Right to data portability</strong> (Art. 20 GDPR)</li>
-        <li><strong>Right to lodge a complaint</strong> with a supervisory authority (Art. 77 GDPR)</li>
-    </ul>
-    <p>
-        To exercise your rights with respect to processing carried out by us, you can contact us at any time using the email address above.
-        You may also exercise your rights regarding data processed by Google (AdMob, Crashlytics) directly vis-à-vis Google.
-    </p>
-
-    <h2>9. Data security</h2>
-    <p>
-        We take appropriate technical and organisational measures to protect your data against loss, misuse and unauthorised access.
-        This includes, in particular, limiting our own data processing to what is necessary and restricting access to any administrative interfaces.
-    </p>
-    <p>
-        Data transmitted to third parties such as Google AdMob and Firebase Crashlytics is sent using encrypted connections (TLS/HTTPS).
-    </p>
-
-    <h2>10. Children</h2>
-    <p>
-        This app is not directed at children under the age of 13 and is designed as a technical speech toolkit.
-        We do not knowingly collect personal data from children under 13. If you are a parent or guardian and become aware that your child
-        is using the app and has provided personal data, you can contact us so that we can review the situation.
-    </p>
-
-    <h2>11. Changes to this privacy policy</h2>
-    <p>
-        We may update this privacy policy from time to time to reflect changes in law, technical developments or changes to the app.
-        The current version of this privacy policy is always available at the published URL. In the event of material changes,
-        we will provide an appropriate notice within the app.
-    </p>
-    <p>
-        The “Last updated” date at the top of this document will be adjusted whenever we make material changes to this privacy policy.
-    </p>
-
-    <div class="contact">
-        <h2>12. Contact & supervisory authority</h2>
-        <p>
-            If you have any questions about data protection or wish to exercise your rights, you can contact us at any time:<br>
-            <strong>Email:</strong> <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a><br>
-            <strong>Postal address:</strong> Rotweg 38, 71686 Remseck am Neckar
-        </p>
-        <p>
-            <strong>Supervisory authority (Germany):</strong><br>
-            As a rule, the data protection authority of the federal state in which you live or in which our company is based is responsible.<br>
-            An overview of the German supervisory authorities is available at:<br>
-            <a href="https://www.bfdi.bund.de/DE/Infothek/Anschriften_Links/anschriften_links-node.html" target="_blank" rel="noopener noreferrer">
-                https://www.bfdi.bund.de/DE/Infothek/Anschriften_Links/anschriften_links-node.html
-            </a>
-        </p>
-    </div>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<div class="box">
+<a class="brand" href="./"><img src="assets/icon/icon.svg" width="34" height="34" alt="">VoiceLab</a>
+<a class="other" href="terms-of-use.html">Terms of use</a>
+</div>
+</header>
+<div class="top">
+<div class="box">
+<h1>VoiceLab Privacy Policy</h1>
+<p class="date">Last updated: 30 December 2026</p>
+<ul class="short" aria-label="In short">
+<li>Your audio, videos and texts stay on your device unless you share them yourself.</li>
+<li>VoiceLab needs no account.</li>
+<li>You decide about usage statistics and crash reports.</li>
+<li>The free version shows ads from Google. Pro has none.</li>
+</ul>
+</div>
+</div>
+<main id="main" class="box">
+<section id="responsible">
+<h2>Who is responsible</h2>
+<div class="text">
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, Germany<br>
+Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+<p>This policy is for the app VoiceLab, called “Voice Lab: STT, TTS &amp; More” in the stores.</p>
+</div>
+</section>
+<section id="content">
+<h2>Your audio, videos and texts</h2>
+<div class="text">
+<p>VoiceLab works on your device. Recordings, projects, results, cloned voices and the voiceprints of saved speakers are stored there until you delete them or remove the app. A copy leaves your device only when you share or export it, or when a backup of your device includes it. We never use your content to train AI.</p>
+<p>VoiceLab uses the microphone and the camera only when you record.</p>
+</div>
+</section>
+<section id="sent">
+<h2>What is sent, and why</h2>
+<div class="text">
+<div class="item" id="device-id"><h3>A device ID</h3>
+<p>VoiceLab creates a random ID for your device. It is not your name and not the advertising ID. We use it for crash reports, the free allowance, feedback and purchases, as described below. The ID and your usage counter can stay on your device or in its backup after you remove the app, so that the free allowance and your purchase are recognised again.</p></div>
+<div class="item" id="statistics"><h3>Usage statistics and crash reports</h3>
+<p>They show us which tools are used, how fast they run and what goes wrong. They contain technical details such as the tool, the AI model, the length of the input, the duration, and your device type and chip. Statistics use an installation ID, crash reports the device ID. They also include app starts, purchases and your approximate location. They never contain your audio, videos or texts. In rare cases an error message includes a file name. We use Google Analytics and Crashlytics from Firebase for this.</p>
+<p>In most countries VoiceLab asks you first and sends neither until you agree. In the United States, Australia, New Zealand, Japan, Singapore, Hong Kong, Macao and Taiwan both are on from the start, and Google may also use the statistics for ads there. VoiceLab goes by the time zone of your device.</p>
+<p>You can change both at any time under <strong>Settings → Privacy &amp; ads</strong>. When you turn them off, VoiceLab stops sending. It deletes reports it has not sent yet, at the latest when it next starts.</p></div>
+<div class="item" id="allowance"><h3>Free allowance</h3>
+<p>Google Firebase stores how many minutes and characters you use each month in the free version, together with the device ID. This way the allowance stays the same when you install VoiceLab again. VoiceLab also loads the current limits from there.</p></div>
+<div class="item" id="feedback"><h3>Feedback</h3>
+<p>If you rate a result or write to us in the app, we receive your rating or comment, the device ID, the app version, your language, and technical details such as the tool and the model. Your audio, videos and texts are not attached. Google Firebase stores it.</p></div>
+<div class="item" id="ads"><h3>Ads in the free version</h3>
+<p>Google AdMob shows banners. Google receives your IP address, approximate location, device information, how you interact with ads, technical data about speed and crashes, and the advertising ID. On an iPhone or iPad it gets the advertising ID only if you allow tracking. Google is responsible for its own use of this data: <a href="https://www.google.com/policies/privacy/partners/">how Google uses data from apps</a>.</p>
+<p>In the EEA, the United Kingdom and Switzerland you are asked first. Elsewhere ads may be personalised. RevenueCat receives which banners were shown and what they earned, together with the device ID.</p></div>
+<div class="item" id="downloads"><h3>Model downloads</h3>
+<p>AI models come from the App Store, Google Play, Hugging Face, GitHub or an address you enter. VoiceLab may also look there for new models and load missing or newer ones by itself. The provider sees your IP address and the file you request. An access key you enter is stored on your device and sent only to the service you entered it for. Pictures of flags come from flagcdn.com, which sees your IP address and the flag.</p></div>
+<div class="item" id="purchases"><h3>Purchases</h3>
+<p>Apple or Google handles your payment. We do not see your payment details. RevenueCat tells the app whether Pro is active and which plans there are, also in the free version. It receives the device ID, your purchase history in VoiceLab, your IP address and basic device information.</p></div>
+<div class="item" id="emails"><h3>Emails to us</h3>
+<p>If you write to us, we use your address and message to answer you.</p></div>
+<div class="item" id="website"><h3>This website</h3>
+<p>GitHub hosts these pages and sees your IP address when you open them. We use no cookies and no analytics here.</p></div>
+</div>
+</section>
+<section id="legal-basis">
+<h2>Legal basis</h2>
+<div class="text">
+<p>Under the GDPR we rely on:</p>
+<ul>
+<li><strong>your consent</strong> (Art. 6(1)(a)) for statistics, crash reports and ads where we ask you first, and for feedback you send,</li>
+<li><strong>our contract with you</strong> (Art. 6(1)(b)) for the features you use, the free allowance, downloads, purchases and support,</li>
+<li><strong>our legitimate interest</strong> (Art. 6(1)(f)) in a reliable website, in protecting the free allowance from misuse and, where we do not have to ask, in improving VoiceLab and paying for the free version with ads.</li>
+</ul>
+<p>You can withdraw your consent at any time under <strong>Settings → Privacy &amp; ads</strong>. This does not affect what happened before.</p>
+<p>You do not have to give us any data. Without the purchase data we cannot turn on Pro.</p>
+</div>
+</section>
+<section id="recipients">
+<h2>Who receives data</h2>
+<div class="text">
+<p>Only the providers named above, and authorities if the law requires it. The providers’ own policies apply as well: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://huggingface.co/privacy">Hugging Face</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub</a>. We do not sell your data for money.</p>
+<p>Some providers process data in the United States or other countries. Transfers from Europe rely on an adequacy decision or the EU’s standard contractual clauses. Write to us if you want a copy.</p>
+</div>
+</section>
+<section id="kept">
+<h2>How long data is kept</h2>
+<div class="text">
+<dl>
+<div><dt>On your device</dt><dd>Until you delete it. History removes the oldest entries when it reaches the limit you set.</dd></div>
+<div><dt>Crash reports</dt><dd>90 days at Google.</dd></div>
+<div><dt>Usage statistics</dt><dd>Up to 14 months at Google, after that only as totals.</dd></div>
+<div><dt>Free allowance and feedback</dt><dd>Until we no longer need it, or you ask us to delete it.</dd></div>
+<div><dt>Ads, purchases, downloads and this website</dt><dd>As set by the provider.</dd></div>
+<div><dt>Emails</dt><dd>Until your request is settled, or longer if the law requires it.</dd></div>
+</dl>
+</div>
+</section>
+<section id="object">
+<h2>Your right to object</h2>
+<div class="text">
+<p><strong>You can object at any time to processing based on our legitimate interest, for reasons that arise from your situation. You can object to personalised advertising without giving a reason.</strong></p>
+</div>
+</section>
+<section id="rights">
+<h2>Your other rights</h2>
+<div class="text">
+<p>You can ask us for access to your data, receive it in a common format, and have it corrected, deleted or restricted. An email is enough. It is free, has no disadvantages for you, and we answer within one month.</p>
+<p>Residents of some US states can also opt out of targeted advertising and of the sharing of their data for it. Open <strong>Settings → Privacy &amp; ads → Privacy options</strong>, or use the ad settings of your device.</p>
+<p>You can complain to us by email, or to a data protection authority, for example <a href="https://www.baden-wuerttemberg.datenschutz.de/">the one responsible for us in Baden-Württemberg</a>, the one where you live, or the ICO in the United Kingdom.</p>
+</div>
+</section>
+<section id="children">
+<h2>Children</h2>
+<div class="text">
+<p>VoiceLab is not directed at children under 13, and we do not knowingly collect their data. If you believe a child has sent us data, please write to us. If you are too young to give consent yourself where you live, a parent has to decide.</p>
+</div>
+</section>
+<section id="changes">
+<h2>Changes</h2>
+<div class="text">
+<p>If VoiceLab or the law changes, we update this page and the date above.</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="box">
+<span>VoiceLab by XDcobra</span>
+<a href="./">VoiceLab</a>
+<a href="terms-of-use.html">Terms of use</a>
+<a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+</div>
+</footer>
 </body>
 </html>

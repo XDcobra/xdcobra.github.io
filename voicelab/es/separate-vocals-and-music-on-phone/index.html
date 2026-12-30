@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cómo separar voces y música en el móvil | VoiceLab</title>
+<title>Cómo separar voz y música en el móvil | VoiceLab</title>
 <meta name="description" content="Separa una canción en voz e instrumental en iPhone o Android, sin subirla. Pasos, formatos y límites de Separación de fuentes en VoiceLab.">
 <meta name="theme-color" content="#0B2118">
 <link rel="canonical" href="https://xdcobra.github.io/voicelab/es/separate-vocals-and-music-on-phone/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="VoiceLab">
 <meta property="og:url" content="https://xdcobra.github.io/voicelab/es/separate-vocals-and-music-on-phone/">
-<meta property="og:title" content="Separar voces y música en el móvil">
+<meta property="og:title" content="Separar voz y música en el móvil">
 <meta property="og:description" content="Separa una canción en voz e instrumental en iPhone o Android, sin subirla. Pasos, formatos y límites de Separación de fuentes en VoiceLab.">
 <meta property="og:image" content="https://xdcobra.github.io/voicelab/assets/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,10 +24,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../../assets/fonts/wix-madefor-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/guide.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VoiceLab", "item": "https://xdcobra.github.io/voicelab/es/"}, {"@type": "ListItem", "position": 2, "name": "Separar voces y música", "item": "https://xdcobra.github.io/voicelab/es/separate-vocals-and-music-on-phone/"}], "inLanguage": "es"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VoiceLab", "item": "https://xdcobra.github.io/voicelab/es/"}, {"@type": "ListItem", "position": 2, "name": "Separar voz y música", "item": "https://xdcobra.github.io/voicelab/es/separate-vocals-and-music-on-phone/"}], "inLanguage": "es"}</script>
 <link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/separate-vocals-and-music-on-phone/">
 <link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/separate-vocals-and-music-on-phone/">
 <link rel="alternate" hreflang="es" href="https://xdcobra.github.io/voicelab/es/separate-vocals-and-music-on-phone/">
+<link rel="alternate" hreflang="tr" href="https://xdcobra.github.io/voicelab/tr/separate-vocals-and-music-on-phone/">
+<link rel="alternate" hreflang="vi" href="https://xdcobra.github.io/voicelab/vi/separate-vocals-and-music-on-phone/">
+<link rel="alternate" hreflang="ko" href="https://xdcobra.github.io/voicelab/ko/separate-vocals-and-music-on-phone/">
+<link rel="alternate" hreflang="zh" href="https://xdcobra.github.io/voicelab/zh/separate-vocals-and-music-on-phone/">
 <link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/voicelab/separate-vocals-and-music-on-phone/">
 <meta property="og:locale" content="es_ES">
 <style>
@@ -61,10 +65,11 @@ body{overflow-wrap:anywhere}
 .points li,.all dt,.facts dd span,.nb{white-space:normal}
 main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
 html:lang(vi) body{font-family:system-ui,"Segoe UI",Arial,sans-serif}
-html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
 html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(zh) :is(h1,h2,h3,h4){word-break:keep-all;overflow-wrap:anywhere;overflow-wrap:anywhere}
 html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
 @media(max-width:58rem){.bar nav{display:none}}
 @media(max-width:34rem){
@@ -75,10 +80,12 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   .languages summary{padding-inline:9px;gap:7px}
   .bar .brand img{display:none}
   .bar .btn{margin-left:auto}
+  html:is(:lang(es),:lang(tr),:lang(vi)) .bar .btn{display:none} /* too long for one line */
   .bar .box:has(.btn) .languages{margin-left:auto}
   .bar .box:has(.btn) .brand{margin-right:0}
 }
 @media(max-width:23rem){
+  html:lang(zh) .hero h1{font-size:2.2rem}
   .bar .btn{display:none} /* the store buttons are right below */
   .all dl>div{grid-template-columns:1fr;gap:0}
   .chip ol>li{grid-template-columns:1fr}
@@ -101,7 +108,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
     </nav>
     <details class="languages">
   <summary aria-label="Idioma · Español"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
-  <div><a href="../../separate-vocals-and-music-on-phone/" lang="en" hreflang="en"><img class="flag" src="../../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../../de/separate-vocals-and-music-on-phone/" lang="de" hreflang="de"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="./" lang="es" hreflang="es" aria-current="page"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español</a></div>
+  <div><a href="../../separate-vocals-and-music-on-phone/" lang="en" hreflang="en"><img class="flag" src="../../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../../de/separate-vocals-and-music-on-phone/" lang="de" hreflang="de"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="./" lang="es" hreflang="es" aria-current="page"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español</a><a href="../../tr/separate-vocals-and-music-on-phone/" lang="tr" hreflang="tr"><img class="flag" src="../../assets/flags/tr.svg" width="24" height="18" alt="">Türkçe</a><a href="../../vi/separate-vocals-and-music-on-phone/" lang="vi" hreflang="vi"><img class="flag" src="../../assets/flags/vn.svg" width="24" height="18" alt="">Tiếng Việt</a><a href="../../ko/separate-vocals-and-music-on-phone/" lang="ko" hreflang="ko"><img class="flag" src="../../assets/flags/kr.svg" width="24" height="18" alt="">한국어</a><a href="../../zh/separate-vocals-and-music-on-phone/" lang="zh" hreflang="zh"><img class="flag" src="../../assets/flags/cn.svg" width="24" height="18" alt="">中文</a></div>
 </details>
     <a class="btn" href="#get">Obtener la app</a>
   </div>
@@ -111,7 +118,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   const menu = document.querySelector('.languages')
   const choices = [...menu.querySelectorAll('a')]
   const hint = document.querySelector('.suggestion')
-  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español"}
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español", "tr": "Bu sayfayı Türkçe görüntüleyin", "vi": "Xem trang này bằng tiếng Việt", "ko": "이 페이지를 한국어로 보기", "zh": "用中文查看此页面"}
   const preferred = (navigator.languages || [navigator.language])
     .map(code => code.toLowerCase().split(/[-_]/)[0])
     .find(code => Object.hasOwn(messages, code))
@@ -147,13 +154,13 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
 </script>
 <main id="main" style="--wx:-860px">
   <article class="box">
-    <nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="../">VoiceLab</a></li><li aria-current="page">Separar voces y música</li></ol></nav>
+    <nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="../">VoiceLab</a></li><li aria-current="page">Separar voz y música</li></ol></nav>
     <div class="part top">
       <div class="head">
-        <h1>Separar voces y música en el móvil</h1>
-        <p class="answer">La herramienta Separación de fuentes de VoiceLab parte una canción en dos archivos: la voz y el instrumental. La primera vez descarga un modelo y luego funciona en el móvil sin internet. Free cubre canciones de hasta 4 minutos.</p>
+        <h1>Separar voz y música en el móvil</h1>
+        <p class="answer">La herramienta Separación de fuentes de VoiceLab divide una canción en dos archivos: la voz y el instrumental. La primera vez descarga un modelo y después funciona en el teléfono sin internet. Free cubre canciones de hasta 4 minutos.</p>
         <div class="stores" id="get">
-          <a href="https://apps.apple.com/app/id6761100598"><img src="../../assets/badges/app-store-es.svg" width="119.66407" height="40" alt="Descargar en el App Store"></a>
+          <a href="https://apps.apple.com/app/id6761100598"><img src="../../assets/badges/app-store-es.svg" width="119.66407" height="40" alt="Consíguelo en el App Store"></a>
           <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="../../assets/badges/google-play-es.png" width="646" height="250" alt="Disponible en Google Play"></a>
         </div>
       </div>
@@ -162,13 +169,13 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
         <ol class="steps">
           <li>En Inicio, abre <b>Separación de fuentes</b>. La primera vez, elige un modelo y toca <b>Obtener</b>.</li>
           <li>Añade tu canción en <b>Archivo</b>, graba algo o toma un clip de <b>Historial</b>.</li>
-          <li>Si solo necesitas una parte, pon <b>Conservar</b> en Voz o Instrumental en <b>Modelo y ajustes</b>.</li>
+          <li>Si solo necesitas una parte, pon <b>Conservar</b> en Voz o Instrumental, dentro de <b>Modelo y ajustes</b>.</li>
           <li>Toca <b>Separar</b>.</li>
           <li>Cambia entre <b>Voz</b>, <b>Original</b> e <b>Instrumental</b> mientras suena, y luego toca <b>Guardar ambas</b>.</li>
         </ol>
       </section>
       <figure>
-        <div class="shot" style="--ar:720/1180"><picture><source type="image/avif" srcset="../../assets/screens/tool-separation-440.avif 440w, ../../assets/screens/tool-separation-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/tool-separation-440.webp" srcset="../../assets/screens/tool-separation-440.webp 440w, ../../assets/screens/tool-separation-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="Resultado con un selector para Vocals, Original e Instrumental sobre la forma de onda, y el botón Save both" fetchpriority="high"></picture></div>
+        <div class="shot" style="--ar:720/1180"><picture><source type="image/avif" srcset="../../assets/screens/tool-separation-440.avif 440w, ../../assets/screens/tool-separation-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/tool-separation-440.webp" srcset="../../assets/screens/tool-separation-440.webp 440w, ../../assets/screens/tool-separation-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="Resultado con un selector para Voz, Original e Instrumental sobre la forma de onda, y el botón Guardar ambas" fetchpriority="high"></picture></div>
         <figcaption>La separación terminada, lista para comparar y guardar.</figcaption>
       </figure>
     </div>
@@ -177,27 +184,27 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
         <h2>Qué esperar</h2>
         <dl>
           <div><dt>Dos partes</dt><dd>Las voces de un lado, todo lo demás del otro. La batería y el bajo no se separan más.</dd></div>
-          <div><dt>Idioma</dt><dd>Cualquiera. También saca el habla de la música de fondo.</dd></div>
+          <div><dt>Idioma</dt><dd>Cualquiera. También separa el habla de la música de fondo.</dd></div>
           <div><dt>Restos</dt><dd>Puede quedar algo de ruido o siseo en la voz. <b>Limpiar la voz</b> en los ajustes lo quita después de separar.</dd></div>
-          <div><dt>Abre</dt><dd>En Free, canciones en WAV, MP3 o FLAC. M4A, OGG y otros formatos necesitan Pro.</dd></div>
-          <div><dt>Guarda</dt><dd>Cada parte como archivo propio, en los mismos formatos.</dd></div>
+          <div><dt>Abre</dt><dd>En Free, canciones en WAV, MP3 o FLAC. M4A, OGG y otros formatos requieren Pro.</dd></div>
+          <div><dt>Guarda</dt><dd>Cada parte en su propio archivo, en los mismos formatos.</dd></div>
         </dl>
       </section>
       <figure>
-        <div class="shot" style="--ar:720/1000"><picture><source type="image/avif" srcset="../../assets/screens/split-440.avif 440w, ../../assets/screens/split-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/split-440.webp" srcset="../../assets/screens/split-440.webp 440w, ../../assets/screens/split-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1456" alt="Línea de tiempo del editor, con una pista llamada Clip voice y otra llamada Clip music, bajo el original silenciado" loading="lazy" decoding="async"></picture></div>
+        <div class="shot" style="--ar:720/1000"><picture><source type="image/avif" srcset="../../assets/screens/split-440.avif 440w, ../../assets/screens/split-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/split-440.webp" srcset="../../assets/screens/split-440.webp 440w, ../../assets/screens/split-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1456" alt="Línea de tiempo del editor, con una pista llamada Voz del clip y otra llamada Música del clip, bajo el original silenciado" loading="lazy" decoding="async"></picture></div>
         <figcaption>La misma separación dentro de un vídeo.</figcaption>
       </figure>
       <div class="rest">
         <section class="chip" id="ai-chip">
-          <h2>Hasta 81× más rápido con un chip de IA</h2>
-          <p>En Snapdragon más recientes, VoiceLab usa el chip de IA, la NPU, y algunas herramientas terminan mucho antes. En iPhone y iPad puedes elegir Core ML por modelo. Todo funciona también sin chip de IA.</p>
+          <h2>Una velocidad de hasta 81× con un chip de IA</h2>
+          <p>En los teléfonos Snapdragon más recientes, VoiceLab usa el chip de IA, la NPU, y algunas herramientas terminan mucho antes. En iPhone y iPad puedes elegir Core ML para cada modelo. Todo funciona también sin chip de IA.</p>
           <ol>
             <li style="--v:1.000"><b><small>hasta</small> 81×</b><ul><li>Quién habló y cuándo</li></ul></li>
             <li style="--v:0.446"><b><small>hasta</small> 36×</b><ul><li>Separación de fuentes</li></ul></li>
             <li style="--v:0.240"><b><small>hasta</small> 19×</b><ul><li>Transcribir</li><li>Traducir</li><li>Identificación de idioma</li></ul></li>
             <li style="--v:0.077"><b><small>hasta</small> 6.3×</b><ul><li>Etiquetado de audio</li></ul></li>
           </ol>
-          <p class="fine">Medido en el paso de IA más rápido de cada herramienta, en un Galaxy S22+ con NPU Turbo frente a su procesador.</p>
+          <p class="fine">Medido en el paso de IA más rápido de cada herramienta, en un Galaxy S22+ con NPU Turbo, comparado con su procesador.</p>
         </section>
         <section>
           <h2>Música en un vídeo</h2>
@@ -206,16 +213,16 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
         <section class="ask">
           <h2>Preguntas</h2>
           <h3>¿Puedo hacer una pista de karaoke?</h3>
-          <p>Sí, ese es el instrumental. Para las palabras en pantalla, <b>Sincronizar la letra</b> pasa la voz a la herramienta Subtítulos, donde añades el texto y lo guardas como archivo de subtítulos.</p>
+          <p>Sí, es el instrumental. Para ver la letra en pantalla, <b>Sincronizar la letra</b> pasa la voz a la herramienta Subtítulos, donde añades el texto y lo guardas como archivo de subtítulos.</p>
           <h3>¿Puedo obtener la letra como texto?</h3>
           <p><b>Transcribir la voz</b> la escribe solo a partir de la voz, sin la música. Compárala con la canción.</p>
         </section>
         <section class="all">
           <h2>Las 14 herramientas</h2>
           <dl>
-            <div><dt>Voz y texto</dt><dd><ul><li><a href="../transcribe-audio-offline/">Transcribir</a></li><li><a href="../add-captions-to-video-offline/">Subtítulos</a></li><li><a href="../translate-video-offline/">Traducir</a></li><li>Puntuación</li><li>Identificación de idioma</li></ul></dd></div>
-            <div><dt>Voces</dt><dd><ul><li><a href="../text-to-speech-offline/">Hablar</a></li><li>Diálogo</li><li><a href="../clone-voice-on-phone/">Clonación de voz</a></li><li>Quién habló y cuándo</li><li>Aislar hablante</li></ul></dd></div>
-            <div><dt>Audio</dt><dd><ul><li>Limpiar</li><li aria-current="true">Separación de fuentes</li><li>Etiquetado de audio</li><li>Actividad de voz</li></ul></dd></div>
+            <div><dt>Voz y texto</dt><dd><ul><li><a href="../transcribe-audio-offline/">Transcribir</a></li><li><a href="../add-captions-to-video-offline/">Subtítulos</a></li><li><a href="../translate-video-offline/">Traducir</a></li><li><a href="../add-punctuation-to-text/">Puntuación</a></li><li><a href="../identify-spoken-language/">Identificación de idioma</a></li></ul></dd></div>
+            <div><dt>Voces</dt><dd><ul><li><a href="../text-to-speech-offline/">Hablar</a></li><li><a href="../text-to-speech-with-two-voices/">Diálogo</a></li><li><a href="../clone-voice-on-phone/">Clonación de voz</a></li><li><a href="../who-is-speaking-in-a-recording/">Quién habló y cuándo</a></li><li><a href="../isolate-one-voice/">Aislar hablante</a></li></ul></dd></div>
+            <div><dt>Audio</dt><dd><ul><li><a href="../remove-background-noise-offline/">Limpiar</a></li><li aria-current="true">Separación de fuentes</li><li><a href="../what-sound-is-this/">Etiquetado de audio</a></li><li><a href="../remove-silence-from-audio/">Actividad de voz</a></li></ul></dd></div>
           </dl>
           <a class="what" href="../#tools">Qué hace cada herramienta</a>
         </section>
@@ -234,7 +241,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
 </main>
 <footer class="foot">
   <div class="box">
-    <nav aria-label="Guías"><b>Guías</b><a href="../add-captions-to-video-offline/">Añadir subtítulos sin conexión</a><a href="../translate-video-offline/">Traducir un vídeo</a><a href="./" aria-current="page">Separar voces</a><a href="../clone-voice-on-phone/">Clonar una voz</a><a href="../transcribe-audio-offline/">Transcribir audio</a><a href="../text-to-speech-offline/">Texto a voz</a></nav>
+    <nav aria-label="Guías"><b>Guías</b><a href="../add-captions-to-video-offline/">Añadir subtítulos sin conexión</a><a href="../translate-video-offline/">Traducir un vídeo</a><a href="./" aria-current="page">Separar voz y música</a><a href="../clone-voice-on-phone/">Clonar una voz</a><a href="../transcribe-audio-offline/">Transcribir audio</a><a href="../text-to-speech-offline/">Texto a voz</a><a href="../#tools">Todas las guías</a></nav>
     <span>VoiceLab de XDcobra</span>
     <a href="../../privacy-policy.html?lang=es">Política de privacidad</a>
     <a href="../../terms-of-use.html?lang=es">Condiciones de uso</a>

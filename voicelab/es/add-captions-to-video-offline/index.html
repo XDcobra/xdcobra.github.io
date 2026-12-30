@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cómo poner subtítulos a un vídeo sin internet | VoiceLab</title>
-<meta name="description" content="Pon subtítulos a un vídeo en iPhone o Android sin conexión: los pasos en VoiceLab, los idiomas, los archivos de subtítulos y lo que cubre Free.">
+<meta name="description" content="Pon subtítulos a un vídeo en iPhone o Android sin conexión: los pasos en VoiceLab, los idiomas, los archivos de subtítulos y lo que incluye Free.">
 <meta name="theme-color" content="#0B2118">
 <link rel="canonical" href="https://xdcobra.github.io/voicelab/es/add-captions-to-video-offline/">
 <link rel="describedby" type="text/markdown" href="https://xdcobra.github.io/voicelab/llms.txt">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="VoiceLab">
 <meta property="og:url" content="https://xdcobra.github.io/voicelab/es/add-captions-to-video-offline/">
 <meta property="og:title" content="Añadir subtítulos a un vídeo sin internet">
-<meta property="og:description" content="Pon subtítulos a un vídeo en iPhone o Android sin conexión: los pasos en VoiceLab, los idiomas, los archivos de subtítulos y lo que cubre Free.">
+<meta property="og:description" content="Pon subtítulos a un vídeo en iPhone o Android sin conexión: los pasos en VoiceLab, los idiomas, los archivos de subtítulos y lo que incluye Free.">
 <meta property="og:image" content="https://xdcobra.github.io/voicelab/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,6 +28,10 @@
 <link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/add-captions-to-video-offline/">
 <link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/add-captions-to-video-offline/">
 <link rel="alternate" hreflang="es" href="https://xdcobra.github.io/voicelab/es/add-captions-to-video-offline/">
+<link rel="alternate" hreflang="tr" href="https://xdcobra.github.io/voicelab/tr/add-captions-to-video-offline/">
+<link rel="alternate" hreflang="vi" href="https://xdcobra.github.io/voicelab/vi/add-captions-to-video-offline/">
+<link rel="alternate" hreflang="ko" href="https://xdcobra.github.io/voicelab/ko/add-captions-to-video-offline/">
+<link rel="alternate" hreflang="zh" href="https://xdcobra.github.io/voicelab/zh/add-captions-to-video-offline/">
 <link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/voicelab/add-captions-to-video-offline/">
 <meta property="og:locale" content="es_ES">
 <style>
@@ -61,10 +65,11 @@ body{overflow-wrap:anywhere}
 .points li,.all dt,.facts dd span,.nb{white-space:normal}
 main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
 html:lang(vi) body{font-family:system-ui,"Segoe UI",Arial,sans-serif}
-html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
 html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(zh) :is(h1,h2,h3,h4){word-break:keep-all;overflow-wrap:anywhere;overflow-wrap:anywhere}
 html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
 @media(max-width:58rem){.bar nav{display:none}}
 @media(max-width:34rem){
@@ -75,10 +80,12 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   .languages summary{padding-inline:9px;gap:7px}
   .bar .brand img{display:none}
   .bar .btn{margin-left:auto}
+  html:is(:lang(es),:lang(tr),:lang(vi)) .bar .btn{display:none} /* too long for one line */
   .bar .box:has(.btn) .languages{margin-left:auto}
   .bar .box:has(.btn) .brand{margin-right:0}
 }
 @media(max-width:23rem){
+  html:lang(zh) .hero h1{font-size:2.2rem}
   .bar .btn{display:none} /* the store buttons are right below */
   .all dl>div{grid-template-columns:1fr;gap:0}
   .chip ol>li{grid-template-columns:1fr}
@@ -101,7 +108,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
     </nav>
     <details class="languages">
   <summary aria-label="Idioma · Español"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
-  <div><a href="../../add-captions-to-video-offline/" lang="en" hreflang="en"><img class="flag" src="../../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../../de/add-captions-to-video-offline/" lang="de" hreflang="de"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="./" lang="es" hreflang="es" aria-current="page"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español</a></div>
+  <div><a href="../../add-captions-to-video-offline/" lang="en" hreflang="en"><img class="flag" src="../../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../../de/add-captions-to-video-offline/" lang="de" hreflang="de"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="./" lang="es" hreflang="es" aria-current="page"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español</a><a href="../../tr/add-captions-to-video-offline/" lang="tr" hreflang="tr"><img class="flag" src="../../assets/flags/tr.svg" width="24" height="18" alt="">Türkçe</a><a href="../../vi/add-captions-to-video-offline/" lang="vi" hreflang="vi"><img class="flag" src="../../assets/flags/vn.svg" width="24" height="18" alt="">Tiếng Việt</a><a href="../../ko/add-captions-to-video-offline/" lang="ko" hreflang="ko"><img class="flag" src="../../assets/flags/kr.svg" width="24" height="18" alt="">한국어</a><a href="../../zh/add-captions-to-video-offline/" lang="zh" hreflang="zh"><img class="flag" src="../../assets/flags/cn.svg" width="24" height="18" alt="">中文</a></div>
 </details>
     <a class="btn" href="#get">Obtener la app</a>
   </div>
@@ -111,7 +118,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   const menu = document.querySelector('.languages')
   const choices = [...menu.querySelectorAll('a')]
   const hint = document.querySelector('.suggestion')
-  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español"}
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español", "tr": "Bu sayfayı Türkçe görüntüleyin", "vi": "Xem trang này bằng tiếng Việt", "ko": "이 페이지를 한국어로 보기", "zh": "用中文查看此页面"}
   const preferred = (navigator.languages || [navigator.language])
     .map(code => code.toLowerCase().split(/[-_]/)[0])
     .find(code => Object.hasOwn(messages, code))
@@ -151,9 +158,9 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
     <div class="part top">
       <div class="head">
         <h1>Añadir subtítulos a un vídeo sin internet</h1>
-        <p class="answer">VoiceLab escucha tu vídeo y escribe los subtítulos en el propio teléfono, en iPhone, iPad y Android. Cuando la app ha descargado sus modelos integrados en el primer arranque, esto funciona en modo avión. Editar es gratis, y Subtítulos automáticos cubre hasta 4 minutos por proyecto en Free.</p>
+        <p class="answer">VoiceLab escucha tu vídeo y escribe los subtítulos en el propio dispositivo, sea iPhone, iPad o Android. Una vez que la app ha descargado sus modelos básicos al abrirla por primera vez, funciona en modo avión. Editar es gratis, y Subtítulos automáticos cubre hasta 4 minutos por proyecto en Free.</p>
         <div class="stores" id="get">
-          <a href="https://apps.apple.com/app/id6761100598"><img src="../../assets/badges/app-store-es.svg" width="119.66407" height="40" alt="Descargar en el App Store"></a>
+          <a href="https://apps.apple.com/app/id6761100598"><img src="../../assets/badges/app-store-es.svg" width="119.66407" height="40" alt="Consíguelo en el App Store"></a>
           <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="../../assets/badges/google-play-es.png" width="646" height="250" alt="Disponible en Google Play"></a>
         </div>
       </div>
@@ -162,8 +169,8 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
         <ol class="steps">
           <li>En Inicio, toca <b>Proyecto nuevo</b>, luego <b>Vídeo o foto</b> y elige el clip.</li>
           <li>Abre <b>Herramientas de IA</b> y toca <b>Subtítulos automáticos</b>.</li>
-          <li>Ajusta el <b>Idioma hablado</b> y toca <b>Añadir subtítulos</b>. Las líneas aparecen en la línea de tiempo.</li>
-          <li>Abre <b>Subtítulos</b> para corregir palabras mal oídas y elige el aspecto en <b>Estilo</b>.</li>
+          <li>Elige el <b>Idioma hablado</b> y toca <b>Añadir subtítulos</b>. Las líneas aparecen en la línea de tiempo.</li>
+          <li>Abre <b>Subtítulos</b> para corregir palabras mal entendidas y elige el aspecto en <b>Estilo</b>.</li>
           <li>Toca <b>Exportar</b>, deja los subtítulos en <b>Incrustar</b> y toca <b>Exportar vídeo</b>.</li>
         </ol>
       </section>
@@ -176,13 +183,13 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
       <section class="know">
         <h2>Idiomas, aspecto y archivos</h2>
         <dl>
-          <div><dt>Habla</dt><dd>Unos 99 idiomas. La app puede detectar el idioma, pero ajustarlo es más fiable.</dd></div>
+          <div><dt>Habla</dt><dd>Unos 99 idiomas. La app puede detectar el idioma, pero es más fiable elegirlo tú.</dd></div>
           <div><dt>Aspecto</dt><dd>Sencillo, Caja, Negrita o Palabra destacada, arriba, en el centro o abajo.</dd></div>
           <div><dt>En pantalla</dt><dd>Dos idiomas a la vez. Un proyecto admite hasta cinco.</dd></div>
           <div><dt>Archivos</dt><dd><b>Solo texto</b> en la exportación guarda SRT, VTT, ASS o TXT, también en Free.</dd></div>
           <div><dt>Free</dt><dd>Vídeo hasta 1080p, con un pequeño «Made with VoiceLab» en la esquina.</dd></div>
-          <div><dt>Pro</dt><dd>Sin marca, y subtítulos que quien mira activa en su reproductor.</dd></div>
-          <div><dt>Chip de IA</dt><dd>En Snapdragon más recientes, el chip de IA puede acelerar Subtítulos automáticos: <a href="../separate-vocals-and-music-on-phone/#ai-chip">hasta 19×</a> en su paso de IA más rápido.</dd></div>
+          <div><dt>Pro</dt><dd>Sin marca, y subtítulos que cada espectador activa en su reproductor.</dd></div>
+          <div><dt>Chip de IA</dt><dd>En los teléfonos Snapdragon más recientes, el chip de IA puede acelerar Subtítulos automáticos: <a href="../separate-vocals-and-music-on-phone/#ai-chip">hasta 19×</a> en su paso de IA más rápido.</dd></div>
         </dl>
       </section>
       <figure>
@@ -195,16 +202,16 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
           <h3>¿Y si hay muchas palabras mal?</h3>
           <p>Elige un modelo más grande en <b>Cambiar</b>. Es más preciso, tarda más y hay que descargarlo una vez.</p>
           <h3>Ya tengo el texto. ¿Puedo usarlo?</h3>
-          <p>Sí. <b>Subtítulos desde un guion</b> toma tu texto y encuentra en el sonido el tiempo de cada línea. Si solo quieres el archivo de subtítulos, la herramienta <b>Subtítulos</b> hace lo mismo sin un proyecto.</p>
-          <h3>¿Y un vídeo de más de 4 minutos?</h3>
-          <p>En Free, la herramienta ofrece trabajar solo en la primera parte y deja el resto como está. Los subtítulos que escribes tú no tienen límite.</p>
+          <p>Sí. <b>Subtítulos desde un guion</b> toma tu texto y encuentra en el sonido el tiempo de cada línea. Si solo quieres el archivo de subtítulos, la herramienta <b>Subtítulos</b> hace lo mismo sin proyecto.</p>
+          <h3>¿Y si el vídeo dura más de 4 minutos?</h3>
+          <p>En Free, la herramienta te ofrece procesar solo la primera parte y deja el resto como está. Los subtítulos que escribes tú no tienen límite.</p>
         </section>
         <section class="all">
           <h2>Las 14 herramientas</h2>
           <dl>
-            <div><dt>Voz y texto</dt><dd><ul><li><a href="../transcribe-audio-offline/">Transcribir</a></li><li aria-current="true">Subtítulos</li><li><a href="../translate-video-offline/">Traducir</a></li><li>Puntuación</li><li>Identificación de idioma</li></ul></dd></div>
-            <div><dt>Voces</dt><dd><ul><li><a href="../text-to-speech-offline/">Hablar</a></li><li>Diálogo</li><li><a href="../clone-voice-on-phone/">Clonación de voz</a></li><li>Quién habló y cuándo</li><li>Aislar hablante</li></ul></dd></div>
-            <div><dt>Audio</dt><dd><ul><li>Limpiar</li><li><a href="../separate-vocals-and-music-on-phone/">Separación de fuentes</a></li><li>Etiquetado de audio</li><li>Actividad de voz</li></ul></dd></div>
+            <div><dt>Voz y texto</dt><dd><ul><li><a href="../transcribe-audio-offline/">Transcribir</a></li><li aria-current="true">Subtítulos</li><li><a href="../translate-video-offline/">Traducir</a></li><li><a href="../add-punctuation-to-text/">Puntuación</a></li><li><a href="../identify-spoken-language/">Identificación de idioma</a></li></ul></dd></div>
+            <div><dt>Voces</dt><dd><ul><li><a href="../text-to-speech-offline/">Hablar</a></li><li><a href="../text-to-speech-with-two-voices/">Diálogo</a></li><li><a href="../clone-voice-on-phone/">Clonación de voz</a></li><li><a href="../who-is-speaking-in-a-recording/">Quién habló y cuándo</a></li><li><a href="../isolate-one-voice/">Aislar hablante</a></li></ul></dd></div>
+            <div><dt>Audio</dt><dd><ul><li><a href="../remove-background-noise-offline/">Limpiar</a></li><li><a href="../separate-vocals-and-music-on-phone/">Separación de fuentes</a></li><li><a href="../what-sound-is-this/">Etiquetado de audio</a></li><li><a href="../remove-silence-from-audio/">Actividad de voz</a></li></ul></dd></div>
           </dl>
           <a class="what" href="../#tools">Qué hace cada herramienta</a>
         </section>
@@ -223,7 +230,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
 </main>
 <footer class="foot">
   <div class="box">
-    <nav aria-label="Guías"><b>Guías</b><a href="./" aria-current="page">Añadir subtítulos sin conexión</a><a href="../translate-video-offline/">Traducir un vídeo</a><a href="../separate-vocals-and-music-on-phone/">Separar voces</a><a href="../clone-voice-on-phone/">Clonar una voz</a><a href="../transcribe-audio-offline/">Transcribir audio</a><a href="../text-to-speech-offline/">Texto a voz</a></nav>
+    <nav aria-label="Guías"><b>Guías</b><a href="./" aria-current="page">Añadir subtítulos sin conexión</a><a href="../translate-video-offline/">Traducir un vídeo</a><a href="../separate-vocals-and-music-on-phone/">Separar voz y música</a><a href="../clone-voice-on-phone/">Clonar una voz</a><a href="../transcribe-audio-offline/">Transcribir audio</a><a href="../text-to-speech-offline/">Texto a voz</a><a href="../#tools">Todas las guías</a></nav>
     <span>VoiceLab de XDcobra</span>
     <a href="../../privacy-policy.html?lang=es">Política de privacidad</a>
     <a href="../../terms-of-use.html?lang=es">Condiciones de uso</a>

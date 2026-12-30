@@ -28,6 +28,10 @@
 <link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/text-to-speech-offline/">
 <link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/text-to-speech-offline/">
 <link rel="alternate" hreflang="es" href="https://xdcobra.github.io/voicelab/es/text-to-speech-offline/">
+<link rel="alternate" hreflang="tr" href="https://xdcobra.github.io/voicelab/tr/text-to-speech-offline/">
+<link rel="alternate" hreflang="vi" href="https://xdcobra.github.io/voicelab/vi/text-to-speech-offline/">
+<link rel="alternate" hreflang="ko" href="https://xdcobra.github.io/voicelab/ko/text-to-speech-offline/">
+<link rel="alternate" hreflang="zh" href="https://xdcobra.github.io/voicelab/zh/text-to-speech-offline/">
 <link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/voicelab/text-to-speech-offline/">
 <meta property="og:locale" content="en_US">
 <style>
@@ -61,10 +65,11 @@ body{overflow-wrap:anywhere}
 .points li,.all dt,.facts dd span,.nb{white-space:normal}
 main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
 html:lang(vi) body{font-family:system-ui,"Segoe UI",Arial,sans-serif}
-html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
 html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(zh) :is(h1,h2,h3,h4){word-break:keep-all;overflow-wrap:anywhere;overflow-wrap:anywhere}
 html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
 @media(max-width:58rem){.bar nav{display:none}}
 @media(max-width:34rem){
@@ -75,10 +80,12 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   .languages summary{padding-inline:9px;gap:7px}
   .bar .brand img{display:none}
   .bar .btn{margin-left:auto}
+  html:is(:lang(es),:lang(tr),:lang(vi)) .bar .btn{display:none} /* too long for one line */
   .bar .box:has(.btn) .languages{margin-left:auto}
   .bar .box:has(.btn) .brand{margin-right:0}
 }
 @media(max-width:23rem){
+  html:lang(zh) .hero h1{font-size:2.2rem}
   .bar .btn{display:none} /* the store buttons are right below */
   .all dl>div{grid-template-columns:1fr;gap:0}
   .chip ol>li{grid-template-columns:1fr}
@@ -101,7 +108,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
     </nav>
     <details class="languages">
   <summary aria-label="Language · English"><img class="flag" src="../assets/flags/us.svg" width="24" height="18" alt="">English<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
-  <div><a href="./" lang="en" hreflang="en" aria-current="page"><img class="flag" src="../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../de/text-to-speech-offline/" lang="de" hreflang="de"><img class="flag" src="../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="../es/text-to-speech-offline/" lang="es" hreflang="es"><img class="flag" src="../assets/flags/es.webp" width="24" height="18" alt="">Español</a></div>
+  <div><a href="./" lang="en" hreflang="en" aria-current="page"><img class="flag" src="../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../de/text-to-speech-offline/" lang="de" hreflang="de"><img class="flag" src="../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="../es/text-to-speech-offline/" lang="es" hreflang="es"><img class="flag" src="../assets/flags/es.webp" width="24" height="18" alt="">Español</a><a href="../tr/text-to-speech-offline/" lang="tr" hreflang="tr"><img class="flag" src="../assets/flags/tr.svg" width="24" height="18" alt="">Türkçe</a><a href="../vi/text-to-speech-offline/" lang="vi" hreflang="vi"><img class="flag" src="../assets/flags/vn.svg" width="24" height="18" alt="">Tiếng Việt</a><a href="../ko/text-to-speech-offline/" lang="ko" hreflang="ko"><img class="flag" src="../assets/flags/kr.svg" width="24" height="18" alt="">한국어</a><a href="../zh/text-to-speech-offline/" lang="zh" hreflang="zh"><img class="flag" src="../assets/flags/cn.svg" width="24" height="18" alt="">中文</a></div>
 </details>
     <a class="btn" href="#get">Get the app</a>
   </div>
@@ -111,7 +118,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   const menu = document.querySelector('.languages')
   const choices = [...menu.querySelectorAll('a')]
   const hint = document.querySelector('.suggestion')
-  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español"}
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español", "tr": "Bu sayfayı Türkçe görüntüleyin", "vi": "Xem trang này bằng tiếng Việt", "ko": "이 페이지를 한국어로 보기", "zh": "用中文查看此页面"}
   const preferred = (navigator.languages || [navigator.language])
     .map(code => code.toLowerCase().split(/[-_]/)[0])
     .find(code => Object.hasOwn(messages, code))
@@ -200,9 +207,9 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
         <section class="all">
           <h2>All 14 tools</h2>
           <dl>
-            <div><dt>Speech &amp; text</dt><dd><ul><li><a href="../transcribe-audio-offline/">Transcribe</a></li><li><a href="../add-captions-to-video-offline/">Subtitles</a></li><li><a href="../translate-video-offline/">Translate</a></li><li>Punctuation</li><li>Language ID</li></ul></dd></div>
-            <div><dt>Voices</dt><dd><ul><li aria-current="true">Speak</li><li>Dialogue</li><li><a href="../clone-voice-on-phone/">Voice cloning</a></li><li>Who spoke when</li><li>Isolate speaker</li></ul></dd></div>
-            <div><dt>Audio</dt><dd><ul><li>Clean up</li><li><a href="../separate-vocals-and-music-on-phone/">Source separation</a></li><li>Audio tagging</li><li>Speech activity</li></ul></dd></div>
+            <div><dt>Speech &amp; text</dt><dd><ul><li><a href="../transcribe-audio-offline/">Transcribe</a></li><li><a href="../add-captions-to-video-offline/">Subtitles</a></li><li><a href="../translate-video-offline/">Translate</a></li><li><a href="../add-punctuation-to-text/">Punctuation</a></li><li><a href="../identify-spoken-language/">Language ID</a></li></ul></dd></div>
+            <div><dt>Voices</dt><dd><ul><li aria-current="true">Speak</li><li><a href="../text-to-speech-with-two-voices/">Dialogue</a></li><li><a href="../clone-voice-on-phone/">Voice cloning</a></li><li><a href="../who-is-speaking-in-a-recording/">Who spoke when</a></li><li><a href="../isolate-one-voice/">Isolate speaker</a></li></ul></dd></div>
+            <div><dt>Audio</dt><dd><ul><li><a href="../remove-background-noise-offline/">Clean up</a></li><li><a href="../separate-vocals-and-music-on-phone/">Source separation</a></li><li><a href="../what-sound-is-this/">Audio tagging</a></li><li><a href="../remove-silence-from-audio/">Speech activity</a></li></ul></dd></div>
           </dl>
           <a class="what" href="../#tools">What each tool does</a>
         </section>
@@ -221,7 +228,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
 </main>
 <footer class="foot">
   <div class="box">
-    <nav aria-label="Guides"><b>Guides</b><a href="../add-captions-to-video-offline/">Add captions offline</a><a href="../translate-video-offline/">Translate a video</a><a href="../separate-vocals-and-music-on-phone/">Separate vocals</a><a href="../clone-voice-on-phone/">Clone a voice</a><a href="../transcribe-audio-offline/">Transcribe audio</a><a href="./" aria-current="page">Text to speech</a></nav>
+    <nav aria-label="Guides"><b>Guides</b><a href="../add-captions-to-video-offline/">Add captions offline</a><a href="../translate-video-offline/">Translate a video</a><a href="../separate-vocals-and-music-on-phone/">Separate vocals</a><a href="../clone-voice-on-phone/">Clone a voice</a><a href="../transcribe-audio-offline/">Transcribe audio</a><a href="./" aria-current="page">Text to speech</a><a href="../#tools">All guides</a></nav>
     <span>VoiceLab by XDcobra</span>
     <a href="../privacy-policy.html?lang=en">Privacy policy</a>
     <a href="../terms-of-use.html?lang=en">Terms of use</a>

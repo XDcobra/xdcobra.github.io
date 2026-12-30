@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- localized by i18n.py -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What sound is this? Find out offline on your phone | VoiceLab</title>
+<meta name="description" content="Record a sound or open a file, and VoiceLab names what it hears, such as music, a dog or traffic, and when. Works offline on iPhone and Android.">
+<meta name="theme-color" content="#0B2118">
+<link rel="canonical" href="https://xdcobra.github.io/voicelab/what-sound-is-this/">
+<link rel="describedby" type="text/markdown" href="https://xdcobra.github.io/voicelab/llms.txt">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VoiceLab">
+<meta property="og:url" content="https://xdcobra.github.io/voicelab/what-sound-is-this/">
+<meta property="og:title" content="Find out what sound this is">
+<meta property="og:description" content="Record a sound or open a file, and VoiceLab names what it hears, such as music, a dog or traffic, and when. Works offline on iPhone and Android.">
+<meta property="og:image" content="https://xdcobra.github.io/voicelab/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VoiceLab editor on a phone with captions, voice and music on the timeline">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/wix-madefor-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VoiceLab", "item": "https://xdcobra.github.io/voicelab/"}, {"@type": "ListItem", "position": 2, "name": "Find out what sound this is", "item": "https://xdcobra.github.io/voicelab/what-sound-is-this/"}], "inLanguage": "en"}</script>
+<link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/what-sound-is-this/">
+<link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/what-sound-is-this/">
+<link rel="alternate" hreflang="es" href="https://xdcobra.github.io/voicelab/es/what-sound-is-this/">
+<link rel="alternate" hreflang="tr" href="https://xdcobra.github.io/voicelab/tr/what-sound-is-this/">
+<link rel="alternate" hreflang="vi" href="https://xdcobra.github.io/voicelab/vi/what-sound-is-this/">
+<link rel="alternate" hreflang="ko" href="https://xdcobra.github.io/voicelab/ko/what-sound-is-this/">
+<link rel="alternate" hreflang="zh" href="https://xdcobra.github.io/voicelab/zh/what-sound-is-this/">
+<link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/voicelab/what-sound-is-this/">
+<meta property="og:locale" content="en_US">
+<style>
+/* Language menu and one-view suggestion */
+.bar .box{height:auto;min-height:64px;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
+.bar nav{flex-wrap:wrap}
+.bar .btn{white-space:normal;max-width:100%;justify-content:center;text-align:center}
+.languages{position:relative;max-width:100%;font-weight:550}
+.languages summary{display:flex;align-items:center;gap:10px;padding:6px 13px;min-height:44px;border:1.5px solid currentColor;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}
+.languages svg{flex:none;margin-left:auto}
+.languages .flag{flex:none;width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0003;object-fit:cover}
+.languages[open] svg{transform:rotate(180deg)}
+.languages div{position:absolute;z-index:2;right:0;top:calc(100% + 4px);min-width:100%;width:max-content;max-width:calc(100vw - 32px);max-height:60dvh;overflow:auto;border-radius:10px;background:#fff;color:#112219;box-shadow:0 6px 24px #0005}
+.languages a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;text-decoration:none}
+.languages a[aria-current],.languages a:hover{background:#e7eee9;font-weight:700}
+.languages a:focus-visible{outline:3px solid #1359ad;outline-offset:-4px}
+.languages summary:focus-visible,.suggestion :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.languages summary:hover{background:#ffffff19}
+.suggestion:not([hidden]){display:flex;justify-content:center;align-items:center;background:#fff;color:#112219;padding-inline:12px;gap:8px}
+.suggestion a,.suggestion button{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:inherit}
+.suggestion button{border:0;background:none;font-size:1.5rem;cursor:pointer}
+body{overflow-wrap:anywhere}
+.hero h1 span{max-width:100%}
+.js .kit li.on h3 button{transform:none}
+@media(max-width:14rem){.hero h1{font-size:1.75rem}}
+@media(min-width:900px){
+  .js .kit h3 button{min-height:var(--rh);height:auto}
+  .js .kit h3 small{white-space:normal}
+}
+.points li,.all dt,.facts dd span,.nb{white-space:normal}
+main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
+html:lang(vi) body{font-family:system-ui,"Segoe UI",Arial,sans-serif}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(zh) :is(h1,h2,h3,h4){word-break:keep-all;overflow-wrap:anywhere;overflow-wrap:anywhere}
+html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
+@media(max-width:58rem){.bar nav{display:none}}
+@media(max-width:34rem){
+  html{scroll-padding-top:84px}
+  .bar .box{gap:6px 8px;padding-block:6px}
+  .bar .brand{gap:6px}
+  .bar .btn{padding:4px 12px}
+  .languages summary{padding-inline:9px;gap:7px}
+  .bar .brand img{display:none}
+  .bar .btn{margin-left:auto}
+  html:is(:lang(es),:lang(tr),:lang(vi)) .bar .btn{display:none} /* too long for one line */
+  .bar .box:has(.btn) .languages{margin-left:auto}
+  .bar .box:has(.btn) .brand{margin-right:0}
+}
+@media(max-width:23rem){
+  html:lang(zh) .hero h1{font-size:2.2rem}
+  .bar .btn{display:none} /* the store buttons are right below */
+  .all dl>div{grid-template-columns:1fr;gap:0}
+  .chip ol>li{grid-template-columns:1fr}
+  .speed .bars div{flex-wrap:wrap}
+}
+@media print{.languages,.suggestion{display:none!important}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="suggestion" hidden><a></a><button type="button" aria-label="Close">×</button></div>
+<header class="bar">
+  <div class="box">
+    <a class="brand" href="../"><img src="../assets/icon/icon.svg" width="34" height="34" alt="">VoiceLab</a>
+    <nav aria-label="Main">
+      <a href="../#editor">Editor</a>
+      <a href="../#tools">Tools</a>
+      <a href="../#private">Privacy</a>
+    </nav>
+    <details class="languages">
+  <summary aria-label="Language · English"><img class="flag" src="../assets/flags/us.svg" width="24" height="18" alt="">English<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
+  <div><a href="./" lang="en" hreflang="en" aria-current="page"><img class="flag" src="../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../de/what-sound-is-this/" lang="de" hreflang="de"><img class="flag" src="../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="../es/what-sound-is-this/" lang="es" hreflang="es"><img class="flag" src="../assets/flags/es.webp" width="24" height="18" alt="">Español</a><a href="../tr/what-sound-is-this/" lang="tr" hreflang="tr"><img class="flag" src="../assets/flags/tr.svg" width="24" height="18" alt="">Türkçe</a><a href="../vi/what-sound-is-this/" lang="vi" hreflang="vi"><img class="flag" src="../assets/flags/vn.svg" width="24" height="18" alt="">Tiếng Việt</a><a href="../ko/what-sound-is-this/" lang="ko" hreflang="ko"><img class="flag" src="../assets/flags/kr.svg" width="24" height="18" alt="">한국어</a><a href="../zh/what-sound-is-this/" lang="zh" hreflang="zh"><img class="flag" src="../assets/flags/cn.svg" width="24" height="18" alt="">中文</a></div>
+</details>
+    <a class="btn" href="#get">Get the app</a>
+  </div>
+</header>
+<script>
+(() => {
+  const menu = document.querySelector('.languages')
+  const choices = [...menu.querySelectorAll('a')]
+  const hint = document.querySelector('.suggestion')
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español", "tr": "Bu sayfayı Türkçe görüntüleyin", "vi": "Xem trang này bằng tiếng Việt", "ko": "이 페이지를 한국어로 보기", "zh": "用中文查看此页面"}
+  const preferred = (navigator.languages || [navigator.language])
+    .map(code => code.toLowerCase().split(/[-_]/)[0])
+    .find(code => Object.hasOwn(messages, code))
+  const link = choices.find(a => a.lang === preferred)
+  const update = () => {
+    for (const a of choices) a.hash = location.hash
+    if (link) hint.querySelector('a').href = link.href
+  }
+  update()
+  addEventListener('hashchange', update)
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
+  hint.querySelector('button').onclick = () => { hint.hidden = true }
+  if (link && !link.hasAttribute('aria-current') &&
+      (!document.referrer || new URL(document.referrer).origin !== location.origin)) {
+    const a = hint.querySelector('a')
+    a.lang = preferred
+    a.textContent = messages[preferred]
+    hint.hidden = false
+  }
+})()
+
+</script>
+<main id="main" style="--wx:-1020px">
+  <article class="box">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">VoiceLab</a></li><li aria-current="page">Find out what sound this is</li></ol></nav>
+    <div class="part top">
+      <div class="head">
+        <h1>Find out what sound this is</h1>
+        <p class="answer">Audio tagging in VoiceLab names the sounds in a recording, such as speech, music, a dog or traffic, and shows when they happen. You download one model before the first use; after that it works offline. Free covers 4 minutes per recording and 40 minutes a month.</p>
+        <div class="stores" id="get">
+          <a href="https://apps.apple.com/app/id6761100598"><img src="../assets/badges/app-store-en.svg" width="150" height="50" alt="Download on the App Store"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="../assets/badges/google-play-en.png" width="168" height="50" alt="Get it on Google Play"></a>
+        </div>
+      </div>
+      <section class="how">
+        <h2>Name the sounds</h2>
+        <ol class="steps">
+          <li>Open <b>Audio tagging</b> on Home.</li>
+          <li>The first time, tap <b>Get</b> to download a model.</li>
+          <li>Tap <b>Record</b>, or choose audio under <b>File</b> or <b>History</b>. You can also share a file to VoiceLab from another app.</li>
+          <li>Tap <b>Find sounds</b>.</li>
+          <li>Tap a part on the timeline to see its most likely sounds. Take the list with you with <b>Copy summary</b> or <b>Export</b>.</li>
+        </ol>
+      </section>
+      <figure>
+        <div class="shot" style="--ar:720/1165"><picture><source type="image/avif" srcset="../assets/screens/tool-tagging-440.avif 440w, ../assets/screens/tool-tagging-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../assets/screens/tool-tagging-440.webp" srcset="../assets/screens/tool-tagging-440.webp 440w, ../assets/screens/tool-tagging-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="Timeline with a speech part and a music part" fetchpriority="high"></picture></div>
+        <figcaption>Speech at the start, then music.</figcaption>
+      </figure>
+    </div>
+    <div class="part more">
+      <section class="know">
+        <h2>What to expect</h2>
+        <dl>
+          <div><dt>Sounds</dt><dd>527 kinds, among them speech, music, animals, vehicles and household sounds.</dd></div>
+          <div><dt>Percent</dt><dd>How likely a sound is. Several can be likely at once, so the values do not add up to 100%.</dd></div>
+          <div><dt>Opens</dt><dd>WAV, MP3 and FLAC on Free. Pro adds M4A, OGG, other audio and the sound of videos.</dd></div>
+          <div><dt>Saves</dt><dd>A summary as TXT or JSON, or captions such as [Music] and [Dog] as a subtitle file.</dd></div>
+          <div><dt>AI chip</dt><dd>On newer Snapdragon phones, the AI chip can speed up Audio tagging: <a href="../separate-vocals-and-music-on-phone/#ai-chip">up to 6.3×</a> in its fastest AI step.</dd></div>
+        </dl>
+      </section>
+      <figure>
+        <div class="shot" style="--ar:720/1180"><picture><source type="image/avif" srcset="../assets/screens/tool-separation-440.avif 440w, ../assets/screens/tool-separation-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../assets/screens/tool-separation-440.webp" srcset="../assets/screens/tool-separation-440.webp 440w, ../assets/screens/tool-separation-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="Result with a switch for Vocals, Original and Instrumental above the waveform, and the button Save both" loading="lazy" decoding="async"></picture></div>
+        <figcaption><b>Split vocals and music</b> goes on in Source separation.</figcaption>
+      </figure>
+      <div class="rest">
+        <section>
+          <h2>In the editor</h2>
+          <p><b>Find sounds</b> marks on the timeline what is heard and when.</p>
+        </section>
+        <section class="ask">
+          <h2>Questions</h2>
+          <h3>Can it tell me the name of a song?</h3>
+          <p>No. It hears that there is music, but not which song.</p>
+          <h3>It misses a quiet sound. What can I do?</h3>
+          <p>Raise <b>Sounds per part</b> under <b>Model &amp; settings</b>. Faint sounds in the background are then listed too.</p>
+        </section>
+        <section class="all">
+          <h2>All 14 tools</h2>
+          <dl>
+            <div><dt>Speech &amp; text</dt><dd><ul><li><a href="../transcribe-audio-offline/">Transcribe</a></li><li><a href="../add-captions-to-video-offline/">Subtitles</a></li><li><a href="../translate-video-offline/">Translate</a></li><li><a href="../add-punctuation-to-text/">Punctuation</a></li><li><a href="../identify-spoken-language/">Language ID</a></li></ul></dd></div>
+            <div><dt>Voices</dt><dd><ul><li><a href="../text-to-speech-offline/">Speak</a></li><li><a href="../text-to-speech-with-two-voices/">Dialogue</a></li><li><a href="../clone-voice-on-phone/">Voice cloning</a></li><li><a href="../who-is-speaking-in-a-recording/">Who spoke when</a></li><li><a href="../isolate-one-voice/">Isolate speaker</a></li></ul></dd></div>
+            <div><dt>Audio</dt><dd><ul><li><a href="../remove-background-noise-offline/">Clean up</a></li><li><a href="../separate-vocals-and-music-on-phone/">Source separation</a></li><li aria-current="true">Audio tagging</li><li><a href="../remove-silence-from-audio/">Speech activity</a></li></ul></dd></div>
+          </dl>
+          <a class="what" href="../#tools">What each tool does</a>
+        </section>
+      </div>
+    </div>
+  </article>
+  <nav class="next" aria-labelledby="h-next">
+    <div class="box">
+      <h2 id="h-next">Read next</h2>
+      <ul>
+        <li><a href="../remove-background-noise-offline/">Remove background noise from a recording<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="../separate-vocals-and-music-on-phone/">Separate vocals and music on your phone<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </nav>
+</main>
+<footer class="foot">
+  <div class="box">
+    <nav aria-label="Guides"><b>Guides</b><a href="../add-captions-to-video-offline/">Add captions offline</a><a href="../translate-video-offline/">Translate a video</a><a href="../separate-vocals-and-music-on-phone/">Separate vocals</a><a href="../clone-voice-on-phone/">Clone a voice</a><a href="../transcribe-audio-offline/">Transcribe audio</a><a href="../text-to-speech-offline/">Text to speech</a><a href="../#tools">All guides</a></nav>
+    <span>VoiceLab by XDcobra</span>
+    <a href="../privacy-policy.html?lang=en">Privacy policy</a>
+    <a href="../terms-of-use.html?lang=en">Terms of use</a>
+    <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+  </div>
+</footer>
+</body>
+</html>

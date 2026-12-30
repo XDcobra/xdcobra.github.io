@@ -121,3 +121,4 @@ figcaption{margin-top:14px;color:var(--mute);font-size:1rem;line-height:1.45}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
 @media (max-width:33rem){.bar nav{display:none}}
 @media (max-width:18.6rem){.brand img{display:none}.btn{padding:0 12px;font-size:.8125rem}}
+@media (max-width:12rem){.bar .btn{display:none}.foot a{min-width:0;overflow-wrap:anywhere}}

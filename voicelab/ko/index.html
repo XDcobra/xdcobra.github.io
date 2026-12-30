@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ko">
+<!-- localized by i18n.py -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceLab: 오프라인 동영상 편집기와 음성 도구 14개</title>
+<meta name="description" content="휴대폰에서 동영상, 소리, 목소리를 편집하세요. 자막을 쓰고, 번역하고, 새 목소리로 읽고, 말과 음악을 나눕니다. AI는 오프라인으로 작동합니다. 음성 도구 14개 포함.">
+<meta name="theme-color" content="#0B2118">
+<link rel="canonical" href="https://xdcobra.github.io/voicelab/ko/">
+<link rel="describedby" type="text/markdown" href="https://xdcobra.github.io/voicelab/llms.txt">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xdcobra.github.io/voicelab/ko/">
+<meta property="og:title" content="VoiceLab: 동영상, 소리, 목소리를 오프라인으로 편집">
+<meta property="og:description" content="자막, 번역, 목소리를 맡는 오프라인 AI가 있는 본격 편집기. 음성 도구 14개 포함.">
+<meta property="og:image" content="https://xdcobra.github.io/voicelab/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="타임라인에 자막, 목소리, 음악이 있는 휴대폰의 VoiceLab 편집기">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/wix-madefor-display.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "VoiceLab", "url": "https://xdcobra.github.io/voicelab/ko/", "operatingSystem": "iOS, iPadOS, Android", "applicationCategory": "MultimediaApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "inLanguage": "ko"}, "installUrl": ["https://apps.apple.com/app/id6761100598", "https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"], "inLanguage": "ko"}</script>
+<script>document.documentElement.className='js'</script>
+<style>
+@font-face{font-family:"Wix Madefor Display";src:url(../assets/fonts/wix-madefor-display.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --bg:#0B2118;--deep:#081A12;--panel:#122C20;--line:#2A4C3B;
+  --ink:#ECF6EF;--mute:#A9C6B6;
+  --green:#3BD879;--violet:#A98DF8;--blue:#4FC4EA;
+  --cap:#5B3A86;--cap2:#7B4DB5;--voice:#1F6B39;--snd:#14425A;--music:#7F500D;--pic:#24443A;
+  --ease:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);
+  --pad:clamp(20px,5vw,72px);--wide:1240px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);scroll-padding-top:84px;-webkit-text-size-adjust:100%;scrollbar-color:#3d6b54 var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 1.0625rem/1.55 "Wix Madefor Display",system-ui,sans-serif;overflow-x:clip;position:relative;-webkit-font-smoothing:antialiased}
+::selection{background:var(--green);color:#06150d}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.1vw,4.75rem)}
+h2{font-size:clamp(2rem,3.7vw,3.35rem)}
+h3{font-size:1.375rem;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:#6fa287}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit;background:none}
+.box{max-width:calc(var(--wide) + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.lead{color:#CFE3D7;font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.5;max-width:58ch}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--green);color:#06150d;padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+section{position:relative}
+
+/* the wave: drawn on canvas tiles behind everything */
+#wave{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#wave canvas{position:absolute;left:0;display:block}
+header,main,footer{position:relative;z-index:1}
+
+/* bar on top */
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
+.moved .bar{border-color:var(--line)}
+.bar .box{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);height:64px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.1875rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px}
+.bar nav{display:flex;gap:clamp(4px,1.6vw,20px)}
+.bar nav a{display:flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;color:#CFE3D7;font-weight:550}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--green);color:#06150d;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s}
+.btn:active,.stores a:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.bar nav a:hover{color:#fff;text-decoration:underline}.btn:hover{background:#5BE792}.stores a:hover{transform:translateY(-2px)}}
+
+.stores{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.stores a{display:block;border-radius:9px;transition:transform .16s var(--ease)}
+.stores img{height:50px;width:auto}
+
+/* the phone: a plain outline around the real screen */
+.phone{--u:calc(var(--pw)/720);width:var(--pw);position:relative;background:#050B08;border-radius:calc(var(--u)*62);padding:0;box-shadow:0 0 0 calc(var(--u)*16) #050B08,0 0 0 calc(var(--u)*16 + 1.5px) #3E6A55,0 40px 70px -20px rgba(0,0,0,.65)}
+.phone img{width:100%;border-radius:calc(var(--u)*46)}
+
+/* hero */
+.hero{padding:clamp(20px,4.6vh,48px) 0 40px;overflow-x:clip}
+.hero .box{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(36px,5vw,80px);align-items:start}
+.stage{--pw:clamp(236px,min(27vw,calc((100svh - 252px)/2.05)),410px);position:relative;margin-right:clamp(0px,9vw,150px);margin-top:14px}
+.hero .say{display:grid;gap:clamp(16px,2.6vh,26px);padding-top:clamp(4px,3vh,36px);max-width:690px}
+.hero h1 span{display:block;color:var(--green)}
+.points{display:grid;grid-template-columns:repeat(2,max-content);gap:12px clamp(16px,3vw,40px);list-style:none;margin:0 0 8px;padding:0;font-size:1.0625rem;font-weight:600;color:var(--ink)}
+.points li{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.points svg{width:23px;height:23px;flex:none;color:var(--green)}
+@media (max-width:480px){.points{font-size:.9375rem;gap:11px 14px}.points li{gap:8px}.points svg{width:20px;height:20px}}
+@media (max-width:350px){.points{grid-template-columns:max-content}}
+.hero .fine{color:var(--mute);font-size:.9375rem}
+.out{--u:calc(var(--pw)/720);position:absolute;left:calc(100% - 24px);top:0;height:100%;width:1500px;z-index:-1;clip-path:inset(-20px -100vw -20px 0)}
+.out>div{position:absolute;left:0;top:calc(var(--u)*var(--y));height:calc(var(--u)*var(--h));display:flex;gap:3px;white-space:nowrap}
+.out span{display:flex;align-items:center;height:100%;padding:0 calc(var(--u)*16);border-radius:calc(var(--u)*11);font-size:calc(var(--u)*24);font-weight:600;flex:none;overflow:hidden}
+.out span:first-child{padding-left:42px}
+.out .c span{background:var(--cap)} .out .v span{background:var(--voice)}
+.out .s span{background:var(--snd);width:1500px} .out .m span{background:var(--music);width:1500px}
+.out .p span{padding:0;width:1500px;background:url(../assets/screens/film.webp) 0 0/auto 100%;background:image-set(url(../assets/screens/film.avif) type("image/avif"),url(../assets/screens/film.webp) type("image/webp")) 0 0/auto 100%}
+.beat{display:block;width:100%;height:58%;background:currentColor;opacity:.75;-webkit-mask:var(--beat) 0 50%/auto 100% repeat-x;mask:var(--beat) 0 50%/auto 100% repeat-x;--beat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30' viewBox='0 0 120 30'%3E%3Cpath d='M2 11v8M7 6v18M12 9v12M17 13v4M22 3v24M27 8v14M32 5v20M37 12v6M42 14v2M47 9v12M52 2v26M57 7v16M62 11v8M67 13v4M72 6v18M77 4v22M82 10v10M87 14v2M92 8v14M97 3v24M102 9v12M107 12v6M112 7v16M117 13v4' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* editor */
+.editor{padding:clamp(48px,7vh,72px) 0 0}
+.head{display:grid;gap:18px;max-width:940px}
+.hang{display:grid;grid-template-columns:1.12fr 1fr 1.05fr .92fr;gap:clamp(20px,2.6vw,38px);margin-top:clamp(32px,5vh,56px);align-items:start}
+.hang li:nth-child(1){margin-top:56px}.hang li:nth-child(2){margin-top:0}.hang li:nth-child(3){margin-top:78px}.hang li:nth-child(4){margin-top:22px}
+.shot{border-radius:20px;overflow:hidden;background:#0A0A0A;border:1.5px solid #3E6A55;box-shadow:0 30px 50px -24px rgba(0,0,0,.7);aspect-ratio:var(--ar)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% var(--at,0)}
+.hang h3{margin:22px 0 8px}
+.hang p{color:#CFE3D7}
+
+/* everything the editor does, on a timeline */
+.line{margin-top:clamp(40px,6vh,60px);background:var(--deep);border-block:1px solid var(--line);position:relative;overflow:hidden}
+.line .box{position:relative;padding-block:clamp(36px,5vh,52px)}
+.ruler{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;color:var(--mute)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,5vw,72px);margin-top:32px}
+.parts h4{margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;font-size:1.1875rem;font-weight:700;letter-spacing:-.01em}
+.parts h4 svg{flex:none;width:24px;height:24px;color:var(--c)}
+.parts li{position:relative;padding:4px 0 4px 35px;color:#CFE3D7;text-wrap:balance}
+.parts li .star{position:absolute;left:5px;top:.72em;width:14px;height:14px;color:var(--c)}
+.line h3{font-size:clamp(1.5rem,2.3vw,2rem);color:var(--ink)}
+.star{width:15px;height:15px;flex:none}
+.pro{font-size:.8125rem;font-weight:700;border:1.5px solid currentColor;border-radius:6px;padding:0 6px;line-height:1.45;margin-left:4px;white-space:nowrap}
+
+/* 14 tools: a row to swipe; with a script and room, a list beside its screen */
+.tools{padding:clamp(56px,9vh,96px) 0 0}
+.kit{margin-top:28px}
+.kit ol{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 22px;scroll-padding-inline:var(--pad);scrollbar-width:thin;overscroll-behavior-x:contain}
+.kit li{flex:0 0 min(76vw,310px);scroll-snap-align:start;display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:22px;background:var(--panel);overflow:hidden}
+.kit li h3{display:flex;align-items:center;gap:11px;padding:16px 18px 6px;font-size:1.1875rem}
+.kit svg.i{width:24px;height:24px;flex:none;color:var(--g)}
+.kit .more{display:flex;flex-direction:column;flex:1}
+.kit .say{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:0 18px 8px}
+.kit .say a{display:inline-flex;align-items:center;min-height:44px}
+.kit .more p{color:#CFE3D7;font-size:1rem;line-height:1.45;flex:1}
+.kit .more .shot{border:0;border-top:1.5px solid var(--line);border-radius:0;box-shadow:none;aspect-ratio:720/860}
+.fan,.kit h3 small{display:none}
+.g1{--g:var(--green)}.g2{--g:var(--violet)}.g3{--g:var(--blue)}
+
+/* in and out, private, free and pro, end */
+.facts{padding:clamp(104px,17vh,168px) 0 0}
+.facts .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,6vw,96px);align-items:start}
+.facts .stay{display:grid;gap:18px}
+.facts .stay p{color:#CFE3D7;max-width:54ch}
+.facts dl{display:grid}
+.facts dl>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;padding:15px 0;border-top:1px solid var(--line)}
+.facts dl>div:last-child{border-bottom:1px solid var(--line)}
+.facts dt{font-weight:700}
+.facts dd{color:#CFE3D7}
+.facts dd span,.nb{white-space:nowrap}
+/* AI chip: bars to scale, --v is the share of the longest one */
+.speed{padding:clamp(60px,10vh,112px) 0 0;scroll-margin-top:-20px}
+.speed .bars{--n:8.6rem;display:grid;gap:18px;margin:clamp(28px,4.5vh,44px) 0 24px}
+.speed .bars li{display:grid;grid-template-columns:min(17rem,30%) minmax(0,1fr);gap:4px 28px;align-items:center;font-size:1.1875rem;font-weight:600;line-height:1.35;text-wrap:balance}
+.speed .bars div{display:flex;align-items:center;gap:16px;min-height:3.25rem}
+.speed .bars i{flex:none;width:max(3px,calc((100% - var(--n))*var(--v)));height:2.5rem;border-radius:min(9px,calc(var(--v)*200px));background:var(--green)}
+.speed .bars b{font-size:3.25rem;font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
+.speed .bars .cpu{color:var(--mute)}
+.speed .bars .cpu i{background:var(--mute)}
+.speed .bars .cpu b{color:var(--mute);font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+.speed .fine{color:var(--mute);font-size:.9375rem;max-width:74ch}
+.plans{padding:clamp(60px,10vh,112px) 0 0}
+.plans table{width:100%;border-collapse:collapse;margin-top:28px;background:var(--deep)}
+.plans th,.plans td{text-align:left;padding:13px 18px;border-top:1px solid var(--line);vertical-align:top}
+.plans tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+.plans thead th{font-size:1.25rem;border-top:0;background:var(--bg)}
+.plans thead th:last-child{color:var(--green)}
+.plans tbody th{font-weight:550;color:var(--mute);width:27%}
+.plans td{width:36.5%;font-variant-numeric:tabular-nums}
+.get{padding:clamp(72px,12vh,130px) 0 clamp(56px,9vh,96px);text-align:center}
+.get .box{display:grid;justify-items:center;gap:22px}
+.get img.icon{width:112px;height:112px}
+.get .stores{justify-content:center}
+.foot{border-top:1px solid var(--line);background:var(--deep)}
+.foot .box{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding-block:14px;font-size:1rem;color:var(--mute)}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+.foot span{margin-right:auto}
+.foot nav{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:0 26px;align-items:center}
+.foot nav b{font-weight:450}
+
+@media (min-width:900px){
+  .js .kit{--rh:clamp(33px,4.6vh,43px);--fan:clamp(84px,calc(84px + (100vw - 1024px)*.33),190px);--list:clamp(256px,22vw,280px);--gap:clamp(28px,5vw,84px)}
+  .js .kit .box{position:relative;height:calc(var(--rh)*14.8)}
+  .js .kit ol{display:block;overflow:visible;padding:0 0 0 var(--fan);width:calc(var(--fan) + var(--list));position:relative}
+  .js .kit li{display:block;border:0;border-radius:0;background:none;overflow:visible}
+  .js .kit li.gap{margin-top:calc(var(--rh)*.4)}
+  .js .kit li h3{padding:0;font-size:1.0625rem;letter-spacing:-.005em}
+  .js .kit h3 button{display:flex;align-items:center;gap:12px;width:100%;height:var(--rh);padding:0 14px 0 10px;border:0;border-radius:10px;background:none;text-align:left;font-weight:550;cursor:pointer;transition:background-color .16s,color .16s;color:#D5E7DC}
+  .js .kit [aria-pressed=true] h3 button,.js .kit li.on h3 button{background:var(--panel);color:#fff;font-weight:700}
+  .js .kit .more{position:absolute;left:calc(var(--fan) + var(--list) + var(--gap));top:0;width:calc(min(100vw,var(--wide) + 2*var(--pad)) - 2*var(--pad) - var(--fan) - var(--list) - var(--gap));height:calc(var(--rh)*14.8);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:center;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .24s var(--ease),visibility 0s .2s}
+  .js .kit li.on .more{visibility:visible;opacity:1;transform:none;transition:opacity .22s var(--ease),transform .26s var(--ease),visibility 0s}
+  .js .kit.key .more{transition:none!important}
+  .js .kit .more .shot{height:100%;width:auto;aspect-ratio:720/1304;border:1.5px solid #3E6A55;border-radius:22px;order:-1;box-shadow:0 30px 50px -24px rgba(0,0,0,.7)}
+  .js .kit .say{display:block;padding:0}
+  .js .kit .say a{margin-top:6px}
+  .js .kit .more p{font-size:clamp(1.125rem,1.7vw,1.5rem);line-height:1.4;color:var(--ink);max-width:19em}
+  .js .kit .fan{display:block;position:absolute;left:var(--pad);top:0;width:calc(var(--fan) - 6px);height:100%}
+    .js .kit h3 small{display:block;margin-left:auto;white-space:nowrap;font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--g)}
+  .fan svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .fan path{fill:none;stroke:var(--g);stroke-width:1.6;opacity:.42;vector-effect:non-scaling-stroke;transition:opacity .2s}
+  .fan path.on{opacity:1;stroke-width:4}
+}
+@media (min-width:900px) and (pointer:coarse){.js .kit{--rh:44px}}
+html:not(.js) .kit .box{max-width:none;padding:0}
+html:not(.js) .hero{background:url(../assets/wave-still.svg) 0 calc(100% - 20px)/100% auto no-repeat}
+@media (min-width:1384px){html:not(.js) .kit ol{padding-inline:calc((100vw - 1240px)/2);scroll-padding-inline:calc((100vw - 1240px)/2)}}
+@media (hover:hover) and (pointer:fine){.js .kit h3 button:hover{background:rgba(59,216,121,.09)}}
+@media (max-width:1100px) and (min-width:900px){.js .kit .more p{font-size:1.0625rem}}
+@media (max-width:899px){
+  .bar nav a:nth-child(3){display:none}
+  .stage{--pw:min(33vw,280px);margin-right:0}
+  .hang{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding:4px var(--pad) 18px;scroll-padding-inline:var(--pad);gap:18px;scrollbar-width:thin}
+  .hang li{flex:0 0 min(74vw,300px);scroll-snap-align:start;margin-top:0!important}
+  .hang .shot{aspect-ratio:720/900}
+  .kit .box{padding:0}
+  .facts{padding-top:112px}
+  .parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts .box{gap:30px}
+  .facts .box{grid-template-columns:1fr}
+}
+@media (max-width:639px){
+  .hero .box{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .stage{--pw:min(64vw,300px);justify-self:center}
+}
+@media (max-width:560px){
+  .speed .bars{--n:5.6rem;gap:14px}
+  .speed .bars li{grid-template-columns:minmax(0,1fr);font-size:1.0625rem}
+  .speed .bars div{gap:12px;min-height:0}
+  .speed .bars i{height:2rem}
+  .speed .bars b{font-size:2.25rem}
+  .speed .bars .cpu b{font-size:1.25rem}
+  .parts{gap:30px 22px;margin-top:22px;font-size:.9375rem;line-height:1.4}
+  .parts h4{margin-bottom:8px;padding-bottom:10px;gap:9px;font-size:1.0625rem}
+  .parts h4 svg{width:21px;height:21px}
+  .parts li{padding:5px 0 5px 22px}
+  .parts li .star{left:3px;top:.62em;width:13px;height:13px}
+  .bar nav{display:none}
+  .stores img{height:46px}
+  .foot nav{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:0 28px;padding-bottom:6px}
+  .foot nav b{grid-column:1/-1;padding-top:8px}
+  .facts dl>div{grid-template-columns:100px minmax(0,1fr);gap:12px}
+  .plans th,.plans td{padding:11px 8px}
+  .plans tbody th{width:28%}
+  .plans thead th:first-child,.plans tbody th{padding-left:0}
+}
+@media (max-width:359px){.foot nav{gap:0 12px;font-size:.9375rem}}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .speed .bars i{clip-path:inset(0 0 0 0 round 9px);transition:clip-path .9s var(--ease)}
+  .speed .bars.wait i{clip-path:inset(0 100% 0 0 round 9px)}
+  .js .out>div{animation:out .9s var(--ease) backwards;animation-delay:calc(.45s + var(--n)*70ms)}
+  @keyframes out{from{transform:translateX(-420px)}}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+
+@media (min-width:900px){.js #tools{scroll-margin-top:-60px}}
+/* only for a larger default font: at 16px each of these is off or changes nothing */
+@media (min-width:900px){.js .kit li h3{font-size:min(1.0625rem,20px)}.js .kit h3 small{font-size:min(.875rem,14px)}}
+@media (min-width:900px) and (max-width:48rem){.js .kit .more p{font-size:min(.9375rem,19px);hyphens:auto;-webkit-hyphens:auto}}
+@media (max-width:26rem){.bar nav{display:none}}
+@media (max-width:21.5rem),(min-width:400px) and (max-width:22.9rem){.points{grid-template-columns:max-content}}
+@media (max-width:19.9rem){.plans table{font-size:1rem}.plans th,.plans td{padding-inline:5px}}
+@media (max-width:18.6rem){.brand img{display:none}.btn{padding:0 12px;font-size:.8125rem}}
+@media (max-width:15.9rem){.plans table{font-size:.8125rem}}
+@media (max-width:12rem){.bar .btn{display:none}.foot a{min-width:0;overflow-wrap:anywhere}.points{grid-template-columns:minmax(0,1fr);width:auto}.hero *,.facts *{min-width:0}.facts dl>div,.facts .box{grid-template-columns:minmax(0,1fr)}.facts *,.plans *{overflow-wrap:anywhere}}
+/* Language menu and one-view suggestion */
+.bar .box{height:auto;min-height:64px;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
+.bar nav{flex-wrap:wrap}
+.bar .btn{white-space:normal;max-width:100%;justify-content:center;text-align:center}
+.languages{position:relative;max-width:100%;font-weight:550}
+.languages summary{display:flex;align-items:center;gap:10px;padding:6px 13px;min-height:44px;border:1.5px solid currentColor;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}
+.languages svg{flex:none;margin-left:auto}
+.languages .flag{flex:none;width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0003;object-fit:cover}
+.languages[open] svg{transform:rotate(180deg)}
+.languages div{position:absolute;z-index:2;right:0;top:calc(100% + 4px);min-width:100%;width:max-content;max-width:calc(100vw - 32px);max-height:60dvh;overflow:auto;border-radius:10px;background:#fff;color:#112219;box-shadow:0 6px 24px #0005}
+.languages a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;text-decoration:none}
+.languages a[aria-current],.languages a:hover{background:#e7eee9;font-weight:700}
+.languages a:focus-visible{outline:3px solid #1359ad;outline-offset:-4px}
+.languages summary:focus-visible,.suggestion :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.languages summary:hover{background:#ffffff19}
+.suggestion:not([hidden]){display:flex;justify-content:center;align-items:center;background:#fff;color:#112219;padding-inline:12px;gap:8px}
+.suggestion a,.suggestion button{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:inherit}
+.suggestion button{border:0;background:none;font-size:1.5rem;cursor:pointer}
+body{overflow-wrap:anywhere}
+.hero h1 span{max-width:100%}
+.js .kit li.on h3 button{transform:none}
+@media(max-width:14rem){.hero h1{font-size:1.75rem}}
+@media(min-width:900px){
+  .js .kit h3 button{min-height:var(--rh);height:auto}
+  .js .kit h3 small{white-space:normal}
+}
+.points li,.all dt,.facts dd span,.nb{white-space:normal}
+main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
+html:lang(vi) body{font-family:system-ui,"Segoe UI",Arial,sans-serif}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(zh) :is(h1,h2,h3,h4){word-break:keep-all;overflow-wrap:anywhere;overflow-wrap:anywhere}
+html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
+@media(max-width:58rem){.bar nav{display:none}}
+@media(max-width:34rem){
+  html{scroll-padding-top:84px}
+  .bar .box{gap:6px 8px;padding-block:6px}
+  .bar .brand{gap:6px}
+  .bar .btn{padding:4px 12px}
+  .languages summary{padding-inline:9px;gap:7px}
+  .bar .brand img{display:none}
+  .bar .btn{margin-left:auto}
+  html:is(:lang(es),:lang(tr),:lang(vi)) .bar .btn{display:none} /* too long for one line */
+  .bar .box:has(.btn) .languages{margin-left:auto}
+  .bar .box:has(.btn) .brand{margin-right:0}
+}
+@media(max-width:23rem){
+  html:lang(zh) .hero h1{font-size:2.2rem}
+  .bar .btn{display:none} /* the store buttons are right below */
+  .all dl>div{grid-template-columns:1fr;gap:0}
+  .chip ol>li{grid-template-columns:1fr}
+  .speed .bars div{flex-wrap:wrap}
+}
+@media print{.languages,.suggestion{display:none!important}}
+
+</style>
+<link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/">
+<link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/">
+<link rel="alternate" hreflang="es" href="https://xdcobra.github.io/voicelab/es/">
+<link rel="alternate" hreflang="tr" href="https://xdcobra.github.io/voicelab/tr/">
+<link rel="alternate" hreflang="vi" href="https://xdcobra.github.io/voicelab/vi/">
+<link rel="alternate" hreflang="ko" href="https://xdcobra.github.io/voicelab/ko/">
+<link rel="alternate" hreflang="zh" href="https://xdcobra.github.io/voicelab/zh/">
+<link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/voicelab/">
+<meta property="og:locale" content="ko_KR">
+</head>
+<body>
+<div id="wave" aria-hidden="true"></div>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="suggestion" hidden><a></a><button type="button" aria-label="닫기">×</button></div>
+<header class="bar">
+  <div class="box">
+    <a class="brand" href="./"><img src="../assets/icon/icon.svg" width="34" height="34" alt="">VoiceLab</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#editor">편집기</a>
+      <a href="#tools">도구</a>
+      <a href="#private">개인정보</a>
+    </nav>
+    <details class="languages">
+  <summary aria-label="언어 · 한국어"><img class="flag" src="../assets/flags/kr.svg" width="24" height="18" alt="">한국어<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
+  <div><a href="../" lang="en" hreflang="en"><img class="flag" src="../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../de/" lang="de" hreflang="de"><img class="flag" src="../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="../es/" lang="es" hreflang="es"><img class="flag" src="../assets/flags/es.webp" width="24" height="18" alt="">Español</a><a href="../tr/" lang="tr" hreflang="tr"><img class="flag" src="../assets/flags/tr.svg" width="24" height="18" alt="">Türkçe</a><a href="../vi/" lang="vi" hreflang="vi"><img class="flag" src="../assets/flags/vn.svg" width="24" height="18" alt="">Tiếng Việt</a><a href="./" lang="ko" hreflang="ko" aria-current="page"><img class="flag" src="../assets/flags/kr.svg" width="24" height="18" alt="">한국어</a><a href="../zh/" lang="zh" hreflang="zh"><img class="flag" src="../assets/flags/cn.svg" width="24" height="18" alt="">中文</a></div>
+</details>
+    <a class="btn" href="#get">앱 받기</a>
+  </div>
+</header>
+<script>
+(() => {
+  const menu = document.querySelector('.languages')
+  const choices = [...menu.querySelectorAll('a')]
+  const hint = document.querySelector('.suggestion')
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español", "tr": "Bu sayfayı Türkçe görüntüleyin", "vi": "Xem trang này bằng tiếng Việt", "ko": "이 페이지를 한국어로 보기", "zh": "用中文查看此页面"}
+  const preferred = (navigator.languages || [navigator.language])
+    .map(code => code.toLowerCase().split(/[-_]/)[0])
+    .find(code => Object.hasOwn(messages, code))
+  const link = choices.find(a => a.lang === preferred)
+  const update = () => {
+    for (const a of choices) a.hash = location.hash
+    if (link) hint.querySelector('a').href = link.href
+  }
+  update()
+  addEventListener('hashchange', update)
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
+  hint.querySelector('button').onclick = () => { hint.hidden = true }
+  if (link && !link.hasAttribute('aria-current') &&
+      (!document.referrer || new URL(document.referrer).origin !== location.origin)) {
+    const a = hint.querySelector('a')
+    a.lang = preferred
+    a.textContent = messages[preferred]
+    hint.hidden = false
+  }
+})()
+
+</script>
+<main id="main">
+  <section class="hero" data-wave="-8 104 60 .7; 14 92 76 .85; 40 84 60 .8" data-wave-mid="-14 96 60 .8; 26 84 46 .8" data-wave-small="-14 49 70 .8">
+    <div class="box">
+      <div class="say">
+        <h1>동영상, 소리, 목소리 편집을 <span>오프라인으로.</span></h1>
+        <p class="lead">AI 자막, 번역, 새 목소리를 휴대폰에서 바로 만드세요.</p>
+        <ul class="points"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>비행기 모드에서도 작동</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></svg>업로드 없음</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>31개 언어로 말하기</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>무료로 시작</li></ul>
+        <div class="stores">
+          <a href="https://apps.apple.com/app/id6761100598"><img src="../assets/badges/app-store-ko.svg" width="129.70071" height="40" alt="App Store에서 다운로드"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="../assets/badges/google-play-ko.png" width="646" height="250" alt="Google Play에서 받기"></a>
+        </div>
+      </div>
+      <div class="stage" data-wave="e-6 62 34 .75; e40 62 20 0; 124 70 40 0" data-wave-mid="e-6 64 34 .8; e50 66 20 0; 130 74 40 0" data-wave-small="e-6 63 50 .8; e50 66 60 .3; 130 74 70 0">
+        <div class="phone"><picture><source type="image/avif" srcset="../assets/screens/editor-440.avif 440w, ../assets/screens/editor-720.avif 720w" sizes="(min-width:900px) 380px, 64vw"><img src="../assets/screens/editor-440.webp" srcset="../assets/screens/editor-440.webp 440w, ../assets/screens/editor-720.webp 720w" sizes="(min-width:900px) 380px, 64vw" width="720" height="1456" alt="등대 영상을 연 편집기. 타임라인에 영어와 스페인어 자막, 화자, 스페인어 내레이션, 음악이 있는 화면" fetchpriority="high"></picture></div>
+        <div class="out" aria-hidden="true">
+          <div class="c" style="--y:650;--h:56;--n:0"><span>Especially then.</span><span>Night is falling over the bay.</span><span>And the light?</span><span>The light stays on until morning.</span><span>Who looks after it?</span><span>My grandfather did, for 40 years.</span><span>Every evening he climbed 112 steps.</span><span>Even when it stormed?</span></div>
+          <div class="c" style="--y:717;--h:56;--n:1"><span>Siempre.</span><span>Cae la noche.</span><span>La luz sigue encendida.</span><span>¿Quién la cuida?</span><span>Mi abuelo, cuarenta años.</span><span>Cada noche subía ciento doce escalones.</span><span>Siempre.</span></div>
+          <div class="p" style="--y:786;--h:92;--n:2"><span></span></div>
+          <div class="s" style="--y:890;--h:48;--n:3"><span style="color:#64D2FF"><i class="beat"></i></span></div>
+          <div class="v" style="--y:1006;--h:63;--n:4"><span>Siempre.</span><span style="margin-left:60px">Cae la noche.</span><span style="margin-left:34px">La luz sigue encendida.</span><span style="margin-left:70px">¿Quién la cuida?</span><span style="margin-left:26px">Mi abuelo, cuarenta años.</span></div>
+          <div class="m" style="--y:1152;--h:63;--n:5"><span style="color:#F7C98B"><i class="beat"></i></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="editor" id="editor" aria-labelledby="h-editor">
+    <div class="box">
+      <div class="head" data-wave="124 0 80 0; 100 34 90 .75" data-wave-small="130 60 70 0">
+        <h2 id="h-editor">타임라인에서 일하는 AI</h2>
+        <p class="lead">자르고 섞는 일은 직접 하고, 자막과 목소리, 소리는 AI에 맡기세요.</p>
+      </div>
+      <ul class="hang" data-wave="74 16 80 .75; 44 40 120 .7; 14 30 100 .75; -12 44 90 .7; -30 60 60 0" data-wave-small="104 20 70 .7; 50 40 80 .6; -10 34 80 .6; -50 60 60 0">
+        <li><div class="shot" style="--ar:720/1130;--at:0"><picture><source type="image/avif" srcset="../assets/screens/captions-440.avif 440w, ../assets/screens/captions-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="../assets/screens/captions-440.webp" srcset="../assets/screens/captions-440.webp 440w, ../assets/screens/captions-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="동영상에 두 언어가 표시된 편집기의 자막 스타일 화면" loading="lazy" decoding="async"></picture></div>
+          <h3>소리로 만드는 자막</h3><p>두 언어를 원하는 스타일로 넣습니다.</p></li>
+        <li><div class="shot" style="--ar:720/1010;--at:0"><picture><source type="image/avif" srcset="../assets/screens/clone-voice-440.avif 440w, ../assets/screens/clone-voice-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="../assets/screens/clone-voice-440.webp" srcset="../assets/screens/clone-voice-440.webp 440w, ../assets/screens/clone-voice-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="클립에서 Emma의 목소리를 복제하는 내레이션 화면" loading="lazy" decoding="async"></picture></div>
+          <h3>어떤 대사든 새 목소리로</h3><p>목소리를 고르거나 클립에서 복제하세요.</p></li>
+        <li><div class="shot" style="--ar:720/960;--at:0"><picture><source type="image/avif" srcset="../assets/screens/split-440.avif 440w, ../assets/screens/split-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="../assets/screens/split-440.webp" srcset="../assets/screens/split-440.webp 440w, ../assets/screens/split-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="한 클립에서 나눈 목소리 트랙과 음악 트랙이 있는 타임라인" loading="lazy" decoding="async"></picture></div>
+          <h3>말과 음악을 따로따로</h3><p>말은 남기고 노래만 바꾸세요.</p></li>
+        <li><div class="shot" style="--ar:720/1210;--at:100%"><picture><source type="image/avif" srcset="../assets/screens/export-440.avif 440w, ../assets/screens/export-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="../assets/screens/export-440.webp" srcset="../assets/screens/export-440.webp 440w, ../assets/screens/export-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="화질, 파일 형식, 언어별 자막을 고르는 내보내기 화면" loading="lazy" decoding="async"></picture></div>
+          <h3>필요한 것만 내보내기</h3><p>동영상, 소리만, 텍스트만 중에서 고르세요.</p></li>
+      </ul>
+    </div>
+    <div class="line" data-wave="-34 50 40 0">
+      <div class="box">
+        <div class="ruler"><h3>편집기로 할 수 있는 일</h3><b><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg> AI가 하는 일</b></div>
+        <div class="parts">
+          <div style="--c:#B99BFF"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM7 13h4M13 13h4"/></svg>자막</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>자동 자막</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>대본으로 자막 만들기</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>번역</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>구두점 고치기</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>언어 감지</li><li>두 언어 동시 표시</li></ul></div>
+          <div style="--c:#64D2FF"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM16 6.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5M13.5 15c3 0 5 1.5 6 4"/></svg>화자</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>화자 찾기</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>한 목소리만 추출</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>음성 교체</li><li>동영상에 이름 표시</li><li>화자별 화면 맞추기</li></ul></div>
+          <div style="--c:#3BD879"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>음성</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>텍스트로 내레이션 만들기</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>복제된 음성</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>대화 내레이션</li><li>직접 녹음</li><li>줄을 시간에 맞추기</li></ul></div>
+          <div style="--c:#F2B45C"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-2.5-2.5M19 16a2.5 2.5 0 1 1-2.5-2.5"/></svg>소리</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>음성 정리</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>음성과 음악 분리</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>쉼 제거</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>소리 찾기</li><li>페이드와 볼륨 지점</li><li>누군가 말할 때 작게</li></ul></div>
+          <div style="--c:#8FD3B4"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/></svg>화면</h4><ul><li>분할, 길이 자르기, 화면 자르기</li><li>레이어, 화면 속 화면, 격자</li><li>0.25배속~4배속</li><li>9:16, 1:1, 4:5, 16:9</li><li>배경 흐리게</li><li>동영상에 텍스트 넣기</li></ul></div>
+          <div style="--c:#7FB6DC"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/></svg>내보내기</h4><ul><li>MP4와 MOV</li><li>소리만 또는 텍스트만</li><li>SRT, VTT, ASS, TXT</li><li>MKV와 WebM <span class="pro">Pro</span></li><li>최대 4K, HDR <span class="pro">Pro</span></li><li>켜고 끄는 자막 <span class="pro">Pro</span></li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools" id="tools" aria-labelledby="h-tools">
+    <div class="box">
+      <div class="head" data-wave="-34 0 40 0" data-wave-small="-50 -40 40 0; -12 -26 34 .8; 50 -24 34 .8; 112 -28 40 .8">
+        <h2 id="h-tools">하나만 필요할 때, 도구 14개</h2>
+        <p class="lead">프로젝트를 만들 필요가 없습니다.</p>
+      </div>
+    </div>
+    <div class="kit" id="kit">
+      <div class="box">
+        <div class="fan" aria-hidden="true" data-wave="-20 50 90 .0; -6 50 60 .9; e-3 50 4 .9" data-wave-small="-"><svg viewBox="0 0 182 14.8" preserveAspectRatio="none"><path class="g1" d="M-6 7.4C60 7.4 80 0.50 182 0.50"/><path class="g1" d="M-6 7.4C60 7.4 80 1.50 182 1.50"/><path class="g1" d="M-6 7.4C60 7.4 80 2.50 182 2.50"/><path class="g1" d="M-6 7.4C60 7.4 80 3.50 182 3.50"/><path class="g1" d="M-6 7.4C60 7.4 80 4.50 182 4.50"/><path class="g2" d="M-6 7.4C60 7.4 80 5.90 182 5.90"/><path class="g2" d="M-6 7.4C60 7.4 80 6.90 182 6.90"/><path class="g2" d="M-6 7.4C60 7.4 80 7.90 182 7.90"/><path class="g2" d="M-6 7.4C60 7.4 80 8.90 182 8.90"/><path class="g2" d="M-6 7.4C60 7.4 80 9.90 182 9.90"/><path class="g3" d="M-6 7.4C60 7.4 80 11.30 182 11.30"/><path class="g3" d="M-6 7.4C60 7.4 80 12.30 182 12.30"/><path class="g3" d="M-6 7.4C60 7.4 80 13.30 182 13.30"/><path class="g3" d="M-6 7.4C60 7.4 80 14.30 182 14.30"/></svg></div>
+      <ol aria-label="도구 14개">
+        <li class="g1">
+          <h3 id="t-transcribe"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>전사</span><small>음성 및 텍스트</small></h3>
+          <div class="more">
+            <div class="say"><p>말을 텍스트로 바꿉니다. 실시간으로도, 파일로도 됩니다.</p><a id="g-transcribe" href="transcribe-audio-offline/" aria-labelledby="g-transcribe t-transcribe">단계별로 보기</a></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-transcribe-440.avif 440w, ../assets/screens/tool-transcribe-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-transcribe-440.webp" srcset="../assets/screens/tool-transcribe-440.webp 440w, ../assets/screens/tool-transcribe-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="파형, 재생 버튼, 시간이 표시된 줄이 있는 회의 전사본" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g1">
+          <h3 id="t-subtitles"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM7 13h4M13 13h4M7 16h7"/></svg><span>자막</span></h3>
+          <div class="more">
+            <div class="say"><p>가지고 있는 텍스트를 녹음에 맞춰 시간이 있는 자막으로 만듭니다.</p><a id="g-subtitles" href="add-captions-to-video-offline/" aria-labelledby="g-subtitles t-subtitles">단계별로 보기</a></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-subtitles-440.avif 440w, ../assets/screens/tool-subtitles-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-subtitles-440.webp" srcset="../assets/screens/tool-subtitles-440.webp 440w, ../assets/screens/tool-subtitles-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="시작 시간과 편집용 연필이 표시된 자막 열한 개" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g1">
+          <h3 id="t-translate"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M8 4v2M6 6c0 4 3 7 6 8M10 6c-1 3-3 6-6 8M13 20l4-9 4 9M14.5 17h5"/></svg><span>번역</span></h3>
+          <div class="more">
+            <div class="say"><p>외국어 음성 메시지를 다른 언어로 옮겨 적습니다.</p><a id="g-translate" href="translate-video-offline/" aria-labelledby="g-translate t-translate">단계별로 보기</a></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-translate-440.avif 440w, ../assets/screens/tool-translate-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-translate-440.webp" srcset="../assets/screens/tool-translate-440.webp 440w, ../assets/screens/tool-translate-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="독일어 음성 메시지와 영어 번역" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g1">
+          <h3 id="t-punctuation"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v9M8 18v1M15 8a2 2 0 1 1 1 4l-1 3"/></svg><span>구두점</span></h3>
+          <div class="more">
+            <div class="say"><p>쉼표, 마침표, 대문자를 넣어 줍니다.</p><a id="g-punctuation" href="add-punctuation-to-text/" aria-labelledby="g-punctuation t-punctuation">단계별로 보기</a></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-punctuation-440.avif 440w, ../assets/screens/tool-punctuation-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-punctuation-440.webp" srcset="../assets/screens/tool-punctuation-440.webp 440w, ../assets/screens/tool-punctuation-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="추가된 구두점이 초록색으로 표시된 텍스트" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g1">
+          <h3 id="t-language"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg><span>언어 식별</span></h3>
+          <div class="more">
+            <div class="say"><p>어떤 언어로 말하는지 알려 줍니다.</p><a id="g-language" href="identify-spoken-language/" aria-labelledby="g-language t-language">단계별로 보기</a></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-language-440.avif 440w, ../assets/screens/tool-language-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-language-440.webp" srcset="../assets/screens/tool-language-440.webp 440w, ../assets/screens/tool-language-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="독일어, 스페인어, 영어 구간이 색 막대로 표시된 클립" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g2 gap">
+          <h3 id="t-speak"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>말하기</span><small>음성</small></h3>
+          <div class="more">
+            <div class="say"><p>텍스트와 문서를 31개 언어로 읽어 줍니다.</p><a id="g-speak" href="text-to-speech-offline/" aria-labelledby="g-speak t-speak">단계별로 보기</a></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-speak-440.avif 440w, ../assets/screens/tool-speak-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-speak-440.webp" srcset="../assets/screens/tool-speak-440.webp 440w, ../assets/screens/tool-speak-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="파형과 따라 읽을 텍스트가 있는 완성된 오디오" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g2">
+          <h3 id="t-dialogue"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h10v7H8l-4 3zM14 9h6v7l-3-2h-5v-2"/></svg><span>대화</span></h3>
+          <div class="more">
+            <div class="say"><p>대본의 화자마다 목소리를 정해 줍니다.</p><a id="g-dialogue" href="text-to-speech-with-two-voices/" aria-labelledby="g-dialogue t-dialogue">단계별로 보기</a></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-dialogue-440.avif 440w, ../assets/screens/tool-dialogue-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-dialogue-440.webp" srcset="../assets/screens/tool-dialogue-440.webp 440w, ../assets/screens/tool-dialogue-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Emma와 Ben의 대사가 타임라인에 놓인 대화" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g2">
+          <h3 id="t-cloning"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM3 20c1-4 3.5-6 6-6s5 2 6 6M16 6c2 1 2 5 0 6M18.5 4c3.5 2 3.5 8 0 10"/></svg><span>음성 복제</span></h3>
+          <div class="more">
+            <div class="say"><p>10~20초 분량으로 목소리를 복제합니다. 본인이나 허락한 사람의 목소리만 됩니다.</p><a id="g-cloning" href="clone-voice-on-phone/" aria-labelledby="g-cloning t-cloning">단계별로 보기</a></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-cloning-440.avif 440w, ../assets/screens/tool-cloning-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-cloning-440.webp" srcset="../assets/screens/tool-cloning-440.webp 440w, ../assets/screens/tool-cloning-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="위에는 음성 샘플, 아래에는 새 텍스트가 있는 음성 복제 화면" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g2">
+          <h3 id="t-who"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM16 6.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5M13.5 15c3 0 5 1.5 6 4"/></svg><span>누가 언제 말했나</span></h3>
+          <div class="more">
+            <div class="say"><p>대화를 화자별로 나눕니다.</p><a id="g-who" href="who-is-speaking-in-a-recording/" aria-labelledby="g-who t-who">단계별로 보기</a></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-who-440.avif 440w, ../assets/screens/tool-who-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-who-440.webp" srcset="../assets/screens/tool-who-440.webp 440w, ../assets/screens/tool-who-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="두 화자가 말한 구간이 두 줄로 나뉜 화면" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g2">
+          <h3 id="t-isolate"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM5 20c1.5-4 4-6 7-6s5.5 2 7 6M3 4h3M18 4h3M3 4v3M21 4v3"/></svg><span>목소리 분리</span></h3>
+          <div class="more">
+            <div class="say"><p>여러 사람이 겹쳐 말해도 한 목소리만 남깁니다.</p><a id="g-isolate" href="isolate-one-voice/" aria-labelledby="g-isolate t-isolate">단계별로 보기</a></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-isolate-440.avif 440w, ../assets/screens/tool-isolate-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-isolate-440.webp" srcset="../assets/screens/tool-isolate-440.webp 440w, ../assets/screens/tool-isolate-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="목소리, 원본, 그 외 나머지를 바꿔 듣는 스위치" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g3 gap">
+          <h3 id="t-cleanup"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg><span>정리</span><small>오디오</small></h3>
+          <div class="more">
+            <div class="say"><p>녹음에서 소음을 없앱니다.</p><a id="g-cleanup" href="remove-background-noise-offline/" aria-labelledby="g-cleanup t-cleanup">단계별로 보기</a></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-cleanup-440.avif 440w, ../assets/screens/tool-cleanup-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-cleanup-440.webp" srcset="../assets/screens/tool-cleanup-440.webp 440w, ../assets/screens/tool-cleanup-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="정리한 녹음의 파형 위에 있는 전후 비교 스위치" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g3">
+          <h3 id="t-separation"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6M17 14l3 3-3 3"/></svg><span>음원 분리</span></h3>
+          <div class="more">
+            <div class="say"><p>보컬과 음악을 따로 나눕니다.</p><a id="g-separation" href="separate-vocals-and-music-on-phone/" aria-labelledby="g-separation t-separation">단계별로 보기</a></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-separation-440.avif 440w, ../assets/screens/tool-separation-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-separation-440.webp" srcset="../assets/screens/tool-separation-440.webp 440w, ../assets/screens/tool-separation-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="보컬, 원본, 반주를 바꿔 듣는 스위치" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g3">
+          <h3 id="t-tagging"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9zM8 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg><span>오디오 태깅</span></h3>
+          <div class="more">
+            <div class="say"><p>어떤 소리가 언제 나는지 알아냅니다.</p><a id="g-tagging" href="what-sound-is-this/" aria-labelledby="g-tagging t-tagging">단계별로 보기</a></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-tagging-440.avif 440w, ../assets/screens/tool-tagging-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-tagging-440.webp" srcset="../assets/screens/tool-tagging-440.webp 440w, ../assets/screens/tool-tagging-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="말 구간과 음악 구간이 있는 타임라인" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li class="g3">
+          <h3 id="t-activity"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-5 3 10 3-8 2 3h5"/></svg><span>음성 활동</span></h3>
+          <div class="more">
+            <div class="say"><p>말하는 부분을 찾아 쉼 없이 저장합니다.</p><a id="g-activity" href="remove-silence-from-audio/" aria-labelledby="g-activity t-activity">단계별로 보기</a></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-activity-440.avif 440w, ../assets/screens/tool-activity-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-activity-440.webp" srcset="../assets/screens/tool-activity-440.webp 440w, ../assets/screens/tool-activity-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="말하는 부분이 초록색인 파형과 말, 쉼, 구간 수치" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" id="private" aria-labelledby="h-private">
+    <div class="box">
+      <div class="stay" data-wave="e-20 -20 4 0; 150 -30 50 0; 104 -24 44 .8; 70 -20 38 .8; 36 -20 38 .8; -10 -14 50 .8; -40 30 60 0" data-wave-small="140 -16 40 0; 106 -14 34 .8; 50 -13 34 .8; -12 -14 34 .8; -50 20 40 0">
+        <h2 id="h-private">내 녹음은 내 휴대폰에</h2>
+        <p>AI는 기기에서 실행되므로 비행기 안에서도 쓸 수 있습니다. 동영상, 오디오, 텍스트는 업로드되지 않으며 계정도 필요 없습니다.</p>
+        <p class="fine">인터넷은 모델 다운로드, 구매, 광고, Free 사용량 확인, 의견 보내기, 사용 통계 및 오류 보고서 전송에 사용합니다. <a href="../privacy-policy.html?lang=ko">개인정보 처리방침</a></p>
+      </div>
+      <dl>
+        <div><dt>여는 파일</dt><dd>오디오, 동영상, 텍스트, PDF, <span>전자책</span></dd></div>
+        <div><dt>저장 형식</dt><dd>오디오, 동영상, 자막, 텍스트</dd></div>
+        <div><dt>라이브러리</dt><dd>다운로드할 수 있는 더 많은 목소리, 언어, 모델</dd></div>
+        <div><dt>앱 언어</dt><dd lang="en">English, <span lang="de">Deutsch</span>, <span lang="es">Español</span>, <span lang="tr">Türkçe</span>, <span lang="vi">Tiếng Việt</span>, <span lang="ko">한국어</span>, <span lang="zh">中文</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ai-chip:start, filled from speeds.json by website-guides/gen_guides.py -->
+  <section class="speed" id="ai-chip" aria-labelledby="h-speed">
+    <div class="box">
+      <div class="head">
+        <h2 id="h-speed">오프라인 AI, 최대 81배 속도</h2>
+        <p class="lead">최신 스냅드래곤 휴대폰에서는 AI 칩이 프로세서의 일을 대신할 수 있습니다.</p>
+      </div>
+      <ul class="bars" role="list">
+        <li class="cpu" style="--v:0.0123">프로세서 <div><i></i><b>1×</b></div></li>
+        <li style="--v:1.0000">누가 언제 말했나 <div><i></i><b>81×</b></div></li>
+        <li style="--v:0.4457">음원 분리 <div><i></i><b>36×</b></div></li>
+        <li style="--v:0.2405">전사, 번역, 언어 식별 <div><i></i><b>19×</b></div></li>
+        <li style="--v:0.0773">오디오 태깅 <div><i></i><b>6.3×</b></div></li>
+      </ul>
+      <p class="fine">도구마다 가장 빠른 AI 단계에서, Galaxy S22+의 NPU Turbo를 같은 휴대폰의 프로세서와 비교해 측정했습니다. iPhone과 iPad에서는 Core ML을 선택할 수 있습니다. AI 칩이 없어도 모두 작동합니다.</p>
+    </div>
+  </section>
+  <!-- ai-chip:end -->
+
+  <section class="plans" aria-labelledby="h-plans">
+    <div class="box">
+      <h2 id="h-plans" data-wave="-40 60 80 0">무료로 시작하고, Pro로 제한 없이</h2>
+      <table>
+        <thead><tr><th><span class="vh">제공 내용</span></th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">실행 또는 프로젝트</th><td>4분 또는 1,500자</td><td>제한 없음</td></tr>
+          <tr><th scope="row">한 달</th><td>40분과 12,000자</td><td>제한 없음</td></tr>
+          <tr><th scope="row">내보내기</th><td>1080p, 작은 워터마크</td><td>4K와 HDR, 워터마크 없음</td></tr>
+          <tr><th scope="row">파일</th><td>WAV, MP3, FLAC, TXT, MD</td><td>동영상, PDF, <span class="nb">전자책</span> 등 추가</td></tr>
+          <tr><th scope="row">광고</th><td>있음</td><td>없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="get" id="get" aria-labelledby="h-get" data-wave="-10 6 70 .0; 14 28 62 .8; 50 33 40 .8; 86 30 62 .8; 110 22 80 .7" data-wave-small="-14 0 60 0; 16 18 60 .8; 50 24 50 .6; 84 16 60 .8; 114 30 60 .8">
+    <div class="box">
+      <img class="icon" src="../assets/icon/icon.svg" width="112" height="112" alt="">
+      <h2 id="h-get">첫 클립을 VoiceLab에서 열어 보세요</h2>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/id6761100598"><img src="../assets/badges/app-store-ko.svg" width="129.70071" height="40" alt="App Store에서 다운로드"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="../assets/badges/google-play-ko.png" width="646" height="250" alt="Google Play에서 받기"></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="box">
+    <nav aria-label="가이드"><b>가이드</b><a href="add-captions-to-video-offline/">오프라인 자막 넣기</a><a href="translate-video-offline/">동영상 번역</a><a href="separate-vocals-and-music-on-phone/">보컬 분리</a><a href="clone-voice-on-phone/">목소리 복제</a><a href="transcribe-audio-offline/">녹음을 텍스트로</a><a href="text-to-speech-offline/">텍스트 음성 변환</a><a href="#tools">모든 가이드</a></nav>
+    <span>XDcobra의 VoiceLab</span>
+    <a href="../privacy-policy.html?lang=ko">개인정보 처리방침</a>
+    <a href="../terms-of-use.html?lang=ko">이용약관</a>
+    <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+  </div>
+</footer>
+<script>
+(function(){
+  var d=document,root=d.documentElement;
+  addEventListener('scroll',function(){root.classList.toggle('moved',scrollY>8)},{passive:true});
+
+  /* 14 tools: list beside its screen where there is room */
+  var kit=d.querySelector('.kit'),rows=[].slice.call(kit.querySelectorAll('li')),wide=matchMedia('(min-width:900px)'),fan=[].slice.call(kit.querySelectorAll('.fan path'));
+  function pick(n,byKey){
+    kit.classList.toggle('key',!!byKey);
+    rows.forEach(function(r,i){r.classList.toggle('on',i===n);var b=r.querySelector('button');if(b)b.setAttribute('aria-pressed',String(i===n));if(fan[i])fan[i].classList.toggle('on',i===n)});
+  }
+  function shape(){
+    rows.forEach(function(r,i){
+      var h=r.querySelector('h3'),b=h.querySelector('button');
+      if(wide.matches&&!b){b=d.createElement('button');b.type='button';while(h.firstChild)b.appendChild(h.firstChild);h.appendChild(b);
+        b.addEventListener('click',function(e){pick(i,e.detail===0)});
+        b.addEventListener('keydown',function(e){var k={ArrowDown:1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();var n=(i+k+rows.length)%rows.length;pick(n,true);rows[n].querySelector('button').focus()});}
+      if(!wide.matches&&b){while(b.firstChild)h.appendChild(b.firstChild);b.remove()}
+    });
+    var on=rows.findIndex(function(r){return r.classList.contains('on')});pick(on<0?0:on,true);
+  }
+  shape();wide.addEventListener('change',shape);
+
+  /* rows that scroll sideways can be reached with the keyboard */
+  var side=[].slice.call(d.querySelectorAll('.hang,.kit ol'));
+  function reach(){side.forEach(function(s){if(getComputedStyle(s).overflowX==='auto'&&s.scrollWidth>s.clientWidth+2)s.tabIndex=0;else s.removeAttribute('tabindex')})}
+  reach();addEventListener('resize',reach);
+
+  /* speed bars grow once when they come into view; without this they are complete */
+  var bars=d.querySelector('.bars');
+  if(bars&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&bars.getBoundingClientRect().top>innerHeight){
+    bars.classList.add('wait');
+    var grow=new IntersectionObserver(function(es){if(es[0].isIntersecting){grow.disconnect();bars.classList.remove('wait')}},{threshold:.4});grow.observe(bars);
+    addEventListener('beforeprint',function(){bars.classList.remove('wait')});
+  }
+
+  /* The wave. One path through the page, set by data-wave="x y width light; ..." on
+     elements (x in % of the window, or of the element with an e; y in % of the
+     element). Drawn on tiles that scroll with the page, only near the window,
+     and only moving for a moment after the page opens or is scrolled. */
+  var box=d.getElementById('wave'),still=matchMedia('(prefers-reduced-motion: reduce)'),TILE=900,tiles=[],P=null,T=0,energy=1,head=still.matches?1e9:0,last=0,raf=0,W=0,H=0;
+  var COL=['59,216,121','169,141,248','79,196,234'];
+  function path(){
+    W=root.clientWidth;H=d.body.offsetHeight;var a=[],key=wide.matches?'wave':W>=640?'waveMid':'waveSmall';
+    d.querySelectorAll('[data-wave]').forEach(function(el){
+      var v=el.dataset[key]||(key==='waveMid'&&el.dataset.waveSmall)||el.dataset.wave,r=el.getBoundingClientRect();if(!r.width||v==='-')return;
+      v.split(';').forEach(function(q){var c=q.trim().split(/\s+/),e=c[0][0]==='e',x=parseFloat(e?c[0].slice(1):c[0])/100;
+        a.push([e?r.left+x*r.width:x*W,r.top+scrollY+parseFloat(c[1])/100*r.height,+c[2]*(wide.matches?1:.62),+c[3]])});
+    });
+    var X=[],Y=[],A=[],L=[],i,k,n,p0,p1,p2,p3,t,t2,t3,f,f2;
+    f=function(j,u,u2,u3){return .5*(2*p1[j]+(p2[j]-p0[j])*u+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*u2+(3*p1[j]-p0[j]-3*p2[j]+p3[j])*u3)};
+    for(i=0;i<a.length-1;i++){p0=a[i-1]||a[i];p1=a[i];p2=a[i+1];p3=a[i+2]||p2;n=Math.max(4,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/11));
+      for(k=0;k<n;k++){t=k/n;t2=t*t;t3=t2*t;X.push(f(0,t,t2,t3));Y.push(f(1,t,t2,t3));f2=t2*(3-2*t);A.push(p1[2]+(p2[2]-p1[2])*f2);L.push(p1[3]+(p2[3]-p1[3])*f2)}}
+    var N=X.length,NX=new Float32Array(N),NY=new Float32Array(N),S=new Float32Array(N),s=0,dx,dy,l;
+    for(i=0;i<N;i++){dx=X[Math.min(N-1,i+1)]-X[Math.max(0,i-1)];dy=Y[Math.min(N-1,i+1)]-Y[Math.max(0,i-1)];l=Math.hypot(dx,dy)||1;NX[i]=-dy/l;NY[i]=dx/l;if(i)s+=Math.hypot(X[i]-X[i-1],Y[i]-Y[i-1]);S[i]=s}
+    for(var r=0;r<3;r++)[NX,NY].forEach(function(V){var q=V.slice(),m,c;for(i=0;i<N;i++){m=0;c=0;for(k=-9;k<=9;k++)if(q[i+k]!==undefined){m+=q[i+k];c++}V[i]=m/c}});
+    P={X:X,Y:Y,A:A,L:L,NX:NX,NY:NY,S:S,N:N};
+  }
+  function lay(){
+    path();var n=Math.ceil(H/TILE),c;
+    while(tiles.length<n){c=d.createElement('canvas');c.style.top=tiles.length*TILE+'px';box.appendChild(c);tiles.push({c:c,near:false,at:tiles.length*TILE});see.observe(c);c.width=c.height=1;c.style.height=TILE+'px'}
+    while(tiles.length>n){c=tiles.pop();see.unobserve(c.c);c.c.remove()}
+    tiles.forEach(function(t){t.c.style.width=W+'px';t.h=Math.min(TILE,H-t.at);t.c.style.height=t.h+'px'});
+    paint();
+  }
+  function paint(){tiles.forEach(function(t){if(t.near)draw(t)})}
+  function draw(t){
+    var q=Math.min(devicePixelRatio||1,wide.matches?1.5:2),c=t.c,w=Math.round(W*q),h=Math.round(t.h*q),g=c.getContext('2d');
+    if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+    g.setTransform(q,0,0,q,0,-t.at*q);g.clearRect(0,t.at,W,t.h);
+    var X=P.X,Y=P.Y,NX=P.NX,NY=P.NY,A=P.A,L=P.L,S=P.S,lines=wide.matches?13:9,STEP=14,b,j,i,k,a,z,u,o,e1,e2,s,near,al;
+    g.lineJoin='round';
+    for(a=0;a<P.N-1;a+=STEP){
+      z=Math.min(P.N-1,a+STEP);if(S[a]>head)break;
+      near=false;for(i=a;i<=z;i+=3)if(Y[i]>t.at-260&&Y[i]<t.at+t.h+260){near=true;break}
+      if(!near)continue;al=(L[a]+L[z])/2;if(al<.02)continue;
+      for(b=0;b<3;b++){
+        for(j=0;j<=lines;j++){
+          u=j/lines;g.beginPath();
+          for(i=a;i<=z;i++){s=S[i];
+            e1=Math.sin(s*.0046+b*2.05+T*.7)+.32*Math.sin(s*.0102-T*.45+b*1.3);
+            e2=.8*Math.sin(s*.0039+b*2.6+1.3-T*.5)+.3*Math.sin(s*.0085+T*.6+b);
+            o=A[i]*(e1+(e2-e1)*u);
+            if(i===a)g.moveTo(X[i]+NX[i]*o,Y[i]+NY[i]*o);else g.lineTo(X[i]+NX[i]*o,Y[i]+NY[i]*o)}
+          k=j===0;g.lineWidth=k?2.6:j%4===0?1.5:1;g.strokeStyle='rgba('+COL[b]+','+(al*(k?.95:j%4===0?.5:.3)).toFixed(3)+')';g.stroke();
+        }
+      }
+    }
+  }
+  function tick(now){
+    raf=0;var dt=Math.min(.05,(now-last)/1000||.016);last=now;
+    var L=P.S[P.N-1];if(head<L)head+=dt*(1500+head*1.4);
+    T+=dt*energy;energy*=Math.exp(-dt/1.9);paint();
+    if((energy>.02||head<L)&&!d.hidden)go();
+  }
+  function go(){if(!raf&&!still.matches){raf=requestAnimationFrame(function(n){if(n-last>200)last=n-16;tick(n)})}}
+  var see=new IntersectionObserver(function(es){es.forEach(function(e){tiles.forEach(function(t){if(t.c===e.target){t.near=e.isIntersecting;if(t.near)draw(t);else t.c.width=t.c.height=1}})})},{rootMargin:'500px 0px'});
+  var wait=0,sy=scrollY;
+  lay();go();
+  addEventListener('scroll',function(){energy=Math.min(1,energy+Math.abs(scrollY-sy)/900);sy=scrollY;go()},{passive:true});
+  new ResizeObserver(function(){if(root.clientWidth===W&&d.body.offsetHeight===H)return;clearTimeout(wait);wait=setTimeout(lay,80)}).observe(d.body);
+  still.addEventListener('change',function(){head=1e9;paint();go()});
+  d.addEventListener('visibilitychange',go);
+})();
+</script>
+</body>
+</html>

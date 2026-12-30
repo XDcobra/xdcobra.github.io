@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cómo transcribir audio sin conexión en iPhone y Android | VoiceLab</title>
+<title>Transcribir audio sin internet en iPhone y Android | VoiceLab</title>
 <meta name="description" content="Convierte una grabación en texto sin subirla. Cómo funciona Transcribir en VoiceLab sin conexión, qué idiomas y archivos admite y qué es gratis.">
 <meta name="theme-color" content="#0B2118">
 <link rel="canonical" href="https://xdcobra.github.io/voicelab/es/transcribe-audio-offline/">
@@ -28,6 +28,10 @@
 <link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/transcribe-audio-offline/">
 <link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/transcribe-audio-offline/">
 <link rel="alternate" hreflang="es" href="https://xdcobra.github.io/voicelab/es/transcribe-audio-offline/">
+<link rel="alternate" hreflang="tr" href="https://xdcobra.github.io/voicelab/tr/transcribe-audio-offline/">
+<link rel="alternate" hreflang="vi" href="https://xdcobra.github.io/voicelab/vi/transcribe-audio-offline/">
+<link rel="alternate" hreflang="ko" href="https://xdcobra.github.io/voicelab/ko/transcribe-audio-offline/">
+<link rel="alternate" hreflang="zh" href="https://xdcobra.github.io/voicelab/zh/transcribe-audio-offline/">
 <link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/voicelab/transcribe-audio-offline/">
 <meta property="og:locale" content="es_ES">
 <style>
@@ -61,10 +65,11 @@ body{overflow-wrap:anywhere}
 .points li,.all dt,.facts dd span,.nb{white-space:normal}
 main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
 html:lang(vi) body{font-family:system-ui,"Segoe UI",Arial,sans-serif}
-html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
 html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(zh) :is(h1,h2,h3,h4){word-break:keep-all;overflow-wrap:anywhere;overflow-wrap:anywhere}
 html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
 @media(max-width:58rem){.bar nav{display:none}}
 @media(max-width:34rem){
@@ -75,10 +80,12 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   .languages summary{padding-inline:9px;gap:7px}
   .bar .brand img{display:none}
   .bar .btn{margin-left:auto}
+  html:is(:lang(es),:lang(tr),:lang(vi)) .bar .btn{display:none} /* too long for one line */
   .bar .box:has(.btn) .languages{margin-left:auto}
   .bar .box:has(.btn) .brand{margin-right:0}
 }
 @media(max-width:23rem){
+  html:lang(zh) .hero h1{font-size:2.2rem}
   .bar .btn{display:none} /* the store buttons are right below */
   .all dl>div{grid-template-columns:1fr;gap:0}
   .chip ol>li{grid-template-columns:1fr}
@@ -101,7 +108,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
     </nav>
     <details class="languages">
   <summary aria-label="Idioma · Español"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
-  <div><a href="../../transcribe-audio-offline/" lang="en" hreflang="en"><img class="flag" src="../../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../../de/transcribe-audio-offline/" lang="de" hreflang="de"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="./" lang="es" hreflang="es" aria-current="page"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español</a></div>
+  <div><a href="../../transcribe-audio-offline/" lang="en" hreflang="en"><img class="flag" src="../../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../../de/transcribe-audio-offline/" lang="de" hreflang="de"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="./" lang="es" hreflang="es" aria-current="page"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español</a><a href="../../tr/transcribe-audio-offline/" lang="tr" hreflang="tr"><img class="flag" src="../../assets/flags/tr.svg" width="24" height="18" alt="">Türkçe</a><a href="../../vi/transcribe-audio-offline/" lang="vi" hreflang="vi"><img class="flag" src="../../assets/flags/vn.svg" width="24" height="18" alt="">Tiếng Việt</a><a href="../../ko/transcribe-audio-offline/" lang="ko" hreflang="ko"><img class="flag" src="../../assets/flags/kr.svg" width="24" height="18" alt="">한국어</a><a href="../../zh/transcribe-audio-offline/" lang="zh" hreflang="zh"><img class="flag" src="../../assets/flags/cn.svg" width="24" height="18" alt="">中文</a></div>
 </details>
     <a class="btn" href="#get">Obtener la app</a>
   </div>
@@ -111,7 +118,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   const menu = document.querySelector('.languages')
   const choices = [...menu.querySelectorAll('a')]
   const hint = document.querySelector('.suggestion')
-  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español"}
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español", "tr": "Bu sayfayı Türkçe görüntüleyin", "vi": "Xem trang này bằng tiếng Việt", "ko": "이 페이지를 한국어로 보기", "zh": "用中文查看此页面"}
   const preferred = (navigator.languages || [navigator.language])
     .map(code => code.toLowerCase().split(/[-_]/)[0])
     .find(code => Object.hasOwn(messages, code))
@@ -151,9 +158,9 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
     <div class="part top">
       <div class="head">
         <h1>Transcribir audio sin conexión</h1>
-        <p class="answer">VoiceLab escribe lo que se dice en una grabación, con el tiempo de cada línea. El trabajo se hace en tu iPhone, iPad o Android, así que el audio no se sube, y tras el primer arranque no necesitas señal. Free cubre 4 minutos por grabación y 40 minutos al mes.</p>
+        <p class="answer">VoiceLab escribe lo que se dice en una grabación, con el tiempo de cada línea. Todo ocurre en tu iPhone, iPad o Android, así que el audio no se sube, y después de abrir la app por primera vez ya no necesitas conexión. Free cubre 4 minutos por grabación y 40 minutos al mes.</p>
         <div class="stores" id="get">
-          <a href="https://apps.apple.com/app/id6761100598"><img src="../../assets/badges/app-store-es.svg" width="119.66407" height="40" alt="Descargar en el App Store"></a>
+          <a href="https://apps.apple.com/app/id6761100598"><img src="../../assets/badges/app-store-es.svg" width="119.66407" height="40" alt="Consíguelo en el App Store"></a>
           <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="../../assets/badges/google-play-es.png" width="646" height="250" alt="Disponible en Google Play"></a>
         </div>
       </div>
@@ -162,13 +169,13 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
         <ol class="steps">
           <li>Abre <b>Transcribir</b> en Inicio.</li>
           <li>Toca <b>Grabar</b>, o elige audio en <b>Archivo</b> o <b>Historial</b>. También puedes compartir un archivo a VoiceLab desde otra app.</li>
-          <li>Ajusta el <b>Idioma hablado</b> en <b>Modelo y ajustes</b>. Auto puede fallar en clips cortos o mixtos.</li>
+          <li>Elige el <b>Idioma hablado</b> en <b>Modelo y ajustes</b>. Auto puede equivocarse con clips cortos o con varios idiomas.</li>
           <li>Toca <b>Transcribir</b>.</li>
           <li>Toca una línea para oír ese momento. Corrige errores con <b>Editar texto</b> y luego usa <b>Copiar texto</b> o <b>Exportar</b>.</li>
         </ol>
       </section>
       <figure>
-        <div class="shot" style="--ar:720/1150"><picture><source type="image/avif" srcset="../../assets/screens/tool-transcribe-440.avif 440w, ../../assets/screens/tool-transcribe-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/tool-transcribe-440.webp" srcset="../../assets/screens/tool-transcribe-440.webp 440w, ../../assets/screens/tool-transcribe-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="Transcripción terminada de una reunión, con forma de onda, los botones Copy text y Export, y líneas con sus tiempos" fetchpriority="high"></picture></div>
+        <div class="shot" style="--ar:720/1150"><picture><source type="image/avif" srcset="../../assets/screens/tool-transcribe-440.avif 440w, ../../assets/screens/tool-transcribe-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/tool-transcribe-440.webp" srcset="../../assets/screens/tool-transcribe-440.webp 440w, ../../assets/screens/tool-transcribe-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="Transcripción terminada de una reunión, con forma de onda, los botones Copiar texto y Exportar, y líneas con sus tiempos" fetchpriority="high"></picture></div>
         <figcaption>Cada línea conserva su tiempo.</figcaption>
       </figure>
     </div>
@@ -177,11 +184,11 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
         <h2>Idiomas, archivos y precisión</h2>
         <dl>
           <div><dt>Idiomas</dt><dd>Unos 99 con los modelos multilingües.</dd></div>
-          <div><dt>Abre</dt><dd>WAV, MP3 y FLAC en Free. Pro añade M4A, OGG, otros audios y el sonido de vídeos.</dd></div>
-          <div><dt>Guarda</dt><dd>TXT o JSON. Con <b>Subtítulos</b> activados, también SRT, VTT, ASS y TTML.</dd></div>
+          <div><dt>Abre</dt><dd>WAV, MP3 y FLAC en Free. Pro añade M4A, OGG, otros formatos de audio y el sonido de los vídeos.</dd></div>
+          <div><dt>Guarda</dt><dd>TXT o JSON. Con <b>Subtítulos</b> activado, también SRT, VTT, ASS y TTML.</dd></div>
           <div><dt>Precisión</dt><dd>Los modelos más grandes de la Biblioteca cometen menos errores, pero son más lentos. Cada uno se descarga una vez.</dd></div>
           <div><dt>Ruido</dt><dd><b>Limpiar primero el audio</b> y <b>Quitar la música de fondo</b> se ejecutan antes de transcribir y no gastan tus minutos.</dd></div>
-          <div><dt>Chip de IA</dt><dd>En Snapdragon más recientes, el chip de IA puede acelerar Transcribir: <a href="../separate-vocals-and-music-on-phone/#ai-chip">hasta 19×</a> en su paso de IA más rápido.</dd></div>
+          <div><dt>Chip de IA</dt><dd>En los teléfonos Snapdragon más recientes, el chip de IA puede acelerar Transcribir: <a href="../separate-vocals-and-music-on-phone/#ai-chip">hasta 19×</a> en su paso de IA más rápido.</dd></div>
         </dl>
       </section>
       <figure>
@@ -194,16 +201,16 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
           <h3>¿Puede escribir mientras hablo?</h3>
           <p>Sí, con un modelo en directo de la Biblioteca. Los recomendados entienden inglés, chino o cantonés. Con los demás modelos, el texto llega después de la grabación.</p>
           <h3>¿Puede saber quién dijo qué?</h3>
-          <p><b>Quién habló y cuándo</b> separa una conversación por hablante y puede escribir lo que dice cada uno. Necesita una descarga propia.</p>
+          <p><b>Quién habló y cuándo</b> separa una conversación por hablantes y puede escribir lo que dice cada uno. Necesita su propia descarga.</p>
           <h3>¿Qué pasa en el límite de 4 minutos?</h3>
-          <p>Un archivo más largo no arranca en Free. Recórtalo, o ejecútalo con Pro, que no tiene límite.</p>
+          <p>Un archivo más largo no se inicia en Free. Recórtalo o usa Pro, que no tiene límite.</p>
         </section>
         <section class="all">
           <h2>Las 14 herramientas</h2>
           <dl>
-            <div><dt>Voz y texto</dt><dd><ul><li aria-current="true">Transcribir</li><li><a href="../add-captions-to-video-offline/">Subtítulos</a></li><li><a href="../translate-video-offline/">Traducir</a></li><li>Puntuación</li><li>Identificación de idioma</li></ul></dd></div>
-            <div><dt>Voces</dt><dd><ul><li><a href="../text-to-speech-offline/">Hablar</a></li><li>Diálogo</li><li><a href="../clone-voice-on-phone/">Clonación de voz</a></li><li>Quién habló y cuándo</li><li>Aislar hablante</li></ul></dd></div>
-            <div><dt>Audio</dt><dd><ul><li>Limpiar</li><li><a href="../separate-vocals-and-music-on-phone/">Separación de fuentes</a></li><li>Etiquetado de audio</li><li>Actividad de voz</li></ul></dd></div>
+            <div><dt>Voz y texto</dt><dd><ul><li aria-current="true">Transcribir</li><li><a href="../add-captions-to-video-offline/">Subtítulos</a></li><li><a href="../translate-video-offline/">Traducir</a></li><li><a href="../add-punctuation-to-text/">Puntuación</a></li><li><a href="../identify-spoken-language/">Identificación de idioma</a></li></ul></dd></div>
+            <div><dt>Voces</dt><dd><ul><li><a href="../text-to-speech-offline/">Hablar</a></li><li><a href="../text-to-speech-with-two-voices/">Diálogo</a></li><li><a href="../clone-voice-on-phone/">Clonación de voz</a></li><li><a href="../who-is-speaking-in-a-recording/">Quién habló y cuándo</a></li><li><a href="../isolate-one-voice/">Aislar hablante</a></li></ul></dd></div>
+            <div><dt>Audio</dt><dd><ul><li><a href="../remove-background-noise-offline/">Limpiar</a></li><li><a href="../separate-vocals-and-music-on-phone/">Separación de fuentes</a></li><li><a href="../what-sound-is-this/">Etiquetado de audio</a></li><li><a href="../remove-silence-from-audio/">Actividad de voz</a></li></ul></dd></div>
           </dl>
           <a class="what" href="../#tools">Qué hace cada herramienta</a>
         </section>
@@ -215,14 +222,14 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
       <h2 id="h-next">Sigue leyendo</h2>
       <ul>
         <li><a href="../add-captions-to-video-offline/">Añadir subtítulos a un vídeo sin internet<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="../separate-vocals-and-music-on-phone/">Separar voces y música en el móvil<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="../separate-vocals-and-music-on-phone/">Separar voz y música en el móvil<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       </ul>
     </div>
   </nav>
 </main>
 <footer class="foot">
   <div class="box">
-    <nav aria-label="Guías"><b>Guías</b><a href="../add-captions-to-video-offline/">Añadir subtítulos sin conexión</a><a href="../translate-video-offline/">Traducir un vídeo</a><a href="../separate-vocals-and-music-on-phone/">Separar voces</a><a href="../clone-voice-on-phone/">Clonar una voz</a><a href="./" aria-current="page">Transcribir audio</a><a href="../text-to-speech-offline/">Texto a voz</a></nav>
+    <nav aria-label="Guías"><b>Guías</b><a href="../add-captions-to-video-offline/">Añadir subtítulos sin conexión</a><a href="../translate-video-offline/">Traducir un vídeo</a><a href="../separate-vocals-and-music-on-phone/">Separar voz y música</a><a href="../clone-voice-on-phone/">Clonar una voz</a><a href="./" aria-current="page">Transcribir audio</a><a href="../text-to-speech-offline/">Texto a voz</a><a href="../#tools">Todas las guías</a></nav>
     <span>VoiceLab de XDcobra</span>
     <a href="../../privacy-policy.html?lang=es">Política de privacidad</a>
     <a href="../../terms-of-use.html?lang=es">Condiciones de uso</a>

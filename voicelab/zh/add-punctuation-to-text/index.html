@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh">
+<!-- localized by i18n.py -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何给文字自动加标点，离线可用 | VoiceLab</title>
+<meta name="description" content="没有标点的中文或英文，在手机上离线加上逗号和句号，英文还会补上大写。了解 VoiceLab 标点工具的用法，以及哪些功能免费。">
+<meta name="theme-color" content="#0B2118">
+<link rel="canonical" href="https://xdcobra.github.io/voicelab/zh/add-punctuation-to-text/">
+<link rel="describedby" type="text/markdown" href="https://xdcobra.github.io/voicelab/llms.txt">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VoiceLab">
+<meta property="og:url" content="https://xdcobra.github.io/voicelab/zh/add-punctuation-to-text/">
+<meta property="og:title" content="给文字加上标点">
+<meta property="og:description" content="没有标点的中文或英文，在手机上离线加上逗号和句号，英文还会补上大写。了解 VoiceLab 标点工具的用法，以及哪些功能免费。">
+<meta property="og:image" content="https://xdcobra.github.io/voicelab/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="手机上的 VoiceLab 剪辑器，时间线上有字幕、配音和音乐">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/fonts/wix-madefor-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VoiceLab", "item": "https://xdcobra.github.io/voicelab/zh/"}, {"@type": "ListItem", "position": 2, "name": "给文字加上标点", "item": "https://xdcobra.github.io/voicelab/zh/add-punctuation-to-text/"}], "inLanguage": "zh"}</script>
+<link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/add-punctuation-to-text/">
+<link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/add-punctuation-to-text/">
+<link rel="alternate" hreflang="es" href="https://xdcobra.github.io/voicelab/es/add-punctuation-to-text/">
+<link rel="alternate" hreflang="tr" href="https://xdcobra.github.io/voicelab/tr/add-punctuation-to-text/">
+<link rel="alternate" hreflang="vi" href="https://xdcobra.github.io/voicelab/vi/add-punctuation-to-text/">
+<link rel="alternate" hreflang="ko" href="https://xdcobra.github.io/voicelab/ko/add-punctuation-to-text/">
+<link rel="alternate" hreflang="zh" href="https://xdcobra.github.io/voicelab/zh/add-punctuation-to-text/">
+<link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/voicelab/add-punctuation-to-text/">
+<meta property="og:locale" content="zh_CN">
+<style>
+/* Language menu and one-view suggestion */
+.bar .box{height:auto;min-height:64px;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
+.bar nav{flex-wrap:wrap}
+.bar .btn{white-space:normal;max-width:100%;justify-content:center;text-align:center}
+.languages{position:relative;max-width:100%;font-weight:550}
+.languages summary{display:flex;align-items:center;gap:10px;padding:6px 13px;min-height:44px;border:1.5px solid currentColor;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}
+.languages svg{flex:none;margin-left:auto}
+.languages .flag{flex:none;width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0003;object-fit:cover}
+.languages[open] svg{transform:rotate(180deg)}
+.languages div{position:absolute;z-index:2;right:0;top:calc(100% + 4px);min-width:100%;width:max-content;max-width:calc(100vw - 32px);max-height:60dvh;overflow:auto;border-radius:10px;background:#fff;color:#112219;box-shadow:0 6px 24px #0005}
+.languages a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;text-decoration:none}
+.languages a[aria-current],.languages a:hover{background:#e7eee9;font-weight:700}
+.languages a:focus-visible{outline:3px solid #1359ad;outline-offset:-4px}
+.languages summary:focus-visible,.suggestion :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.languages summary:hover{background:#ffffff19}
+.suggestion:not([hidden]){display:flex;justify-content:center;align-items:center;background:#fff;color:#112219;padding-inline:12px;gap:8px}
+.suggestion a,.suggestion button{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:inherit}
+.suggestion button{border:0;background:none;font-size:1.5rem;cursor:pointer}
+body{overflow-wrap:anywhere}
+.hero h1 span{max-width:100%}
+.js .kit li.on h3 button{transform:none}
+@media(max-width:14rem){.hero h1{font-size:1.75rem}}
+@media(min-width:900px){
+  .js .kit h3 button{min-height:var(--rh);height:auto}
+  .js .kit h3 small{white-space:normal}
+}
+.points li,.all dt,.facts dd span,.nb{white-space:normal}
+main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
+html:lang(vi) body{font-family:system-ui,"Segoe UI",Arial,sans-serif}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(zh) :is(h1,h2,h3,h4){word-break:keep-all;overflow-wrap:anywhere;overflow-wrap:anywhere}
+html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
+@media(max-width:58rem){.bar nav{display:none}}
+@media(max-width:34rem){
+  html{scroll-padding-top:84px}
+  .bar .box{gap:6px 8px;padding-block:6px}
+  .bar .brand{gap:6px}
+  .bar .btn{padding:4px 12px}
+  .languages summary{padding-inline:9px;gap:7px}
+  .bar .brand img{display:none}
+  .bar .btn{margin-left:auto}
+  html:is(:lang(es),:lang(tr),:lang(vi)) .bar .btn{display:none} /* too long for one line */
+  .bar .box:has(.btn) .languages{margin-left:auto}
+  .bar .box:has(.btn) .brand{margin-right:0}
+}
+@media(max-width:23rem){
+  html:lang(zh) .hero h1{font-size:2.2rem}
+  .bar .btn{display:none} /* the store buttons are right below */
+  .all dl>div{grid-template-columns:1fr;gap:0}
+  .chip ol>li{grid-template-columns:1fr}
+  .speed .bars div{flex-wrap:wrap}
+}
+@media print{.languages,.suggestion{display:none!important}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="suggestion" hidden><a></a><button type="button" aria-label="关闭">×</button></div>
+<header class="bar">
+  <div class="box">
+    <a class="brand" href="../"><img src="../../assets/icon/icon.svg" width="34" height="34" alt="">VoiceLab</a>
+    <nav aria-label="主菜单">
+      <a href="../#editor">剪辑</a>
+      <a href="../#tools">工具</a>
+      <a href="../#private">隐私</a>
+    </nav>
+    <details class="languages">
+  <summary aria-label="语言 · 中文"><img class="flag" src="../../assets/flags/cn.svg" width="24" height="18" alt="">中文<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
+  <div><a href="../../add-punctuation-to-text/" lang="en" hreflang="en"><img class="flag" src="../../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../../de/add-punctuation-to-text/" lang="de" hreflang="de"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="../../es/add-punctuation-to-text/" lang="es" hreflang="es"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español</a><a href="../../tr/add-punctuation-to-text/" lang="tr" hreflang="tr"><img class="flag" src="../../assets/flags/tr.svg" width="24" height="18" alt="">Türkçe</a><a href="../../vi/add-punctuation-to-text/" lang="vi" hreflang="vi"><img class="flag" src="../../assets/flags/vn.svg" width="24" height="18" alt="">Tiếng Việt</a><a href="../../ko/add-punctuation-to-text/" lang="ko" hreflang="ko"><img class="flag" src="../../assets/flags/kr.svg" width="24" height="18" alt="">한국어</a><a href="./" lang="zh" hreflang="zh" aria-current="page"><img class="flag" src="../../assets/flags/cn.svg" width="24" height="18" alt="">中文</a></div>
+</details>
+    <a class="btn" href="#get">获取应用</a>
+  </div>
+</header>
+<script>
+(() => {
+  const menu = document.querySelector('.languages')
+  const choices = [...menu.querySelectorAll('a')]
+  const hint = document.querySelector('.suggestion')
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español", "tr": "Bu sayfayı Türkçe görüntüleyin", "vi": "Xem trang này bằng tiếng Việt", "ko": "이 페이지를 한국어로 보기", "zh": "用中文查看此页面"}
+  const preferred = (navigator.languages || [navigator.language])
+    .map(code => code.toLowerCase().split(/[-_]/)[0])
+    .find(code => Object.hasOwn(messages, code))
+  const link = choices.find(a => a.lang === preferred)
+  const update = () => {
+    for (const a of choices) a.hash = location.hash
+    if (link) hint.querySelector('a').href = link.href
+  }
+  update()
+  addEventListener('hashchange', update)
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
+  hint.querySelector('button').onclick = () => { hint.hidden = true }
+  if (link && !link.hasAttribute('aria-current') &&
+      (!document.referrer || new URL(document.referrer).origin !== location.origin)) {
+    const a = hint.querySelector('a')
+    a.lang = preferred
+    a.textContent = messages[preferred]
+    hint.hidden = false
+  }
+})()
+
+</script>
+<main id="main" style="--wx:-2220px">
+  <article class="box">
+    <nav class="crumbs" aria-label="当前位置"><ol><li><a href="../">VoiceLab</a></li><li aria-current="page">给文字加上标点</li></ol></nav>
+    <div class="part top">
+      <div class="head">
+        <h1>给文字加上标点</h1>
+        <p class="answer">VoiceLab 的标点工具会给没有标点的文字加上逗号、句号和大写，支持中文和英文。首次使用前需要下载一个模型，之后离线可用。免费版每段文字最多 1,500 个字符。</p>
+        <div class="stores" id="get">
+          <a href="https://apps.apple.com/app/id6761100598"><img src="../../assets/badges/app-store-zh.svg" width="108.85157" height="40" alt="在 App Store 下载"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="../../assets/badges/google-play-zh.png" width="646" height="250" alt="在 Google Play 下载"></a>
+        </div>
+      </div>
+      <section class="how">
+        <h2>没有标点的字，变成句子</h2>
+        <ol class="steps">
+          <li>在首页打开<b>标点</b>。</li>
+          <li>首次使用时，点<b>获取</b>下载模型。</li>
+          <li>输入或粘贴文字，或在<b>文件</b>下打开文档。</li>
+          <li>点<b>添加标点</b>。</li>
+          <li>检查标出的字词，点一下可撤销改动。然后用<b>复制文字</b>或<b>导出</b>。</li>
+        </ol>
+      </section>
+      <figure>
+        <div class="shot" style="--ar:720/1165"><picture><source type="image/avif" srcset="../../assets/screens/tool-punctuation-440.avif 440w, ../../assets/screens/tool-punctuation-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/tool-punctuation-440.webp" srcset="../../assets/screens/tool-punctuation-440.webp 440w, ../../assets/screens/tool-punctuation-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="一段文字，新加的标点用绿色标出" fetchpriority="high"></picture></div>
+        <figcaption>绿色是新加的部分。</figcaption>
+      </figure>
+    </div>
+    <div class="part more">
+      <section class="know">
+        <h2>你会得到什么</h2>
+        <dl>
+          <div><dt>语言</dt><dd>英语和中文。</dd></div>
+          <div><dt>大写</dt><dd>英文的句首会大写，纯英文模型还会把人名和月份大写。这些都可以关闭。</dd></div>
+          <div><dt>原有标点</dt><dd>会被替换。数字、时间和链接保持不变。</dd></div>
+          <div><dt>文档</dt><dd>免费版支持 TXT 和 Markdown。Pro 还支持 PDF、EPUB、MOBI 和 FB2。</dd></div>
+        </dl>
+      </section>
+      <figure>
+        <div class="shot" style="--ar:720/1080"><picture><source type="image/avif" srcset="../../assets/screens/tool-speak-440.avif 440w, ../../assets/screens/tool-speak-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/tool-speak-440.webp" srcset="../../assets/screens/tool-speak-440.webp 440w, ../../assets/screens/tool-speak-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="生成好的音频，有波形，下方逐句显示文字" loading="lazy" decoding="async"></picture></div>
+        <figcaption><b>朗读出来</b>会在朗读工具中打开这段文字。</figcaption>
+      </figure>
+      <div class="rest">
+        <section>
+          <h2>在剪辑器中</h2>
+          <p><b>修正标点</b>对字幕做同样的事，字幕的时间不变。</p>
+        </section>
+        <section class="ask">
+          <h2>常见问题</h2>
+          <h3>中文和英文以外的语言可以吗？</h3>
+          <p>不行。如果有录音，可以用<a href="../transcribe-audio-offline/">转写</a>，它的多语言模型会自己加上标点。</p>
+          <h3>会改错别字吗？</h3>
+          <p>不会。可以在<b>更改文字</b>中改好字词，再运行一次。</p>
+        </section>
+        <section class="all">
+          <h2>全部 14 个工具</h2>
+          <dl>
+            <div><dt>语音与文字</dt><dd><ul><li><a href="../transcribe-audio-offline/">转写</a></li><li><a href="../add-captions-to-video-offline/">字幕</a></li><li><a href="../translate-video-offline/">翻译</a></li><li aria-current="true">标点</li><li><a href="../identify-spoken-language/">语言识别</a></li></ul></dd></div>
+            <div><dt>声音</dt><dd><ul><li><a href="../text-to-speech-offline/">朗读</a></li><li><a href="../text-to-speech-with-two-voices/">对话</a></li><li><a href="../clone-voice-on-phone/">声音克隆</a></li><li><a href="../who-is-speaking-in-a-recording/">谁在何时说话</a></li><li><a href="../isolate-one-voice/">提取说话人</a></li></ul></dd></div>
+            <div><dt>音频</dt><dd><ul><li><a href="../remove-background-noise-offline/">清理</a></li><li><a href="../separate-vocals-and-music-on-phone/">声源分离</a></li><li><a href="../what-sound-is-this/">音频标记</a></li><li><a href="../remove-silence-from-audio/">语音活动</a></li></ul></dd></div>
+          </dl>
+          <a class="what" href="../#tools">各个工具的用途</a>
+        </section>
+      </div>
+    </div>
+  </article>
+  <nav class="next" aria-labelledby="h-next">
+    <div class="box">
+      <h2 id="h-next">继续阅读</h2>
+      <ul>
+        <li><a href="../transcribe-audio-offline/">离线录音转文字<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="../text-to-speech-offline/">文字和文档，离线转成语音<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </nav>
+</main>
+<footer class="foot">
+  <div class="box">
+    <nav aria-label="指南"><b>指南</b><a href="../add-captions-to-video-offline/">离线加字幕</a><a href="../translate-video-offline/">翻译视频</a><a href="../separate-vocals-and-music-on-phone/">分离人声</a><a href="../clone-voice-on-phone/">克隆声音</a><a href="../transcribe-audio-offline/">录音转文字</a><a href="../text-to-speech-offline/">文字转语音</a><a href="../#tools">全部指南</a></nav>
+    <span>VoiceLab，XDcobra 出品</span>
+    <a href="../../privacy-policy.html?lang=zh">隐私政策</a>
+    <a href="../../terms-of-use.html?lang=zh">使用条款</a>
+    <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<!-- localized by i18n.py -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kayıtta kim konuşuyor? İnternetsiz öğrenin | VoiceLab</title>
+<meta name="description" content="Toplantı veya röportajda kimin ne zaman konuştuğunu görün, adlarla transkript alın. VoiceLab’da Kim Ne Zaman Konuştu, telefonunuzda yüklemeden çalışır.">
+<meta name="theme-color" content="#0B2118">
+<link rel="canonical" href="https://xdcobra.github.io/voicelab/tr/who-is-speaking-in-a-recording/">
+<link rel="describedby" type="text/markdown" href="https://xdcobra.github.io/voicelab/llms.txt">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VoiceLab">
+<meta property="og:url" content="https://xdcobra.github.io/voicelab/tr/who-is-speaking-in-a-recording/">
+<meta property="og:title" content="Kayıtta kimin konuştuğunu bulma">
+<meta property="og:description" content="Toplantı veya röportajda kimin ne zaman konuştuğunu görün, adlarla transkript alın. VoiceLab’da Kim Ne Zaman Konuştu, telefonunuzda yüklemeden çalışır.">
+<meta property="og:image" content="https://xdcobra.github.io/voicelab/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Telefonda VoiceLab düzenleyicisi: zaman çizelgesinde altyazılar, konuşma ve müzik">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/fonts/wix-madefor-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VoiceLab", "item": "https://xdcobra.github.io/voicelab/tr/"}, {"@type": "ListItem", "position": 2, "name": "Kim konuşuyor", "item": "https://xdcobra.github.io/voicelab/tr/who-is-speaking-in-a-recording/"}], "inLanguage": "tr"}</script>
+<link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/who-is-speaking-in-a-recording/">
+<link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/who-is-speaking-in-a-recording/">
+<link rel="alternate" hreflang="es" href="https://xdcobra.github.io/voicelab/es/who-is-speaking-in-a-recording/">
+<link rel="alternate" hreflang="tr" href="https://xdcobra.github.io/voicelab/tr/who-is-speaking-in-a-recording/">
+<link rel="alternate" hreflang="vi" href="https://xdcobra.github.io/voicelab/vi/who-is-speaking-in-a-recording/">
+<link rel="alternate" hreflang="ko" href="https://xdcobra.github.io/voicelab/ko/who-is-speaking-in-a-recording/">
+<link rel="alternate" hreflang="zh" href="https://xdcobra.github.io/voicelab/zh/who-is-speaking-in-a-recording/">
+<link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/voicelab/who-is-speaking-in-a-recording/">
+<meta property="og:locale" content="tr_TR">
+<style>
+/* Language menu and one-view suggestion */
+.bar .box{height:auto;min-height:64px;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
+.bar nav{flex-wrap:wrap}
+.bar .btn{white-space:normal;max-width:100%;justify-content:center;text-align:center}
+.languages{position:relative;max-width:100%;font-weight:550}
+.languages summary{display:flex;align-items:center;gap:10px;padding:6px 13px;min-height:44px;border:1.5px solid currentColor;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}
+.languages svg{flex:none;margin-left:auto}
+.languages .flag{flex:none;width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0003;object-fit:cover}
+.languages[open] svg{transform:rotate(180deg)}
+.languages div{position:absolute;z-index:2;right:0;top:calc(100% + 4px);min-width:100%;width:max-content;max-width:calc(100vw - 32px);max-height:60dvh;overflow:auto;border-radius:10px;background:#fff;color:#112219;box-shadow:0 6px 24px #0005}
+.languages a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;text-decoration:none}
+.languages a[aria-current],.languages a:hover{background:#e7eee9;font-weight:700}
+.languages a:focus-visible{outline:3px solid #1359ad;outline-offset:-4px}
+.languages summary:focus-visible,.suggestion :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.languages summary:hover{background:#ffffff19}
+.suggestion:not([hidden]){display:flex;justify-content:center;align-items:center;background:#fff;color:#112219;padding-inline:12px;gap:8px}
+.suggestion a,.suggestion button{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:inherit}
+.suggestion button{border:0;background:none;font-size:1.5rem;cursor:pointer}
+body{overflow-wrap:anywhere}
+.hero h1 span{max-width:100%}
+.js .kit li.on h3 button{transform:none}
+@media(max-width:14rem){.hero h1{font-size:1.75rem}}
+@media(min-width:900px){
+  .js .kit h3 button{min-height:var(--rh);height:auto}
+  .js .kit h3 small{white-space:normal}
+}
+.points li,.all dt,.facts dd span,.nb{white-space:normal}
+main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
+html:lang(vi) body{font-family:system-ui,"Segoe UI",Arial,sans-serif}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(zh) :is(h1,h2,h3,h4){word-break:keep-all;overflow-wrap:anywhere;overflow-wrap:anywhere}
+html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
+@media(max-width:58rem){.bar nav{display:none}}
+@media(max-width:34rem){
+  html{scroll-padding-top:84px}
+  .bar .box{gap:6px 8px;padding-block:6px}
+  .bar .brand{gap:6px}
+  .bar .btn{padding:4px 12px}
+  .languages summary{padding-inline:9px;gap:7px}
+  .bar .brand img{display:none}
+  .bar .btn{margin-left:auto}
+  html:is(:lang(es),:lang(tr),:lang(vi)) .bar .btn{display:none} /* too long for one line */
+  .bar .box:has(.btn) .languages{margin-left:auto}
+  .bar .box:has(.btn) .brand{margin-right:0}
+}
+@media(max-width:23rem){
+  html:lang(zh) .hero h1{font-size:2.2rem}
+  .bar .btn{display:none} /* the store buttons are right below */
+  .all dl>div{grid-template-columns:1fr;gap:0}
+  .chip ol>li{grid-template-columns:1fr}
+  .speed .bars div{flex-wrap:wrap}
+}
+@media print{.languages,.suggestion{display:none!important}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<div class="suggestion" hidden><a></a><button type="button" aria-label="Kapat">×</button></div>
+<header class="bar">
+  <div class="box">
+    <a class="brand" href="../"><img src="../../assets/icon/icon.svg" width="34" height="34" alt="">VoiceLab</a>
+    <nav aria-label="Ana menü">
+      <a href="../#editor">Düzenleyici</a>
+      <a href="../#tools">Araçlar</a>
+      <a href="../#private">Gizlilik</a>
+    </nav>
+    <details class="languages">
+  <summary aria-label="Dil · Türkçe"><img class="flag" src="../../assets/flags/tr.svg" width="24" height="18" alt="">Türkçe<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
+  <div><a href="../../who-is-speaking-in-a-recording/" lang="en" hreflang="en"><img class="flag" src="../../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../../de/who-is-speaking-in-a-recording/" lang="de" hreflang="de"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="../../es/who-is-speaking-in-a-recording/" lang="es" hreflang="es"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español</a><a href="./" lang="tr" hreflang="tr" aria-current="page"><img class="flag" src="../../assets/flags/tr.svg" width="24" height="18" alt="">Türkçe</a><a href="../../vi/who-is-speaking-in-a-recording/" lang="vi" hreflang="vi"><img class="flag" src="../../assets/flags/vn.svg" width="24" height="18" alt="">Tiếng Việt</a><a href="../../ko/who-is-speaking-in-a-recording/" lang="ko" hreflang="ko"><img class="flag" src="../../assets/flags/kr.svg" width="24" height="18" alt="">한국어</a><a href="../../zh/who-is-speaking-in-a-recording/" lang="zh" hreflang="zh"><img class="flag" src="../../assets/flags/cn.svg" width="24" height="18" alt="">中文</a></div>
+</details>
+    <a class="btn" href="#get">Uygulamayı alın</a>
+  </div>
+</header>
+<script>
+(() => {
+  const menu = document.querySelector('.languages')
+  const choices = [...menu.querySelectorAll('a')]
+  const hint = document.querySelector('.suggestion')
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español", "tr": "Bu sayfayı Türkçe görüntüleyin", "vi": "Xem trang này bằng tiếng Việt", "ko": "이 페이지를 한국어로 보기", "zh": "用中文查看此页面"}
+  const preferred = (navigator.languages || [navigator.language])
+    .map(code => code.toLowerCase().split(/[-_]/)[0])
+    .find(code => Object.hasOwn(messages, code))
+  const link = choices.find(a => a.lang === preferred)
+  const update = () => {
+    for (const a of choices) a.hash = location.hash
+    if (link) hint.querySelector('a').href = link.href
+  }
+  update()
+  addEventListener('hashchange', update)
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
+  hint.querySelector('button').onclick = () => { hint.hidden = true }
+  if (link && !link.hasAttribute('aria-current') &&
+      (!document.referrer || new URL(document.referrer).origin !== location.origin)) {
+    const a = hint.querySelector('a')
+    a.lang = preferred
+    a.textContent = messages[preferred]
+    hint.hidden = false
+  }
+})()
+
+</script>
+<main id="main" style="--wx:-2360px">
+  <article class="box">
+    <nav class="crumbs" aria-label="İçerik yolu"><ol><li><a href="../">VoiceLab</a></li><li aria-current="page">Kim konuşuyor</li></ol></nav>
+    <div class="part top">
+      <div class="head">
+        <h1>Kayıtta kimin konuştuğunu bulma</h1>
+        <p class="answer">VoiceLab’daki Kim Ne Zaman Konuştu, bir konuşmadaki sesleri birbirinden ayırt eder ve kimin ne zaman konuştuğunu gösterir. Adları siz eklersiniz. İlk kullanımdan önce bir model indirirsiniz, sonra çevrimdışı çalışır. Free, kayıt başına 4 dakikayı ve ayda 40 dakikayı kapsar.</p>
+        <div class="stores" id="get">
+          <a href="https://apps.apple.com/app/id6761100598"><img src="../../assets/badges/app-store-tr.svg" width="151.29018" height="40" alt="App Store’dan indirin"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="../../assets/badges/google-play-tr.png" width="646" height="250" alt="Google Play’den indirin"></a>
+        </div>
+      </div>
+      <section class="how">
+        <h2>Konuşmayı konuşmacılara göre bölme</h2>
+        <ol class="steps">
+          <li>Ana sayfada <b>Kim Ne Zaman Konuştu</b>’yu açın.</li>
+          <li>İlk seferde bir model indirmek için <b>Al</b>’a dokunun.</li>
+          <li><b>Kaydet</b>’e dokunun veya <b>Dosya</b> ya da <b>Geçmiş</b> altından ses seçin. Başka bir uygulamadan VoiceLab’a dosya da paylaşabilirsiniz.</li>
+          <li>Kaç kişinin konuştuğunu biliyorsanız sayıyı <b>Model ve ayarlar</b> altında belirleyin. Çoğu model o zaman daha doğru sonuç verir.</li>
+          <li><b>Konuşmacıları bul</b>’a dokunun. Yalnızca bir kişiyi duymak için adına, adı değiştirmek için <b>Düzenle</b>’ye dokunun.</li>
+        </ol>
+      </section>
+      <figure>
+        <div class="shot" style="--ar:720/1150"><picture><source type="image/avif" srcset="../../assets/screens/tool-who-440.avif 440w, ../../assets/screens/tool-who-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/tool-who-440.webp" srcset="../../assets/screens/tool-who-440.webp 440w, ../../assets/screens/tool-who-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="Kim Ne Zaman Konuştu: iki konuşmacının konuşma payları ve iki şeritteki bölümleri" fetchpriority="high"></picture></div>
+        <figcaption>Her konuşmacının kendi şeridi vardır.</figcaption>
+      </figure>
+    </div>
+    <div class="part more">
+      <section class="know">
+        <h2>Ne beklemelisiniz</h2>
+        <dl>
+          <div><dt>Adlar</dt><dd>Bir kişiyi <b>tanınan konuşmacı</b> olarak kaydedin; sonraki kayıtlarda adı kendiliğinden görünür.</dd></div>
+          <div><dt>Transkript</dt><dd>Kimin ne dediğini okumak için <b>Transkript</b>’i açın. Dakikalarınızdan ayrıca harcamaz.</dd></div>
+          <div><dt>Açtıkları</dt><dd>Free’de WAV, MP3 ve FLAC. Pro ile M4A, OGG, diğer ses biçimleri ve videoların sesi de.</dd></div>
+          <div><dt>Kaydettikleri</dt><dd>Zamanlarıyla adlar, transkript, adlı altyazılar veya tek bir konuşmacının sesi.</dd></div>
+          <div><dt>Yapay zekâ çipi</dt><dd>Yeni Snapdragon telefonlarda yapay zekâ çipi Kim Ne Zaman Konuştu’yu hızlandırabilir: en hızlı yapay zekâ adımında <a href="../separate-vocals-and-music-on-phone/#ai-chip">81×’e kadar</a>.</dd></div>
+        </dl>
+      </section>
+      <figure>
+        <div class="shot" style="--ar:720/960"><picture><source type="image/avif" srcset="../../assets/screens/tool-isolate-440.avif 440w, ../../assets/screens/tool-isolate-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/tool-isolate-440.webp" srcset="../../assets/screens/tool-isolate-440.webp 440w, ../../assets/screens/tool-isolate-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="Ses, orijinal ve geri kalan her şey arasında geçiş düğmesi" loading="lazy" decoding="async"></picture></div>
+        <figcaption><b>Bir sesi ayır</b>, yalnızca tek konuşmacıyı tutar.</figcaption>
+      </figure>
+      <div class="rest">
+        <section>
+          <h2>Düzenleyicide</h2>
+          <p><b>Konuşmacıları bul</b>, kimin konuştuğunu zaman çizelgesinde işaretler. Adlar videonun üstünde de gösterilebilir.</p>
+        </section>
+        <section class="ask">
+          <h2>Sorular</h2>
+          <h3>Bir kişi iki konuşmacı olarak görünürse ne yapabilirim?</h3>
+          <p><b>Düzenle</b>’ye dokunun ve <b>Şununla aynı kişi</b> altında diğerini seçin. İkisinin bölümleri birleşir.</p>
+          <h3>İki kişi aynı anda konuşursa ne olur?</h3>
+          <p>O zaman bir konuşmacı için kaydettiğiniz seste ikisi de duyulmaya devam eder. <a href="../isolate-one-voice/">Konuşmacıyı Ayır</a> diğerini çıkarır.</p>
+        </section>
+        <section class="all">
+          <h2>14 aracın tümü</h2>
+          <dl>
+            <div><dt>Konuşma ve metin</dt><dd><ul><li><a href="../transcribe-audio-offline/">Konuşmadan Metne</a></li><li><a href="../add-captions-to-video-offline/">Altyazılar</a></li><li><a href="../translate-video-offline/">Çevir</a></li><li><a href="../add-punctuation-to-text/">Noktalama</a></li><li><a href="../identify-spoken-language/">Dili Tanı</a></li></ul></dd></div>
+            <div><dt>Sesler</dt><dd><ul><li><a href="../text-to-speech-offline/">Seslendir</a></li><li><a href="../text-to-speech-with-two-voices/">Diyalog</a></li><li><a href="../clone-voice-on-phone/">Ses Klonlama</a></li><li aria-current="true">Kim Ne Zaman Konuştu</li><li><a href="../isolate-one-voice/">Konuşmacıyı Ayır</a></li></ul></dd></div>
+            <div><dt>Ses</dt><dd><ul><li><a href="../remove-background-noise-offline/">Temizle</a></li><li><a href="../separate-vocals-and-music-on-phone/">Kaynak Ayrıştırma</a></li><li><a href="../what-sound-is-this/">Ses etiketleme</a></li><li><a href="../remove-silence-from-audio/">Konuşma etkinliği</a></li></ul></dd></div>
+          </dl>
+          <a class="what" href="../#tools">Hangi araç ne yapar</a>
+        </section>
+      </div>
+    </div>
+  </article>
+  <nav class="next" aria-labelledby="h-next">
+    <div class="box">
+      <h2 id="h-next">Okumaya devam edin</h2>
+      <ul>
+        <li><a href="../isolate-one-voice/">Kayıttan tek kişinin sesini ayırma<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="../transcribe-audio-offline/">Sesi çevrimdışı metne çevirme<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </nav>
+</main>
+<footer class="foot">
+  <div class="box">
+    <nav aria-label="Kılavuzlar"><b>Kılavuzlar</b><a href="../add-captions-to-video-offline/">Çevrimdışı altyazı ekleme</a><a href="../translate-video-offline/">Video çevirme</a><a href="../separate-vocals-and-music-on-phone/">Vokal ayırma</a><a href="../clone-voice-on-phone/">Ses klonlama</a><a href="../transcribe-audio-offline/">Sesi metne çevirme</a><a href="../text-to-speech-offline/">Metni sese çevirme</a><a href="../#tools">Tüm kılavuzlar</a></nav>
+    <span>XDcobra’dan VoiceLab</span>
+    <a href="../../privacy-policy.html?lang=tr">Gizlilik Politikası</a>
+    <a href="../../terms-of-use.html?lang=tr">Kullanım Koşulları</a>
+    <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+  </div>
+</footer>
+</body>
+</html>

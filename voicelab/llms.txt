@@ -6,7 +6,7 @@ Base URL: https://xdcobra.github.io/voicelab/
 Website languages: 
 
 - Offline: after the first start, the built-in models work without internet. Voice cloning, vocal separation and translation into Spanish, German or French need a model download first.
-- Privacy: recordings, videos and texts are not uploaded, and no account is needed. The app goes online for model downloads, purchases, ads, and usage and crash reports.
+- Privacy: recordings, videos and texts are not uploaded, and no account is needed. The app goes online for model downloads, purchases, ads, the free allowance, feedback, and usage and crash reports.
 - Languages: transcription understands about 99 languages. Speech is translated into English from these, and between English, Spanish, German and French. The built-in voices speak 31 languages, cloned voices English and Chinese.
 - Free: per run or editor project up to 4 minutes of sound or 1,500 characters; per month 40 minutes and 12,000 characters. Video export up to 1080p with a small mark.
 - Pro: no limits, no mark, no ads, more file formats, video export up to 4K.
@@ -14,22 +14,22 @@ Website languages:
 
 ## Tools
 
-All 14 run on the device. Input is a recording, a file or a clip from the app's History; text tools take typed text or a document.
+All 14 run on the device; each link is a guide with steps, languages, files and limits. Input is a recording, a file or a clip from the app's History; text tools take typed text or a document.
 
 - [Transcribe](transcribe-audio-offline/): speech, live or from a file, into text with times
 - [Subtitles](add-captions-to-video-offline/): a recording and its text into timed captions (SRT, VTT, ASS, TTML)
 - [Translate](translate-video-offline/): speech into text in another language
-- [Punctuation](./#tools): plain English or Chinese text into text with commas, full stops and, in English, capitals
-- [Language ID](./#tools): a recording into the languages spoken in it and when
+- [Punctuation](add-punctuation-to-text/): plain English or Chinese text into text with commas, full stops and, in English, capitals
+- [Language ID](identify-spoken-language/): a recording into the languages spoken in it and when
 - [Speak](text-to-speech-offline/): text or a document into spoken audio
-- [Dialogue](./#tools): a script into a spoken conversation, one voice per speaker
+- [Dialogue](text-to-speech-with-two-voices/): a script into a spoken conversation, one voice per speaker
 - [Voice cloning](clone-voice-on-phone/): a voice sample and a text into that text spoken in the voice of the sample
-- [Who spoke when](./#tools): a conversation into the parts of each speaker, with times
-- [Isolate speaker](./#tools): a mix of voices into the voice of one person
-- [Clean up](./#tools): a noisy recording into one with less noise
+- [Who spoke when](who-is-speaking-in-a-recording/): a conversation into the parts of each speaker, with times
+- [Isolate speaker](isolate-one-voice/): a mix of voices into the voice of one person
+- [Clean up](remove-background-noise-offline/): a noisy recording into one with less noise
 - [Source separation](separate-vocals-and-music-on-phone/): a song into vocals and instrumental
-- [Audio tagging](./#tools): a recording into the sounds heard in it, such as music, a dog or traffic, with times
-- [Speech activity](./#tools): a recording into the times where someone speaks
+- [Audio tagging](what-sound-is-this/): a recording into the sounds heard in it, such as music, a dog or traffic, with times
+- [Speech activity](remove-silence-from-audio/): a recording into the times where someone speaks
 
 ## AI chips
 
@@ -38,15 +38,6 @@ On newer Snapdragon phones, VoiceLab uses the AI chip, the NPU (through Qualcomm
 Up to 81×: Who spoke when. Up to 36×: Source separation. Up to 19×: Transcribe, Translate, Language ID. Up to 6.3×: Audio tagging. Measured for the fastest AI step of each tool, on a Galaxy S22+ with NPU Turbo against its processor.
 
 - [Up to 81× the speed with an AI chip](separate-vocals-and-music-on-phone/#ai-chip): the tools and how much faster they get
-
-## Guides
-
-- [Add captions to a video without internet](add-captions-to-video-offline/): steps in the editor, caption styles, SRT and VTT files
-- [Translate a video offline](translate-video-offline/): captions in another language, then a voice-over from them
-- [Separate vocals and music on your phone](separate-vocals-and-music-on-phone/): vocals and instrumental as two files, also inside a video
-- [Clone a voice on your phone](clone-voice-on-phone/): the sample, the languages and the rules
-- [Transcribe audio offline](transcribe-audio-offline/): languages, file formats and accuracy
-- [Turn text or a document into speech offline](text-to-speech-offline/): the 31 languages, PDF and e-books
 
 ## App
 

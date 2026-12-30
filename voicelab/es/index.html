@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoiceLab: editor de vídeo offline y 14 herramientas de voz</title>
-<meta name="description" content="Edita vídeo, sonido y voces en el móvil. VoiceLab escribe subtítulos, los traduce, los lee con una voz nueva y separa el habla de la música. La IA funciona sin conexión. Incluye 14 herramientas de voz.">
+<meta name="description" content="Edita vídeo, sonido y voces en el móvil: subtítulos, traducción, voces nuevas y separación de habla y música con IA sin conexión. Con 14 herramientas de voz.">
 <meta name="theme-color" content="#0B2118">
 <link rel="canonical" href="https://xdcobra.github.io/voicelab/es/">
 <link rel="describedby" type="text/markdown" href="https://xdcobra.github.io/voicelab/llms.txt">
@@ -133,7 +133,9 @@ header,main,footer{position:relative;z-index:1}
 .kit li h3{display:flex;align-items:center;gap:11px;padding:16px 18px 6px;font-size:1.1875rem}
 .kit svg.i{width:24px;height:24px;flex:none;color:var(--g)}
 .kit .more{display:flex;flex-direction:column;flex:1}
-.kit .more p{padding:0 18px 16px;color:#CFE3D7;font-size:1rem;line-height:1.45;flex:1}
+.kit .say{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:0 18px 8px}
+.kit .say a{display:inline-flex;align-items:center;min-height:44px}
+.kit .more p{color:#CFE3D7;font-size:1rem;line-height:1.45;flex:1}
 .kit .more .shot{border:0;border-top:1.5px solid var(--line);border-radius:0;box-shadow:none;aspect-ratio:720/860}
 .fan,.kit h3 small{display:none}
 .g1{--g:var(--green)}.g2{--g:var(--violet)}.g3{--g:var(--blue)}
@@ -192,7 +194,9 @@ header,main,footer{position:relative;z-index:1}
   .js .kit li.on .more{visibility:visible;opacity:1;transform:none;transition:opacity .22s var(--ease),transform .26s var(--ease),visibility 0s}
   .js .kit.key .more{transition:none!important}
   .js .kit .more .shot{height:100%;width:auto;aspect-ratio:720/1304;border:1.5px solid #3E6A55;border-radius:22px;order:-1;box-shadow:0 30px 50px -24px rgba(0,0,0,.7)}
-  .js .kit .more p{padding:0;font-size:clamp(1.125rem,1.7vw,1.5rem);line-height:1.4;color:var(--ink);max-width:19em}
+  .js .kit .say{display:block;padding:0}
+  .js .kit .say a{margin-top:6px}
+  .js .kit .more p{font-size:clamp(1.125rem,1.7vw,1.5rem);line-height:1.4;color:var(--ink);max-width:19em}
   .js .kit .fan{display:block;position:absolute;left:var(--pad);top:0;width:calc(var(--fan) - 6px);height:100%}
     .js .kit h3 small{display:block;margin-left:auto;white-space:nowrap;font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--g)}
   .fan svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -261,6 +265,7 @@ html:not(.js) .hero{background:url(../assets/wave-still.svg) 0 calc(100% - 20px)
 @media (max-width:19.9rem){.plans table{font-size:1rem}.plans th,.plans td{padding-inline:5px}}
 @media (max-width:18.6rem){.brand img{display:none}.btn{padding:0 12px;font-size:.8125rem}}
 @media (max-width:15.9rem){.plans table{font-size:.8125rem}}
+@media (max-width:12rem){.bar .btn{display:none}.foot a{min-width:0;overflow-wrap:anywhere}.points{grid-template-columns:minmax(0,1fr);width:auto}.hero *,.facts *{min-width:0}.facts dl>div,.facts .box{grid-template-columns:minmax(0,1fr)}.facts *,.plans *{overflow-wrap:anywhere}}
 /* Language menu and one-view suggestion */
 .bar .box{height:auto;min-height:64px;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
 .bar nav{flex-wrap:wrap}
@@ -291,10 +296,11 @@ body{overflow-wrap:anywhere}
 .points li,.all dt,.facts dd span,.nb{white-space:normal}
 main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
 html:lang(vi) body{font-family:system-ui,"Segoe UI",Arial,sans-serif}
-html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
 html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(zh) :is(h1,h2,h3,h4){word-break:keep-all;overflow-wrap:anywhere;overflow-wrap:anywhere}
 html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
 @media(max-width:58rem){.bar nav{display:none}}
 @media(max-width:34rem){
@@ -305,10 +311,12 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   .languages summary{padding-inline:9px;gap:7px}
   .bar .brand img{display:none}
   .bar .btn{margin-left:auto}
+  html:is(:lang(es),:lang(tr),:lang(vi)) .bar .btn{display:none} /* too long for one line */
   .bar .box:has(.btn) .languages{margin-left:auto}
   .bar .box:has(.btn) .brand{margin-right:0}
 }
 @media(max-width:23rem){
+  html:lang(zh) .hero h1{font-size:2.2rem}
   .bar .btn{display:none} /* the store buttons are right below */
   .all dl>div{grid-template-columns:1fr;gap:0}
   .chip ol>li{grid-template-columns:1fr}
@@ -320,6 +328,10 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
 <link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/">
 <link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/">
 <link rel="alternate" hreflang="es" href="https://xdcobra.github.io/voicelab/es/">
+<link rel="alternate" hreflang="tr" href="https://xdcobra.github.io/voicelab/tr/">
+<link rel="alternate" hreflang="vi" href="https://xdcobra.github.io/voicelab/vi/">
+<link rel="alternate" hreflang="ko" href="https://xdcobra.github.io/voicelab/ko/">
+<link rel="alternate" hreflang="zh" href="https://xdcobra.github.io/voicelab/zh/">
 <link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/voicelab/">
 <meta property="og:locale" content="es_ES">
 </head>
@@ -337,7 +349,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
     </nav>
     <details class="languages">
   <summary aria-label="Idioma · Español"><img class="flag" src="../assets/flags/es.webp" width="24" height="18" alt="">Español<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
-  <div><a href="../" lang="en" hreflang="en"><img class="flag" src="../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../de/" lang="de" hreflang="de"><img class="flag" src="../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="./" lang="es" hreflang="es" aria-current="page"><img class="flag" src="../assets/flags/es.webp" width="24" height="18" alt="">Español</a></div>
+  <div><a href="../" lang="en" hreflang="en"><img class="flag" src="../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../de/" lang="de" hreflang="de"><img class="flag" src="../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="./" lang="es" hreflang="es" aria-current="page"><img class="flag" src="../assets/flags/es.webp" width="24" height="18" alt="">Español</a><a href="../tr/" lang="tr" hreflang="tr"><img class="flag" src="../assets/flags/tr.svg" width="24" height="18" alt="">Türkçe</a><a href="../vi/" lang="vi" hreflang="vi"><img class="flag" src="../assets/flags/vn.svg" width="24" height="18" alt="">Tiếng Việt</a><a href="../ko/" lang="ko" hreflang="ko"><img class="flag" src="../assets/flags/kr.svg" width="24" height="18" alt="">한국어</a><a href="../zh/" lang="zh" hreflang="zh"><img class="flag" src="../assets/flags/cn.svg" width="24" height="18" alt="">中文</a></div>
 </details>
     <a class="btn" href="#get">Obtener la app</a>
   </div>
@@ -347,7 +359,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   const menu = document.querySelector('.languages')
   const choices = [...menu.querySelectorAll('a')]
   const hint = document.querySelector('.suggestion')
-  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español"}
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español", "tr": "Bu sayfayı Türkçe görüntüleyin", "vi": "Xem trang này bằng tiếng Việt", "ko": "이 페이지를 한국어로 보기", "zh": "用中文查看此页面"}
   const preferred = (navigator.languages || [navigator.language])
     .map(code => code.toLowerCase().split(/[-_]/)[0])
     .find(code => Object.hasOwn(messages, code))
@@ -386,10 +398,10 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
     <div class="box">
       <div class="say">
         <h1>Edita vídeo, sonido y voces. <span>Sin conexión.</span></h1>
-        <p class="lead">Subtítulos con IA, traducción y voces nuevas, en tu móvil.</p>
-        <ul class="points"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Funciona en modo avión</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></svg>Sin subidas</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>Habla 31 idiomas</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>Empieza gratis</li></ul>
+        <p class="lead">Subtítulos con IA, traducción y voces nuevas, directamente en tu teléfono.</p>
+        <ul class="points"><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Funciona en modo avión</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></svg>No se sube nada</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>Habla 31 idiomas</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>Empieza gratis</li></ul>
         <div class="stores">
-          <a href="https://apps.apple.com/app/id6761100598"><img src="../assets/badges/app-store-es.svg" width="119.66407" height="40" alt="Descargar en el App Store"></a>
+          <a href="https://apps.apple.com/app/id6761100598"><img src="../assets/badges/app-store-es.svg" width="119.66407" height="40" alt="Consíguelo en el App Store"></a>
           <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="../assets/badges/google-play-es.png" width="646" height="250" alt="Disponible en Google Play"></a>
         </div>
       </div>
@@ -411,14 +423,14 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
     <div class="box">
       <div class="head" data-wave="124 0 80 0; 100 34 90 .75" data-wave-small="130 60 70 0">
         <h2 id="h-editor">La IA trabaja en tu línea de tiempo</h2>
-        <p class="lead">Corta y mezcla a mano. Deja subtítulos, voces y sonido a la IA.</p>
+        <p class="lead">Corta y mezcla a mano. De los subtítulos, las voces y el sonido se ocupa la IA.</p>
       </div>
       <ul class="hang" data-wave="74 16 80 .75; 44 40 120 .7; 14 30 100 .75; -12 44 90 .7; -30 60 60 0" data-wave-small="104 20 70 .7; 50 40 80 .6; -10 34 80 .6; -50 60 60 0">
         <li><div class="shot" style="--ar:720/1130;--at:0"><picture><source type="image/avif" srcset="../assets/screens/captions-440.avif 440w, ../assets/screens/captions-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="../assets/screens/captions-440.webp" srcset="../assets/screens/captions-440.webp 440w, ../assets/screens/captions-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="Estilos de subtítulos en el editor, con dos idiomas en el vídeo" loading="lazy" decoding="async"></picture></div>
           <h3>Subtítulos a partir del sonido</h3><p>En dos idiomas y con tu estilo.</p></li>
         <li><div class="shot" style="--ar:720/1010;--at:0"><picture><source type="image/avif" srcset="../assets/screens/clone-voice-440.avif 440w, ../assets/screens/clone-voice-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="../assets/screens/clone-voice-440.webp" srcset="../assets/screens/clone-voice-440.webp 440w, ../assets/screens/clone-voice-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="Página de voz en off: copiar la voz de Emma del clip" loading="lazy" decoding="async"></picture></div>
-          <h3>Una voz nueva para cualquier línea</h3><p>Elige una o cópiala del clip.</p></li>
-        <li><div class="shot" style="--ar:720/960;--at:0"><picture><source type="image/avif" srcset="../assets/screens/split-440.avif 440w, ../assets/screens/split-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="../assets/screens/split-440.webp" srcset="../assets/screens/split-440.webp 440w, ../assets/screens/split-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="Línea de tiempo con una pista de voz y otra de música, hechas de un clip" loading="lazy" decoding="async"></picture></div>
+          <h3>Una voz nueva para cualquier frase</h3><p>Elige una o cópiala del clip.</p></li>
+        <li><div class="shot" style="--ar:720/960;--at:0"><picture><source type="image/avif" srcset="../assets/screens/split-440.avif 440w, ../assets/screens/split-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="../assets/screens/split-440.webp" srcset="../assets/screens/split-440.webp 440w, ../assets/screens/split-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="Línea de tiempo con una pista de voz y otra de música, sacadas de un clip" loading="lazy" decoding="async"></picture></div>
           <h3>Habla y música por separado</h3><p>Quédate con la conversación, cambia la canción.</p></li>
         <li><div class="shot" style="--ar:720/1210;--at:100%"><picture><source type="image/avif" srcset="../assets/screens/export-440.avif 440w, ../assets/screens/export-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="../assets/screens/export-440.webp" srcset="../assets/screens/export-440.webp 440w, ../assets/screens/export-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="1456" alt="Página de exportación con calidad, tipo de archivo y subtítulos por idioma" loading="lazy" decoding="async"></picture></div>
           <h3>Exporta lo que necesitas</h3><p>Vídeo, solo sonido o solo texto.</p></li>
@@ -429,7 +441,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
         <div class="ruler"><h3>Qué puede hacer el editor</h3><b><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg> lo hace la IA</b></div>
         <div class="parts">
           <div style="--c:#B99BFF"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM7 13h4M13 13h4"/></svg>Subtítulos</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Subtítulos automáticos</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Subtítulos desde un guion</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Traducir</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Corregir puntuación</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Detectar idiomas</li><li>Dos idiomas a la vez</li></ul></div>
-          <div style="--c:#64D2FF"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM16 6.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5M13.5 15c3 0 5 1.5 6 4"/></svg>Hablantes</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Buscar hablantes</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Extraer un hablante</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Cambiar una voz</li><li>Nombres en el vídeo</li><li>Encuadrar por hablante</li></ul></div>
+          <div style="--c:#64D2FF"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM16 6.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5M13.5 15c3 0 5 1.5 6 4"/></svg>Hablantes</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Buscar hablantes</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Extraer un hablante</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Cambiar la voz</li><li>Nombres en el vídeo</li><li>Encuadrar por hablante</li></ul></div>
           <div style="--c:#3BD879"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>Voz</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Voz en off desde texto</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Voz clonada</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Voces del diálogo</li><li>Graba la tuya</li><li>Ajustar las líneas a su tiempo</li></ul></div>
           <div style="--c:#F2B45C"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-2.5-2.5M19 16a2.5 2.5 0 1 1-2.5-2.5"/></svg>Sonido</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Limpiar la voz</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Separar voz y música</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Quitar pausas</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Buscar sonidos</li><li>Fundidos y puntos de volumen</li><li>Más bajo mientras alguien habla</li></ul></div>
           <div style="--c:#8FD3B4"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/></svg>Imagen</h4><ul><li>Dividir, recortar y encuadrar</li><li>Capas, imagen en imagen, cuadrícula</li><li>Velocidad de 0,25× a 4×</li><li>9:16, 1:1, 4:5 y 16:9</li><li>Fondo desenfocado</li><li>Texto en el vídeo</li></ul></div>
@@ -443,7 +455,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
     <div class="box">
       <div class="head" data-wave="-34 0 40 0" data-wave-small="-50 -40 40 0; -12 -26 34 .8; 50 -24 34 .8; 112 -28 40 .8">
         <h2 id="h-tools">14 herramientas para cuando solo necesitas una cosa</h2>
-        <p class="lead">Sin necesidad de un proyecto.</p>
+        <p class="lead">Sin crear un proyecto.</p>
       </div>
     </div>
     <div class="kit" id="kit">
@@ -451,100 +463,100 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
         <div class="fan" aria-hidden="true" data-wave="-20 50 90 .0; -6 50 60 .9; e-3 50 4 .9" data-wave-small="-"><svg viewBox="0 0 182 14.8" preserveAspectRatio="none"><path class="g1" d="M-6 7.4C60 7.4 80 0.50 182 0.50"/><path class="g1" d="M-6 7.4C60 7.4 80 1.50 182 1.50"/><path class="g1" d="M-6 7.4C60 7.4 80 2.50 182 2.50"/><path class="g1" d="M-6 7.4C60 7.4 80 3.50 182 3.50"/><path class="g1" d="M-6 7.4C60 7.4 80 4.50 182 4.50"/><path class="g2" d="M-6 7.4C60 7.4 80 5.90 182 5.90"/><path class="g2" d="M-6 7.4C60 7.4 80 6.90 182 6.90"/><path class="g2" d="M-6 7.4C60 7.4 80 7.90 182 7.90"/><path class="g2" d="M-6 7.4C60 7.4 80 8.90 182 8.90"/><path class="g2" d="M-6 7.4C60 7.4 80 9.90 182 9.90"/><path class="g3" d="M-6 7.4C60 7.4 80 11.30 182 11.30"/><path class="g3" d="M-6 7.4C60 7.4 80 12.30 182 12.30"/><path class="g3" d="M-6 7.4C60 7.4 80 13.30 182 13.30"/><path class="g3" d="M-6 7.4C60 7.4 80 14.30 182 14.30"/></svg></div>
       <ol aria-label="Las 14 herramientas">
         <li class="g1">
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Transcribir</span><small>Voz y texto</small></h3>
+          <h3 id="t-transcribe"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Transcribir</span><small>Voz y texto</small></h3>
           <div class="more">
-            <p>Convierte el habla en texto, en directo o desde un archivo.</p>
+            <div class="say"><p>Convierte el habla en texto, en directo o desde un archivo.</p><a id="g-transcribe" href="transcribe-audio-offline/" aria-labelledby="g-transcribe t-transcribe">Paso a paso</a></div>
             <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-transcribe-440.avif 440w, ../assets/screens/tool-transcribe-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-transcribe-440.webp" srcset="../assets/screens/tool-transcribe-440.webp 440w, ../assets/screens/tool-transcribe-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Transcripción de una reunión, con forma de onda, botón de reproducción y líneas con tiempo" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g1">
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM7 13h4M13 13h4M7 16h7"/></svg><span>Subtítulos</span></h3>
+          <h3 id="t-subtitles"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM7 13h4M13 13h4M7 16h7"/></svg><span>Subtítulos</span></h3>
           <div class="more">
-            <p>Ajusta tu texto a una grabación como subtítulos con tiempos.</p>
+            <div class="say"><p>Convierte tu texto y una grabación en subtítulos sincronizados.</p><a id="g-subtitles" href="add-captions-to-video-offline/" aria-labelledby="g-subtitles t-subtitles">Paso a paso</a></div>
             <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-subtitles-440.avif 440w, ../assets/screens/tool-subtitles-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-subtitles-440.webp" srcset="../assets/screens/tool-subtitles-440.webp 440w, ../assets/screens/tool-subtitles-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Once subtítulos con hora de inicio, cada uno con un lápiz para editarlo" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g1">
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M8 4v2M6 6c0 4 3 7 6 8M10 6c-1 3-3 6-6 8M13 20l4-9 4 9M14.5 17h5"/></svg><span>Traducir</span></h3>
+          <h3 id="t-translate"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M8 4v2M6 6c0 4 3 7 6 8M10 6c-1 3-3 6-6 8M13 20l4-9 4 9M14.5 17h5"/></svg><span>Traducir</span></h3>
           <div class="more">
-            <p>Escribe un mensaje de voz extranjero en tu idioma.</p>
+            <div class="say"><p>Escribe en tu idioma un mensaje de voz en otra lengua.</p><a id="g-translate" href="translate-video-offline/" aria-labelledby="g-translate t-translate">Paso a paso</a></div>
             <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-translate-440.avif 440w, ../assets/screens/tool-translate-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-translate-440.webp" srcset="../assets/screens/tool-translate-440.webp 440w, ../assets/screens/tool-translate-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Un mensaje de voz en alemán con su traducción al inglés" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g1">
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v9M8 18v1M15 8a2 2 0 1 1 1 4l-1 3"/></svg><span>Puntuación</span></h3>
+          <h3 id="t-punctuation"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v9M8 18v1M15 8a2 2 0 1 1 1 4l-1 3"/></svg><span>Puntuación</span></h3>
           <div class="more">
-            <p>Añade comas, puntos y mayúsculas.</p>
+            <div class="say"><p>Añade comas, puntos y mayúsculas.</p><a id="g-punctuation" href="add-punctuation-to-text/" aria-labelledby="g-punctuation t-punctuation">Paso a paso</a></div>
             <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-punctuation-440.avif 440w, ../assets/screens/tool-punctuation-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-punctuation-440.webp" srcset="../assets/screens/tool-punctuation-440.webp 440w, ../assets/screens/tool-punctuation-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Texto con la puntuación añadida marcada en verde" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g1">
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg><span>Identificación de idioma</span></h3>
+          <h3 id="t-language"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg><span>Identificación de idioma</span></h3>
           <div class="more">
-            <p>Te dice qué idiomas se hablan.</p>
+            <div class="say"><p>Te dice qué idiomas se hablan.</p><a id="g-language" href="identify-spoken-language/" aria-labelledby="g-language t-language">Paso a paso</a></div>
             <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-language-440.avif 440w, ../assets/screens/tool-language-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-language-440.webp" srcset="../assets/screens/tool-language-440.webp 440w, ../assets/screens/tool-language-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Un clip con partes en alemán, español e inglés en una barra de color" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g2 gap">
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>Hablar</span><small>Voces</small></h3>
+          <h3 id="t-speak"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>Hablar</span><small>Voces</small></h3>
           <div class="more">
-            <p>Lee textos y documentos en voz alta, en 31 idiomas.</p>
+            <div class="say"><p>Lee textos y documentos en voz alta, en 31 idiomas.</p><a id="g-speak" href="text-to-speech-offline/" aria-labelledby="g-speak t-speak">Paso a paso</a></div>
             <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-speak-440.avif 440w, ../assets/screens/tool-speak-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-speak-440.webp" srcset="../assets/screens/tool-speak-440.webp 440w, ../assets/screens/tool-speak-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Audio terminado, con forma de onda y el texto para seguirlo" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g2">
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h10v7H8l-4 3zM14 9h6v7l-3-2h-5v-2"/></svg><span>Diálogo</span></h3>
+          <h3 id="t-dialogue"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h10v7H8l-4 3zM14 9h6v7l-3-2h-5v-2"/></svg><span>Diálogo</span></h3>
           <div class="more">
-            <p>Da una voz a cada hablante de tu guion.</p>
+            <div class="say"><p>Da una voz a cada hablante de tu guion.</p><a id="g-dialogue" href="text-to-speech-with-two-voices/" aria-labelledby="g-dialogue t-dialogue">Paso a paso</a></div>
             <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-dialogue-440.avif 440w, ../assets/screens/tool-dialogue-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-dialogue-440.webp" srcset="../assets/screens/tool-dialogue-440.webp 440w, ../assets/screens/tool-dialogue-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Un diálogo entre Emma y Ben, con sus líneas en una línea de tiempo" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g2">
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM3 20c1-4 3.5-6 6-6s5 2 6 6M16 6c2 1 2 5 0 6M18.5 4c3.5 2 3.5 8 0 10"/></svg><span>Clonación de voz</span></h3>
+          <h3 id="t-cloning"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM3 20c1-4 3.5-6 6-6s5 2 6 6M16 6c2 1 2 5 0 6M18.5 4c3.5 2 3.5 8 0 10"/></svg><span>Clonación de voz</span></h3>
           <div class="more">
-            <p>Copia una voz a partir de 10 a 20 segundos. La tuya, o con permiso.</p>
+            <div class="say"><p>Copia una voz a partir de 10 a 20 segundos. La tuya, u otra con permiso.</p><a id="g-cloning" href="clone-voice-on-phone/" aria-labelledby="g-cloning t-cloning">Paso a paso</a></div>
             <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-cloning-440.avif 440w, ../assets/screens/tool-cloning-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-cloning-440.webp" srcset="../assets/screens/tool-cloning-440.webp 440w, ../assets/screens/tool-cloning-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Clonación de voz, con la muestra arriba y el texto nuevo debajo" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g2">
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM16 6.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5M13.5 15c3 0 5 1.5 6 4"/></svg><span>Quién habló y cuándo</span></h3>
+          <h3 id="t-who"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM16 6.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5M13.5 15c3 0 5 1.5 6 4"/></svg><span>Quién habló y cuándo</span></h3>
           <div class="more">
-            <p>Separa una conversación por hablante.</p>
+            <div class="say"><p>Separa una conversación por hablantes.</p><a id="g-who" href="who-is-speaking-in-a-recording/" aria-labelledby="g-who t-who">Paso a paso</a></div>
             <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-who-440.avif 440w, ../assets/screens/tool-who-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-who-440.webp" srcset="../assets/screens/tool-who-440.webp 440w, ../assets/screens/tool-who-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Dos hablantes, con sus partes de la conversación en dos pistas" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g2">
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM5 20c1.5-4 4-6 7-6s5.5 2 7 6M3 4h3M18 4h3M3 4v3M21 4v3"/></svg><span>Aislar hablante</span></h3>
+          <h3 id="t-isolate"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM5 20c1.5-4 4-6 7-6s5.5 2 7 6M3 4h3M18 4h3M3 4v3M21 4v3"/></svg><span>Aislar hablante</span></h3>
           <div class="more">
-            <p>Conserva una voz, aunque otras hablen encima.</p>
+            <div class="say"><p>Conserva una voz, aunque otros hablen encima.</p><a id="g-isolate" href="isolate-one-voice/" aria-labelledby="g-isolate t-isolate">Paso a paso</a></div>
             <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-isolate-440.avif 440w, ../assets/screens/tool-isolate-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-isolate-440.webp" srcset="../assets/screens/tool-isolate-440.webp 440w, ../assets/screens/tool-isolate-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Selector entre la voz, el original y todo lo demás" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g3 gap">
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg><span>Limpiar</span><small>Audio</small></h3>
+          <h3 id="t-cleanup"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg><span>Limpiar</span><small>Audio</small></h3>
           <div class="more">
-            <p>Quita el ruido de una grabación.</p>
+            <div class="say"><p>Quita el ruido de una grabación.</p><a id="g-cleanup" href="remove-background-noise-offline/" aria-labelledby="g-cleanup t-cleanup">Paso a paso</a></div>
             <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-cleanup-440.avif 440w, ../assets/screens/tool-cleanup-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-cleanup-440.webp" srcset="../assets/screens/tool-cleanup-440.webp 440w, ../assets/screens/tool-cleanup-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Selector de antes y después sobre la forma de onda de una grabación limpia" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g3">
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6M17 14l3 3-3 3"/></svg><span>Separación de fuentes</span></h3>
+          <h3 id="t-separation"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6M17 14l3 3-3 3"/></svg><span>Separación de fuentes</span></h3>
           <div class="more">
-            <p>Separa la voz y la música.</p>
+            <div class="say"><p>Separa la voz y la música.</p><a id="g-separation" href="separate-vocals-and-music-on-phone/" aria-labelledby="g-separation t-separation">Paso a paso</a></div>
             <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-separation-440.avif 440w, ../assets/screens/tool-separation-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-separation-440.webp" srcset="../assets/screens/tool-separation-440.webp 440w, ../assets/screens/tool-separation-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Selector entre voz, original e instrumental" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g3">
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9zM8 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg><span>Etiquetado de audio</span></h3>
+          <h3 id="t-tagging"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9zM8 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg><span>Etiquetado de audio</span></h3>
           <div class="more">
-            <p>Reconoce sonidos y cuándo ocurren.</p>
+            <div class="say"><p>Reconoce sonidos y cuándo ocurren.</p><a id="g-tagging" href="what-sound-is-this/" aria-labelledby="g-tagging t-tagging">Paso a paso</a></div>
             <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-tagging-440.avif 440w, ../assets/screens/tool-tagging-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-tagging-440.webp" srcset="../assets/screens/tool-tagging-440.webp 440w, ../assets/screens/tool-tagging-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Línea de tiempo con una parte de habla y otra de música" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li class="g3">
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-5 3 10 3-8 2 3h5"/></svg><span>Actividad de voz</span></h3>
+          <h3 id="t-activity"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-5 3 10 3-8 2 3h5"/></svg><span>Actividad de voz</span></h3>
           <div class="more">
-            <p>Encuentra el habla y la guarda sin pausas.</p>
+            <div class="say"><p>Encuentra las partes habladas y las guarda sin pausas.</p><a id="g-activity" href="remove-silence-from-audio/" aria-labelledby="g-activity t-activity">Paso a paso</a></div>
             <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/tool-activity-440.avif 440w, ../assets/screens/tool-activity-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="../assets/screens/tool-activity-440.webp" srcset="../assets/screens/tool-activity-440.webp 440w, ../assets/screens/tool-activity-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1304" alt="Forma de onda con el habla en verde, y las cifras de habla, pausas y partes" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
@@ -556,15 +568,15 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   <section class="facts" id="private" aria-labelledby="h-private">
     <div class="box">
       <div class="stay" data-wave="e-20 -20 4 0; 150 -30 50 0; 104 -24 44 .8; 70 -20 38 .8; 36 -20 38 .8; -10 -14 50 .8; -40 30 60 0" data-wave-small="140 -16 40 0; 106 -14 34 .8; 50 -13 34 .8; -12 -14 34 .8; -50 20 40 0">
-        <h2 id="h-private">Tus grabaciones se quedan en el móvil</h2>
-        <p>La IA funciona en el dispositivo, incluso en un avión. Tus vídeos, audios y textos no se suben, y no necesitas una cuenta.</p>
-        <p class="fine">Solo se conecta para descargar modelos, compras, anuncios e informes de uso y de fallos. <a href="../privacy-policy.html?lang=es">Política de privacidad</a></p>
+        <h2 id="h-private">Tus grabaciones se quedan en tu teléfono</h2>
+        <p>La IA funciona en el propio dispositivo, incluso en un avión. Tus vídeos, audios y textos no se suben, y no necesitas una cuenta.</p>
+        <p class="fine">VoiceLab se conecta para descargar modelos, para compras, anuncios, la cuota de Free y tus comentarios, y para enviar informes de uso y de fallos. <a href="../privacy-policy.html?lang=es">Política de privacidad</a></p>
       </div>
       <dl>
         <div><dt>Abre</dt><dd>Audio, vídeo, texto, PDF y <span>libros electrónicos</span></dd></div>
         <div><dt>Guarda</dt><dd>Audio, vídeo, subtítulos y texto</dd></div>
         <div><dt>Biblioteca</dt><dd>Más voces, idiomas y modelos para descargar</dd></div>
-        <div><dt>App en</dt><dd lang="en">English, <span lang="de">Deutsch</span>, <span lang="es">Español</span>, <span lang="tr">Türkçe</span>, <span lang="vi">Tiếng Việt</span>, <span lang="ko">한국어</span>, <span lang="zh">中文</span></dd></div>
+        <div><dt>Idiomas de la app</dt><dd lang="en">English, <span lang="de">Deutsch</span>, <span lang="es">Español</span>, <span lang="tr">Türkçe</span>, <span lang="vi">Tiếng Việt</span>, <span lang="ko">한국어</span>, <span lang="zh">中文</span></dd></div>
       </dl>
     </div>
   </section>
@@ -573,24 +585,24 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   <section class="speed" id="ai-chip" aria-labelledby="h-speed">
     <div class="box">
       <div class="head">
-        <h2 id="h-speed">IA sin conexión hasta 81× más rápida</h2>
-        <p class="lead">El chip de IA de los Snapdragon más recientes puede encargarse del trabajo del procesador.</p>
+        <h2 id="h-speed">IA sin conexión a una velocidad de hasta 81×</h2>
+        <p class="lead">En los teléfonos Snapdragon más recientes, el chip de IA puede hacer el trabajo del procesador.</p>
       </div>
       <ul class="bars" role="list">
         <li class="cpu" style="--v:0.0123">Procesador <div><i></i><b>1×</b></div></li>
         <li style="--v:1.0000">Quién habló y cuándo <div><i></i><b>81×</b></div></li>
         <li style="--v:0.4457">Separación de fuentes <div><i></i><b>36×</b></div></li>
         <li style="--v:0.2405">Transcribir, Traducir, Identificación de idioma <div><i></i><b>19×</b></div></li>
-        <li style="--v:0.0773">Etiquetado de audio <div><i></i><b>6.3×</b></div></li>
+        <li style="--v:0.0773">Etiquetado de audio <div><i></i><b>6,3×</b></div></li>
       </ul>
-      <p class="fine">Medido en el paso de IA más rápido de cada herramienta, en un Galaxy S22+ con NPU Turbo frente a su procesador. En iPhone y iPad puedes elegir Core ML. Todo funciona también sin chip de IA.</p>
+      <p class="fine">Medido en el paso de IA más rápido de cada herramienta, en un Galaxy S22+ con NPU Turbo, comparado con su procesador. En iPhone y iPad puedes elegir Core ML. Todo funciona también sin chip de IA.</p>
     </div>
   </section>
   <!-- ai-chip:end -->
 
   <section class="plans" aria-labelledby="h-plans">
     <div class="box">
-      <h2 id="h-plans" data-wave="-40 60 80 0">Empieza en Free, sin límites en Pro</h2>
+      <h2 id="h-plans" data-wave="-40 60 80 0">Empieza gratis, sin límites con Pro</h2>
       <table>
         <thead><tr><th><span class="vh">Qué obtienes</span></th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
         <tbody>
@@ -609,7 +621,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
       <img class="icon" src="../assets/icon/icon.svg" width="112" height="112" alt="">
       <h2 id="h-get">Abre tu primer clip en VoiceLab</h2>
       <div class="stores">
-        <a href="https://apps.apple.com/app/id6761100598"><img src="../assets/badges/app-store-es.svg" width="119.66407" height="40" alt="Descargar en el App Store"></a>
+        <a href="https://apps.apple.com/app/id6761100598"><img src="../assets/badges/app-store-es.svg" width="119.66407" height="40" alt="Consíguelo en el App Store"></a>
         <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="../assets/badges/google-play-es.png" width="646" height="250" alt="Disponible en Google Play"></a>
       </div>
     </div>
@@ -617,7 +629,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
 </main>
 <footer class="foot">
   <div class="box">
-    <nav aria-label="Guías"><b>Guías</b><a href="add-captions-to-video-offline/">Añadir subtítulos sin conexión</a><a href="translate-video-offline/">Traducir un vídeo</a><a href="separate-vocals-and-music-on-phone/">Separar voces</a><a href="clone-voice-on-phone/">Clonar una voz</a><a href="transcribe-audio-offline/">Transcribir audio</a><a href="text-to-speech-offline/">Texto a voz</a></nav>
+    <nav aria-label="Guías"><b>Guías</b><a href="add-captions-to-video-offline/">Añadir subtítulos sin conexión</a><a href="translate-video-offline/">Traducir un vídeo</a><a href="separate-vocals-and-music-on-phone/">Separar voz y música</a><a href="clone-voice-on-phone/">Clonar una voz</a><a href="transcribe-audio-offline/">Transcribir audio</a><a href="text-to-speech-offline/">Texto a voz</a><a href="#tools">Todas las guías</a></nav>
     <span>VoiceLab de XDcobra</span>
     <a href="../privacy-policy.html?lang=es">Política de privacidad</a>
     <a href="../terms-of-use.html?lang=es">Condiciones de uso</a>

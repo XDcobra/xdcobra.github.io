@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<!-- localized by i18n.py -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wer spricht in der Aufnahme? Offline erkennen | VoiceLab</title>
+<meta name="description" content="Sieh, wer in einem Meeting oder Interview wann spricht, und hol dir ein Transkript mit Namen. „Wer sprach wann“ in VoiceLab läuft auf dem Handy, ohne Upload.">
+<meta name="theme-color" content="#0B2118">
+<link rel="canonical" href="https://xdcobra.github.io/voicelab/de/who-is-speaking-in-a-recording/">
+<link rel="describedby" type="text/markdown" href="https://xdcobra.github.io/voicelab/llms.txt">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VoiceLab">
+<meta property="og:url" content="https://xdcobra.github.io/voicelab/de/who-is-speaking-in-a-recording/">
+<meta property="og:title" content="Wer spricht in der Aufnahme?">
+<meta property="og:description" content="Sieh, wer in einem Meeting oder Interview wann spricht, und hol dir ein Transkript mit Namen. „Wer sprach wann“ in VoiceLab läuft auf dem Handy, ohne Upload.">
+<meta property="og:image" content="https://xdcobra.github.io/voicelab/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VoiceLab-Editor auf einem Handy mit Untertiteln, Stimme und Musik auf der Timeline">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/fonts/wix-madefor-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VoiceLab", "item": "https://xdcobra.github.io/voicelab/de/"}, {"@type": "ListItem", "position": 2, "name": "Wer spricht", "item": "https://xdcobra.github.io/voicelab/de/who-is-speaking-in-a-recording/"}], "inLanguage": "de"}</script>
+<link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/who-is-speaking-in-a-recording/">
+<link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/who-is-speaking-in-a-recording/">
+<link rel="alternate" hreflang="es" href="https://xdcobra.github.io/voicelab/es/who-is-speaking-in-a-recording/">
+<link rel="alternate" hreflang="tr" href="https://xdcobra.github.io/voicelab/tr/who-is-speaking-in-a-recording/">
+<link rel="alternate" hreflang="vi" href="https://xdcobra.github.io/voicelab/vi/who-is-speaking-in-a-recording/">
+<link rel="alternate" hreflang="ko" href="https://xdcobra.github.io/voicelab/ko/who-is-speaking-in-a-recording/">
+<link rel="alternate" hreflang="zh" href="https://xdcobra.github.io/voicelab/zh/who-is-speaking-in-a-recording/">
+<link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/voicelab/who-is-speaking-in-a-recording/">
+<meta property="og:locale" content="de_DE">
+<style>
+/* Language menu and one-view suggestion */
+.bar .box{height:auto;min-height:64px;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
+.bar nav{flex-wrap:wrap}
+.bar .btn{white-space:normal;max-width:100%;justify-content:center;text-align:center}
+.languages{position:relative;max-width:100%;font-weight:550}
+.languages summary{display:flex;align-items:center;gap:10px;padding:6px 13px;min-height:44px;border:1.5px solid currentColor;border-radius:10px;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}
+.languages svg{flex:none;margin-left:auto}
+.languages .flag{flex:none;width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0003;object-fit:cover}
+.languages[open] svg{transform:rotate(180deg)}
+.languages div{position:absolute;z-index:2;right:0;top:calc(100% + 4px);min-width:100%;width:max-content;max-width:calc(100vw - 32px);max-height:60dvh;overflow:auto;border-radius:10px;background:#fff;color:#112219;box-shadow:0 6px 24px #0005}
+.languages a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;text-decoration:none}
+.languages a[aria-current],.languages a:hover{background:#e7eee9;font-weight:700}
+.languages a:focus-visible{outline:3px solid #1359ad;outline-offset:-4px}
+.languages summary:focus-visible,.suggestion :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.languages summary:hover{background:#ffffff19}
+.suggestion:not([hidden]){display:flex;justify-content:center;align-items:center;background:#fff;color:#112219;padding-inline:12px;gap:8px}
+.suggestion a,.suggestion button{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:inherit}
+.suggestion button{border:0;background:none;font-size:1.5rem;cursor:pointer}
+body{overflow-wrap:anywhere}
+.hero h1 span{max-width:100%}
+.js .kit li.on h3 button{transform:none}
+@media(max-width:14rem){.hero h1{font-size:1.75rem}}
+@media(min-width:900px){
+  .js .kit h3 button{min-height:var(--rh);height:auto}
+  .js .kit h3 small{white-space:normal}
+}
+.points li,.all dt,.facts dd span,.nb{white-space:normal}
+main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
+html:lang(vi) body{font-family:system-ui,"Segoe UI",Arial,sans-serif}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
+html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(zh) :is(h1,h2,h3,h4){word-break:keep-all;overflow-wrap:anywhere;overflow-wrap:anywhere}
+html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
+@media(max-width:58rem){.bar nav{display:none}}
+@media(max-width:34rem){
+  html{scroll-padding-top:84px}
+  .bar .box{gap:6px 8px;padding-block:6px}
+  .bar .brand{gap:6px}
+  .bar .btn{padding:4px 12px}
+  .languages summary{padding-inline:9px;gap:7px}
+  .bar .brand img{display:none}
+  .bar .btn{margin-left:auto}
+  html:is(:lang(es),:lang(tr),:lang(vi)) .bar .btn{display:none} /* too long for one line */
+  .bar .box:has(.btn) .languages{margin-left:auto}
+  .bar .box:has(.btn) .brand{margin-right:0}
+}
+@media(max-width:23rem){
+  html:lang(zh) .hero h1{font-size:2.2rem}
+  .bar .btn{display:none} /* the store buttons are right below */
+  .all dl>div{grid-template-columns:1fr;gap:0}
+  .chip ol>li{grid-template-columns:1fr}
+  .speed .bars div{flex-wrap:wrap}
+}
+@media print{.languages,.suggestion{display:none!important}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="suggestion" hidden><a></a><button type="button" aria-label="Schließen">×</button></div>
+<header class="bar">
+  <div class="box">
+    <a class="brand" href="../"><img src="../../assets/icon/icon.svg" width="34" height="34" alt="">VoiceLab</a>
+    <nav aria-label="Hauptmenü">
+      <a href="../#editor">Editor</a>
+      <a href="../#tools">Tools</a>
+      <a href="../#private">Datenschutz</a>
+    </nav>
+    <details class="languages">
+  <summary aria-label="Sprache · Deutsch"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
+  <div><a href="../../who-is-speaking-in-a-recording/" lang="en" hreflang="en"><img class="flag" src="../../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="./" lang="de" hreflang="de" aria-current="page"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="../../es/who-is-speaking-in-a-recording/" lang="es" hreflang="es"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español</a><a href="../../tr/who-is-speaking-in-a-recording/" lang="tr" hreflang="tr"><img class="flag" src="../../assets/flags/tr.svg" width="24" height="18" alt="">Türkçe</a><a href="../../vi/who-is-speaking-in-a-recording/" lang="vi" hreflang="vi"><img class="flag" src="../../assets/flags/vn.svg" width="24" height="18" alt="">Tiếng Việt</a><a href="../../ko/who-is-speaking-in-a-recording/" lang="ko" hreflang="ko"><img class="flag" src="../../assets/flags/kr.svg" width="24" height="18" alt="">한국어</a><a href="../../zh/who-is-speaking-in-a-recording/" lang="zh" hreflang="zh"><img class="flag" src="../../assets/flags/cn.svg" width="24" height="18" alt="">中文</a></div>
+</details>
+    <a class="btn" href="#get">App holen</a>
+  </div>
+</header>
+<script>
+(() => {
+  const menu = document.querySelector('.languages')
+  const choices = [...menu.querySelectorAll('a')]
+  const hint = document.querySelector('.suggestion')
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español", "tr": "Bu sayfayı Türkçe görüntüleyin", "vi": "Xem trang này bằng tiếng Việt", "ko": "이 페이지를 한국어로 보기", "zh": "用中文查看此页面"}
+  const preferred = (navigator.languages || [navigator.language])
+    .map(code => code.toLowerCase().split(/[-_]/)[0])
+    .find(code => Object.hasOwn(messages, code))
+  const link = choices.find(a => a.lang === preferred)
+  const update = () => {
+    for (const a of choices) a.hash = location.hash
+    if (link) hint.querySelector('a').href = link.href
+  }
+  update()
+  addEventListener('hashchange', update)
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
+  hint.querySelector('button').onclick = () => { hint.hidden = true }
+  if (link && !link.hasAttribute('aria-current') &&
+      (!document.referrer || new URL(document.referrer).origin !== location.origin)) {
+    const a = hint.querySelector('a')
+    a.lang = preferred
+    a.textContent = messages[preferred]
+    hint.hidden = false
+  }
+})()
+
+</script>
+<main id="main" style="--wx:-2360px">
+  <article class="box">
+    <nav class="crumbs" aria-label="Du bist hier"><ol><li><a href="../">VoiceLab</a></li><li aria-current="page">Wer spricht</li></ol></nav>
+    <div class="part top">
+      <div class="head">
+        <h1>Wer spricht in der Aufnahme?</h1>
+        <p class="answer">„Wer sprach wann“ in VoiceLab hält die Stimmen in einem Gespräch auseinander und zeigt, wer wann redet. Die Namen trägst du ein. Vor der ersten Nutzung lädst du ein Modell, danach klappt es offline. Free reicht für 4 Minuten pro Aufnahme und 40 Minuten im Monat.</p>
+        <div class="stores" id="get">
+          <a href="https://apps.apple.com/app/id6761100598"><img src="../../assets/badges/app-store-de.svg" width="119.66407" height="40" alt="Laden im App Store"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="../../assets/badges/google-play-de.png" width="646" height="250" alt="Jetzt bei Google Play"></a>
+        </div>
+      </div>
+      <section class="how">
+        <h2>Ein Gespräch nach Sprechern aufteilen</h2>
+        <ol class="steps">
+          <li>Öffne auf der Startseite <b>Wer sprach wann</b>.</li>
+          <li>Tippe beim ersten Mal auf <b>Holen</b>, um ein Modell zu laden.</li>
+          <li>Tippe auf <b>Aufnahme</b> oder wähle Audio unter <b>Datei</b> oder <b>Verlauf</b>. Du kannst auch aus einer anderen App eine Datei an VoiceLab teilen.</li>
+          <li>Wenn du weißt, wie viele Personen sprechen, stell die Anzahl unter <b>Modell &amp; Einstellungen</b> ein. Die meisten Modelle sind dann genauer.</li>
+          <li>Tippe auf <b>Sprecher finden</b>. Tippe dann auf einen Namen, um nur diese Person zu hören, oder auf <b>Bearbeiten</b>, um den Namen zu ändern.</li>
+        </ol>
+      </section>
+      <figure>
+        <div class="shot" style="--ar:720/1150"><picture><source type="image/avif" srcset="../../assets/screens/tool-who-440.avif 440w, ../../assets/screens/tool-who-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/tool-who-440.webp" srcset="../../assets/screens/tool-who-440.webp 440w, ../../assets/screens/tool-who-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="Wer sprach wann: zwei Sprecher mit ihrem Anteil am Gespräch und ihren Teilen auf zwei Spuren" fetchpriority="high"></picture></div>
+        <figcaption>Jeder Sprecher hat eine Spur.</figcaption>
+      </figure>
+    </div>
+    <div class="part more">
+      <section class="know">
+        <h2>Was du erwarten kannst</h2>
+        <dl>
+          <div><dt>Namen</dt><dd>Speichere eine Person als <b>bekannten Sprecher</b>, dann zeigen spätere Aufnahmen den Namen von selbst.</dd></div>
+          <div><dt>Transkript</dt><dd>Schalte <b>Transkript</b> ein, um zu lesen, wer was gesagt hat. Das verbraucht keine deiner Minuten.</dd></div>
+          <div><dt>Öffnet</dt><dd>WAV, MP3 und FLAC mit Free. Mit Pro auch M4A, OGG, andere Audioformate und der Ton von Videos.</dd></div>
+          <div><dt>Speichert</dt><dd>Namen mit Zeiten, das Transkript, Untertitel mit Namen oder das Audio eines Sprechers.</dd></div>
+          <div><dt>KI-Chip</dt><dd>Auf neueren Snapdragon-Handys kann der KI-Chip „Wer sprach wann“ beschleunigen: <a href="../separate-vocals-and-music-on-phone/#ai-chip">bis zu 81×</a> im schnellsten KI-Schritt.</dd></div>
+        </dl>
+      </section>
+      <figure>
+        <div class="shot" style="--ar:720/960"><picture><source type="image/avif" srcset="../../assets/screens/tool-isolate-440.avif 440w, ../../assets/screens/tool-isolate-720.avif 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)"><img src="../../assets/screens/tool-isolate-440.webp" srcset="../../assets/screens/tool-isolate-440.webp 440w, ../../assets/screens/tool-isolate-720.webp 720w" sizes="(min-width:1297px) 350px, (min-width:720px) 27vw, min(70vw, 290px)" width="720" height="1304" alt="Umschalter zwischen der Stimme, dem Original und allem anderen" loading="lazy" decoding="async"></picture></div>
+        <figcaption><b>Eine Stimme isolieren</b> behält nur einen Sprecher.</figcaption>
+      </figure>
+      <div class="rest">
+        <section>
+          <h2>Im Editor</h2>
+          <p><b>Sprecher finden</b> markiert auf der Timeline, wer spricht. Die Namen lassen sich auch im Video einblenden.</p>
+        </section>
+        <section class="ask">
+          <h2>Fragen</h2>
+          <h3>Was, wenn eine Person als zwei Sprecher auftaucht?</h3>
+          <p>Tippe auf <b>Bearbeiten</b> und wähle unter <b>Dieselbe Person wie</b> den anderen. Ihre Teile werden dann zu einem Sprecher.</p>
+          <h3>Was, wenn zwei gleichzeitig reden?</h3>
+          <p>Dann sind in dem Audio, das du für einen Sprecher speicherst, noch beide zu hören. <a href="../isolate-one-voice/">Stimme isolieren</a> entfernt den anderen.</p>
+        </section>
+        <section class="all">
+          <h2>Alle 14 Tools</h2>
+          <dl>
+            <div><dt>Sprache &amp; Text</dt><dd><ul><li><a href="../transcribe-audio-offline/">Transkribieren</a></li><li><a href="../add-captions-to-video-offline/">Untertitel</a></li><li><a href="../translate-video-offline/">Übersetzen</a></li><li><a href="../add-punctuation-to-text/">Satzzeichen</a></li><li><a href="../identify-spoken-language/">Sprach-ID</a></li></ul></dd></div>
+            <div><dt>Stimmen</dt><dd><ul><li><a href="../text-to-speech-offline/">Sprechen</a></li><li><a href="../text-to-speech-with-two-voices/">Dialog</a></li><li><a href="../clone-voice-on-phone/">Stimmklonen</a></li><li aria-current="true">Wer sprach wann</li><li><a href="../isolate-one-voice/">Stimme isolieren</a></li></ul></dd></div>
+            <div><dt>Audio</dt><dd><ul><li><a href="../remove-background-noise-offline/">Bereinigen</a></li><li><a href="../separate-vocals-and-music-on-phone/">Quellentrennung</a></li><li><a href="../what-sound-is-this/">Audio-Tagging</a></li><li><a href="../remove-silence-from-audio/">Sprachaktivität</a></li></ul></dd></div>
+          </dl>
+          <a class="what" href="../#tools">Was jedes Tool macht</a>
+        </section>
+      </div>
+    </div>
+  </article>
+  <nav class="next" aria-labelledby="h-next">
+    <div class="box">
+      <h2 id="h-next">Weiterlesen</h2>
+      <ul>
+        <li><a href="../isolate-one-voice/">Eine Stimme aus einer Aufnahme isolieren<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="../transcribe-audio-offline/">Audio offline transkribieren<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </nav>
+</main>
+<footer class="foot">
+  <div class="box">
+    <nav aria-label="Anleitungen"><b>Anleitungen</b><a href="../add-captions-to-video-offline/">Untertitel offline hinzufügen</a><a href="../translate-video-offline/">Ein Video übersetzen</a><a href="../separate-vocals-and-music-on-phone/">Gesang trennen</a><a href="../clone-voice-on-phone/">Eine Stimme klonen</a><a href="../transcribe-audio-offline/">Audio transkribieren</a><a href="../text-to-speech-offline/">Text vorlesen lassen</a><a href="../#tools">Alle Anleitungen</a></nav>
+    <span>VoiceLab von XDcobra</span>
+    <a href="../../privacy-policy.html?lang=de">Datenschutzerklärung</a>
+    <a href="../../terms-of-use.html?lang=de">Nutzungsbedingungen</a>
+    <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+  </div>
+</footer>
+</body>
+</html>

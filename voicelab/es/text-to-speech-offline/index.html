@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cómo convertir texto o un PDF en voz, sin conexión | VoiceLab</title>
-<meta name="description" content="Deja que el móvil lea textos, PDF y libros electrónicos sin internet y guarda el audio. Idiomas, voces y límites de la herramienta Hablar en VoiceLab.">
+<title>Cómo pasar texto o PDF a voz sin internet | VoiceLab</title>
+<meta name="description" content="Haz que el móvil lea en voz alta textos, PDF y libros electrónicos sin internet y guarda el audio. Idiomas, voces y límites de Hablar en VoiceLab.">
 <meta name="theme-color" content="#0B2118">
 <link rel="canonical" href="https://xdcobra.github.io/voicelab/es/text-to-speech-offline/">
 <link rel="describedby" type="text/markdown" href="https://xdcobra.github.io/voicelab/llms.txt">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="VoiceLab">
 <meta property="og:url" content="https://xdcobra.github.io/voicelab/es/text-to-speech-offline/">
 <meta property="og:title" content="Convertir texto o un documento en voz, sin conexión">
-<meta property="og:description" content="Deja que el móvil lea textos, PDF y libros electrónicos sin internet y guarda el audio. Idiomas, voces y límites de la herramienta Hablar en VoiceLab.">
+<meta property="og:description" content="Haz que el móvil lea en voz alta textos, PDF y libros electrónicos sin internet y guarda el audio. Idiomas, voces y límites de Hablar en VoiceLab.">
 <meta property="og:image" content="https://xdcobra.github.io/voicelab/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,6 +28,10 @@
 <link rel="alternate" hreflang="en" href="https://xdcobra.github.io/voicelab/text-to-speech-offline/">
 <link rel="alternate" hreflang="de" href="https://xdcobra.github.io/voicelab/de/text-to-speech-offline/">
 <link rel="alternate" hreflang="es" href="https://xdcobra.github.io/voicelab/es/text-to-speech-offline/">
+<link rel="alternate" hreflang="tr" href="https://xdcobra.github.io/voicelab/tr/text-to-speech-offline/">
+<link rel="alternate" hreflang="vi" href="https://xdcobra.github.io/voicelab/vi/text-to-speech-offline/">
+<link rel="alternate" hreflang="ko" href="https://xdcobra.github.io/voicelab/ko/text-to-speech-offline/">
+<link rel="alternate" hreflang="zh" href="https://xdcobra.github.io/voicelab/zh/text-to-speech-offline/">
 <link rel="alternate" hreflang="x-default" href="https://xdcobra.github.io/voicelab/text-to-speech-offline/">
 <meta property="og:locale" content="es_ES">
 <style>
@@ -61,10 +65,11 @@ body{overflow-wrap:anywhere}
 .points li,.all dt,.facts dd span,.nb{white-space:normal}
 main :is(h1,h2,h3,h4,li,dd,dt,p,td,th){min-width:0}
 html:lang(vi) body{font-family:system-ui,"Segoe UI",Arial,sans-serif}
-html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+html:lang(ko) body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 html:lang(zh) body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4,.kit .more p)::before,
 html:is(:lang(zh),:lang(ko)) :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.35}
+html:lang(zh) :is(h1,h2,h3,h4){word-break:keep-all;overflow-wrap:anywhere;overflow-wrap:anywhere}
 html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.32}
 @media(max-width:58rem){.bar nav{display:none}}
 @media(max-width:34rem){
@@ -75,10 +80,12 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   .languages summary{padding-inline:9px;gap:7px}
   .bar .brand img{display:none}
   .bar .btn{margin-left:auto}
+  html:is(:lang(es),:lang(tr),:lang(vi)) .bar .btn{display:none} /* too long for one line */
   .bar .box:has(.btn) .languages{margin-left:auto}
   .bar .box:has(.btn) .brand{margin-right:0}
 }
 @media(max-width:23rem){
+  html:lang(zh) .hero h1{font-size:2.2rem}
   .bar .btn{display:none} /* the store buttons are right below */
   .all dl>div{grid-template-columns:1fr;gap:0}
   .chip ol>li{grid-template-columns:1fr}
@@ -101,7 +108,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
     </nav>
     <details class="languages">
   <summary aria-label="Idioma · Español"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></summary>
-  <div><a href="../../text-to-speech-offline/" lang="en" hreflang="en"><img class="flag" src="../../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../../de/text-to-speech-offline/" lang="de" hreflang="de"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="./" lang="es" hreflang="es" aria-current="page"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español</a></div>
+  <div><a href="../../text-to-speech-offline/" lang="en" hreflang="en"><img class="flag" src="../../assets/flags/us.svg" width="24" height="18" alt="">English</a><a href="../../de/text-to-speech-offline/" lang="de" hreflang="de"><img class="flag" src="../../assets/flags/de.svg" width="24" height="18" alt="">Deutsch</a><a href="./" lang="es" hreflang="es" aria-current="page"><img class="flag" src="../../assets/flags/es.webp" width="24" height="18" alt="">Español</a><a href="../../tr/text-to-speech-offline/" lang="tr" hreflang="tr"><img class="flag" src="../../assets/flags/tr.svg" width="24" height="18" alt="">Türkçe</a><a href="../../vi/text-to-speech-offline/" lang="vi" hreflang="vi"><img class="flag" src="../../assets/flags/vn.svg" width="24" height="18" alt="">Tiếng Việt</a><a href="../../ko/text-to-speech-offline/" lang="ko" hreflang="ko"><img class="flag" src="../../assets/flags/kr.svg" width="24" height="18" alt="">한국어</a><a href="../../zh/text-to-speech-offline/" lang="zh" hreflang="zh"><img class="flag" src="../../assets/flags/cn.svg" width="24" height="18" alt="">中文</a></div>
 </details>
     <a class="btn" href="#get">Obtener la app</a>
   </div>
@@ -111,7 +118,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
   const menu = document.querySelector('.languages')
   const choices = [...menu.querySelectorAll('a')]
   const hint = document.querySelector('.suggestion')
-  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español"}
+  const messages = {"en": "View this page in English", "de": "Diese Seite auf Deutsch ansehen", "es": "Ver esta página en español", "tr": "Bu sayfayı Türkçe görüntüleyin", "vi": "Xem trang này bằng tiếng Việt", "ko": "이 페이지를 한국어로 보기", "zh": "用中文查看此页面"}
   const preferred = (navigator.languages || [navigator.language])
     .map(code => code.toLowerCase().split(/[-_]/)[0])
     .find(code => Object.hasOwn(messages, code))
@@ -151,14 +158,14 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
     <div class="part top">
       <div class="head">
         <h1>Convertir texto o un documento en voz, sin conexión</h1>
-        <p class="answer">La herramienta Hablar de VoiceLab lee texto en voz alta en 31 idiomas y lo guarda como archivo de audio. La voz se crea en el móvil, así que no necesita internet una vez configurada la app. El texto escrito y los archivos TXT son gratis, hasta 1.500 caracteres de una vez. Los PDF y los libros electrónicos necesitan Pro.</p>
+        <p class="answer">La herramienta Hablar de VoiceLab lee texto en voz alta en 31 idiomas y lo guarda como archivo de audio. La voz se genera en el teléfono, así que no necesita internet una vez configurada la app. El texto escrito y los archivos TXT son gratis, hasta 1.500 caracteres cada vez. Los PDF y los libros electrónicos requieren Pro.</p>
         <div class="stores" id="get">
-          <a href="https://apps.apple.com/app/id6761100598"><img src="../../assets/badges/app-store-es.svg" width="119.66407" height="40" alt="Descargar en el App Store"></a>
+          <a href="https://apps.apple.com/app/id6761100598"><img src="../../assets/badges/app-store-es.svg" width="119.66407" height="40" alt="Consíguelo en el App Store"></a>
           <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="../../assets/badges/google-play-es.png" width="646" height="250" alt="Disponible en Google Play"></a>
         </div>
       </div>
       <section class="how">
-        <h2>Deja que el móvil lea</h2>
+        <h2>Haz que tu teléfono lea</h2>
         <ol class="steps">
           <li>Abre <b>Hablar</b> en Inicio.</li>
           <li>Escribe o pega tu texto, o abre un documento en <b>Archivo</b>.</li>
@@ -179,7 +186,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
           <div><dt>Idiomas</dt><dd>Alemán, árabe, búlgaro, checo, coreano, croata, danés, eslovaco, esloveno, español, estonio, finés, francés, griego, hindi, húngaro, indonesio, inglés, italiano, japonés, letón, lituano, neerlandés, polaco, portugués, rumano, ruso, sueco, turco, ucraniano y vietnamita.</dd></div>
           <div><dt>Voces</dt><dd>Cinco femeninas y cinco masculinas, de la mitad al doble de velocidad.</dd></div>
           <div><dt>Documentos</dt><dd>TXT y Markdown en Free. PDF, EPUB, MOBI y FB2 con Pro.</dd></div>
-          <div><dt>No es posible</dt><dd>Páginas escaneadas, porque VoiceLab no puede leer texto en imágenes, y PDF con contraseña.</dd></div>
+          <div><dt>No puede leer</dt><dd>Páginas escaneadas, porque VoiceLab no lee texto en imágenes, ni PDF con contraseña.</dd></div>
           <div><dt>Audio</dt><dd>WAV, MP3 y FLAC. Pro añade M4A, OGG y otros.</dd></div>
         </dl>
       </section>
@@ -190,7 +197,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
       <div class="rest">
         <section class="ask">
           <h2>Preguntas</h2>
-          <h3>¿Cuánto son 1.500 caracteres?</h3>
+          <h3>¿Cuánto duran 1.500 caracteres?</h3>
           <p>Algo más de un minuto y medio de habla. Los 12.000 caracteres gratis de un mes dan unos 13 minutos.</p>
           <h3>¿Puede leer en chino?</h3>
           <p>Sí, con otro modelo de voz de la Biblioteca, que descargas una vez.</p>
@@ -200,9 +207,9 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
         <section class="all">
           <h2>Las 14 herramientas</h2>
           <dl>
-            <div><dt>Voz y texto</dt><dd><ul><li><a href="../transcribe-audio-offline/">Transcribir</a></li><li><a href="../add-captions-to-video-offline/">Subtítulos</a></li><li><a href="../translate-video-offline/">Traducir</a></li><li>Puntuación</li><li>Identificación de idioma</li></ul></dd></div>
-            <div><dt>Voces</dt><dd><ul><li aria-current="true">Hablar</li><li>Diálogo</li><li><a href="../clone-voice-on-phone/">Clonación de voz</a></li><li>Quién habló y cuándo</li><li>Aislar hablante</li></ul></dd></div>
-            <div><dt>Audio</dt><dd><ul><li>Limpiar</li><li><a href="../separate-vocals-and-music-on-phone/">Separación de fuentes</a></li><li>Etiquetado de audio</li><li>Actividad de voz</li></ul></dd></div>
+            <div><dt>Voz y texto</dt><dd><ul><li><a href="../transcribe-audio-offline/">Transcribir</a></li><li><a href="../add-captions-to-video-offline/">Subtítulos</a></li><li><a href="../translate-video-offline/">Traducir</a></li><li><a href="../add-punctuation-to-text/">Puntuación</a></li><li><a href="../identify-spoken-language/">Identificación de idioma</a></li></ul></dd></div>
+            <div><dt>Voces</dt><dd><ul><li aria-current="true">Hablar</li><li><a href="../text-to-speech-with-two-voices/">Diálogo</a></li><li><a href="../clone-voice-on-phone/">Clonación de voz</a></li><li><a href="../who-is-speaking-in-a-recording/">Quién habló y cuándo</a></li><li><a href="../isolate-one-voice/">Aislar hablante</a></li></ul></dd></div>
+            <div><dt>Audio</dt><dd><ul><li><a href="../remove-background-noise-offline/">Limpiar</a></li><li><a href="../separate-vocals-and-music-on-phone/">Separación de fuentes</a></li><li><a href="../what-sound-is-this/">Etiquetado de audio</a></li><li><a href="../remove-silence-from-audio/">Actividad de voz</a></li></ul></dd></div>
           </dl>
           <a class="what" href="../#tools">Qué hace cada herramienta</a>
         </section>
@@ -221,7 +228,7 @@ html:lang(vi) :is(h1,h2,h3,h4),html:lang(vi) .kit .more p::before{line-height:1.
 </main>
 <footer class="foot">
   <div class="box">
-    <nav aria-label="Guías"><b>Guías</b><a href="../add-captions-to-video-offline/">Añadir subtítulos sin conexión</a><a href="../translate-video-offline/">Traducir un vídeo</a><a href="../separate-vocals-and-music-on-phone/">Separar voces</a><a href="../clone-voice-on-phone/">Clonar una voz</a><a href="../transcribe-audio-offline/">Transcribir audio</a><a href="./" aria-current="page">Texto a voz</a></nav>
+    <nav aria-label="Guías"><b>Guías</b><a href="../add-captions-to-video-offline/">Añadir subtítulos sin conexión</a><a href="../translate-video-offline/">Traducir un vídeo</a><a href="../separate-vocals-and-music-on-phone/">Separar voz y música</a><a href="../clone-voice-on-phone/">Clonar una voz</a><a href="../transcribe-audio-offline/">Transcribir audio</a><a href="./" aria-current="page">Texto a voz</a><a href="../#tools">Todas las guías</a></nav>
     <span>VoiceLab de XDcobra</span>
     <a href="../../privacy-policy.html?lang=es">Política de privacidad</a>
     <a href="../../terms-of-use.html?lang=es">Condiciones de uso</a>

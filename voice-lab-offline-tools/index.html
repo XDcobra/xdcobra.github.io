@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://xdcobra.github.io/voice-lab-offline-tools/">
-<meta property="og:title" content="VoiceLab: edit video, sound and voices on your phone">
+<meta property="og:title" content="VoiceLab: edit video, sound and voices offline">
 <meta property="og:description" content="A full editor with offline AI for captions, translation and voices. 14 voice tools included.">
 <meta property="og:image" content="https://xdcobra.github.io/voice-lab-offline-tools/assets/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -83,6 +83,9 @@ header,main,footer{position:relative;z-index:1}
 .hero .box{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(36px,5vw,80px);align-items:start}
 .stage{--pw:clamp(236px,min(27vw,calc((100svh - 252px)/2.05)),410px);position:relative;margin-right:clamp(0px,9vw,150px);margin-top:14px}
 .hero .say{display:grid;gap:clamp(16px,2.6vh,26px);padding-top:clamp(4px,3vh,36px);max-width:690px}
+.hero h1 span{display:block;color:var(--green)}
+.hero .air{display:flex;align-items:center;gap:11px;font-size:1.125rem;font-weight:600;color:var(--ink)}
+.hero .air svg{width:26px;height:26px;flex:none;color:var(--green)}
 .hero .fine{color:var(--mute);font-size:.9375rem}
 .out{--u:calc(var(--pw)/720);position:absolute;left:calc(100% - 24px);top:0;height:100%;width:1500px;z-index:-1;clip-path:inset(-20px -100vw -20px 0)}
 .out>div{position:absolute;left:0;top:calc(var(--u)*var(--y));height:calc(var(--u)*var(--h));display:flex;gap:3px;white-space:nowrap}
@@ -240,8 +243,9 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
   <section class="hero" data-wave="-8 104 60 .7; 14 92 76 .85; 40 84 60 .8" data-wave-mid="-14 96 60 .8; 26 84 46 .8" data-wave-small="-14 49 70 .8">
     <div class="box">
       <div class="say">
-        <h1>Edit video, sound and voices on your phone</h1>
-        <p class="lead">Captions, translation and new voices, made by AI. All offline.</p>
+        <h1>Edit video, sound and voices. <span>Offline.</span></h1>
+        <p class="lead">AI captions, translation and new voices, right on your phone.</p>
+        <p class="air"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 15.6v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5.1l-8 5v2l8-2.5v5.4l-2 1.5V21.500l3.500-1 3.500 1V20l-2-1.500v-5.400z"/></svg>Works in airplane mode</p>
         <div class="stores">
           <a href="https://apps.apple.com/app/id6761100598"><img src="assets/badges/app-store-en.svg" width="150" height="50" alt="Download on the App Store"></a>
           <a href="https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"><img src="assets/badges/google-play-en.png" width="168" height="50" alt="Get it on Google Play"></a>

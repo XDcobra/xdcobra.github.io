@@ -47,8 +47,8 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px;text-d
 button{font:inherit;color:inherit;background:none}
 .box{max-width:calc(var(--wide) + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
 .lead{color:var(--say);font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.5;max-width:58ch}
-.skip{position:absolute;left:12px;top:-60px;z-index:20;background:#fff;color:var(--word);padding:12px 18px;border-radius:10px;font-weight:700}
-.skip:focus{top:12px}
+.skip{position:absolute;left:12px;top:0;transform:translateY(-110%);z-index:20;background:#fff;color:var(--word);padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px;transform:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 section{position:relative}
 main{overflow-x:clip}
@@ -64,7 +64,7 @@ main{overflow-x:clip}
 /* bar on top */
 .bar{position:sticky;top:0;z-index:10;background:var(--blue);border-bottom:1px solid transparent;transition:border-color .2s}
 .moved .bar{border-color:var(--line)}
-.bar .box{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);height:64px}
+.bar .box{display:flex;align-items:center;gap:0 clamp(14px,2.6vw,34px);min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.1875rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px}
 .brand img{border-radius:8px;box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
 .bar nav{display:flex;gap:clamp(4px,1.6vw,20px)}
@@ -91,12 +91,11 @@ main{overflow-x:clip}
 .up{position:absolute;inset:0}
 .hero .say{display:grid;gap:clamp(16px,2.6vh,26px);padding-top:clamp(4px,3vh,36px);max-width:690px}
 .hero h1 span{display:block;width:max-content;margin:.13em 0 0 -.06em;padding:.03em .34em .1em;border-radius:1em;background:#fff;color:var(--word);transform:rotate(-2.5deg);box-shadow:inset 0 -.05em .02em #C5D8FB,0 .22em .34em -.08em rgba(0,0,0,.42)}
-.points{display:grid;grid-template-columns:repeat(2,max-content);gap:12px clamp(16px,2.4vw,36px);margin:0;font-size:1.0625rem;font-weight:600}
+.points{display:flex;flex-wrap:wrap;gap:12px clamp(16px,2.4vw,36px);margin:0;font-size:1.0625rem;font-weight:600}
+.points li:nth-child(odd){flex:0 1 13em}
 .points li{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .points svg{width:23px;height:23px;flex:none;color:#CFE0FF}
 @media (max-width:480px){.points{font-size:.9375rem;gap:11px 14px}.points li{gap:8px}.points svg{width:20px;height:20px}}
-@media (max-width:374px){.bar nav a[href="#page"]{display:none}}
-@media (max-width:350px){.points{grid-template-columns:max-content}}
 
 /* tap a part */
 .core{padding:clamp(80px,12vh,112px) 0 clamp(84px,12vh,116px)}
@@ -140,7 +139,7 @@ main{overflow-x:clip}
 .facts .stay{display:grid;gap:18px}
 .facts .stay p{color:var(--say);max-width:58ch}
 .facts dl{display:grid;margin-top:14px}
-.facts dl>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid var(--line)}
+.facts dl>div{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid var(--line)}
 .facts dl>div:last-child{border-bottom:1px solid var(--line)}
 .facts dt{font-weight:700}
 .facts dd{color:var(--say)}
@@ -163,21 +162,21 @@ main{overflow-x:clip}
 .foot span{margin-right:auto}
 
 @media (min-width:900px){
-  .js .kit{--rh:clamp(38px,5vh,46px);--list:clamp(270px,25vw,330px);--gap:clamp(36px,6vw,96px);--high:calc(var(--rh)*13.4)}
+  .js .kit{--rh:max(clamp(34px,4.6vh,46px),2rem);--list:clamp(270px,25vw,330px);--gap:clamp(36px,6vw,96px);--high:calc(var(--rh)*13.4)}
   .js .kit .box{position:relative;height:var(--high)}
   .js .kit ol{display:block;overflow:visible;padding:0;width:var(--list);position:relative}
   .js .kit li{display:block;border:0;border-radius:0;background:none;overflow:visible}
   .js .kit li h3{padding:0;font-size:1.0625rem;letter-spacing:-.005em}
   .js .kit h3 button{position:relative;display:flex;align-items:center;gap:12px;width:100%;height:var(--rh);padding:0 18px 0 14px;border:0;border-radius:999px;background:none;text-align:left;font-weight:550;cursor:pointer;transition:background-color .16s,color .16s,transform .22s var(--ease),box-shadow .22s var(--ease)}
   .js .kit li.on h3 button{background:#fff;color:var(--word);font-weight:700;transform:translateX(10px) rotate(-1deg);box-shadow:inset 0 -3px 1px #C5D8FB,0 12px 18px -6px rgba(11,30,72,.42)}
-  .js .kit .more{position:absolute;left:calc(var(--list) + var(--gap));top:0;width:calc(min(100vw,var(--wide) + 2*var(--pad)) - 2*var(--pad) - var(--list) - var(--gap));height:var(--high);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .24s var(--ease),visibility 0s .2s}
+  .js .kit .more{position:absolute;left:calc(var(--list) + var(--gap));top:0;width:calc(min(100vw,var(--wide) + 2*var(--pad)) - 2*var(--pad) - var(--list) - var(--gap));height:var(--high);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .24s var(--ease),visibility 0s .2s}
   .js .kit li.on .more{visibility:visible;opacity:1;transform:none;transition:opacity .22s var(--ease),transform .26s var(--ease),visibility 0s}
   .js .kit.key .more,.js .kit.key h3 button{transition:none!important}
   .js .kit .more .shot{height:100%;width:auto;aspect-ratio:720/1450;border:1.5px solid var(--edge);border-radius:22px;order:-1;box-shadow:0 30px 44px -22px rgba(11,30,72,.5)}
   .js .kit .more p{padding:0;font-size:clamp(1.125rem,1.9vw,1.625rem);line-height:1.4;color:var(--ink);max-width:17em}
   .js .kit .more p::before{content:attr(data-name);content:attr(data-name)/"";display:block;margin-bottom:.3em;font-size:clamp(1.75rem,3vw,2.625rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
   .js .count{display:none}
-  .js #tools{scroll-margin-top:-20px}
+  .js #tools{scroll-margin-top:calc(-1*clamp(40px,8vh,64px))}
 }
 @media (min-width:900px) and (pointer:coarse){.js .kit{--rh:44px}}
 html:not(.js) .kit .box{max-width:none;padding:0}
@@ -211,10 +210,10 @@ html:not(.js) .kit .box{max-width:none;padding:0}
   .parts h3 svg{width:21px;height:21px}
   .parts li{padding:5px 0 5px 22px}
   .parts li .star{left:3px;top:.62em;width:13px;height:13px}
-  .bar .box{gap:8px}.bar nav{gap:0}.bar nav a{padding:0 7px;font-size:1rem}
+  .bar .box{gap:0 8px}.bar nav{gap:0}.bar nav a{padding:0 7px;font-size:1rem}
   .get-on .bar nav{display:none}
   .stores img{height:46px}
-  .facts dl>div{grid-template-columns:88px minmax(0,1fr);gap:12px}
+  .facts dl>div{grid-template-columns:5.6em minmax(0,1fr);gap:12px}
   .plans th,.plans td{padding:11px 8px}
   .plans tbody th{width:38%}
   .plans thead th:first-child,.plans tbody th{padding-left:0}
@@ -227,6 +226,20 @@ html:not(.js) .kit .box{max-width:none;padding:0}
   @keyframes up{from{opacity:0;transform:translate(-1.2%,1.6%)}40%{opacity:1}}
 }
 @media (max-width:350px){.w{--k:1.28}}
+@media (max-width:339px){.bar nav a{padding:0 5px}}
+/* very large text (em: the reader's own font size): columns become lines */
+@media (min-width:900px){.hero .lead{max-width:calc(100% - 3em)}}
+@media (max-width:11em){h1{font-size:2rem}h2{font-size:1.75rem}.points li{white-space:normal}.facts dd,.foot a{overflow-wrap:anywhere;min-width:0}}
+@media (max-width:18em){
+  .parts{grid-template-columns:minmax(0,1fr)}
+  .facts dl>div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .plans table,.plans thead,.plans tbody{display:block}
+  .plans tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:11px 0;border-top:1px solid var(--line)}
+  .plans tr>*{width:auto!important;padding:0!important;border:0!important}
+  .plans tbody th{grid-column:1/-1}
+  .plans thead tr{border:0}.plans thead th:first-child{position:absolute}
+  .plans tbody tr:last-child{border-bottom:1px solid var(--line)}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
 </style>
 </head>
@@ -237,8 +250,8 @@ html:not(.js) .kit .box{max-width:none;padding:0}
     <a class="brand" href="./"><img src="assets/icon/icon.svg" width="34" height="34" alt="">DocLab</a>
     <nav aria-label="Main">
       <a href="#tools">Tools</a>
-      <a href="#page">Reading</a>
       <a href="#private">Privacy</a>
+      <a href="#pro">Pro</a>
     </nav>
     
   </div>
@@ -264,17 +277,16 @@ html:not(.js) .kit .box{max-width:none;padding:0}
     <div class="box">
       <div class="head">
         <h2 id="h-tools">From a receipt to a whole book</h2>
-        <p class="lead">Open it, work with it, keep it.</p>
       </div>
     </div>
     <div class="kit" id="kit">
       <div class="box">
       <ol aria-label="What you can open and do">
         <li>
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/></svg><span>Paper</span></h3>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M8 4v2M6 6c0 4 3 7 6 8M10 6c-1 3-3 6-6 8M13 20l4-9 4 9M14.500 17h5"/></svg><span>Translate</span></h3>
           <div class="more">
-            <p data-name="Paper">Turns the pages you scan into one clean document.</p>
-            <div class="shot" style="--at:0%"><picture><source type="image/avif" srcset="assets/screens/tool-paper-440.avif 440w, assets/screens/tool-paper-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-paper-440.webp" srcset="assets/screens/tool-paper-440.webp 440w, assets/screens/tool-paper-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="A scanned report, page 1 of 3, with the button Add page" loading="lazy" decoding="async"></picture></div>
+            <p data-name="Translate">Translates a page into 33 languages.</p>
+            <div class="shot" style="--at:0%"><picture><source type="image/avif" srcset="assets/screens/tool-translate-440.avif 440w, assets/screens/tool-translate-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-translate-440.webp" srcset="assets/screens/tool-translate-440.webp 440w, assets/screens/tool-translate-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="A German invitation with the English translation under each paragraph" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
@@ -282,13 +294,6 @@ html:not(.js) .kit .box{max-width:none;padding:0}
           <div class="more">
             <p data-name="PDF">Reads scanned PDFs. A PDF with text opens at once.</p>
             <div class="shot" style="--at:0%"><picture><source type="image/avif" srcset="assets/screens/tool-pdf-440.avif 440w, assets/screens/tool-pdf-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-pdf-440.webp" srcset="assets/screens/tool-pdf-440.webp 440w, assets/screens/tool-pdf-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="An annual report of 48 pages with its texts and a table framed" loading="lazy" decoding="async"></picture></div>
-          </div>
-        </li>
-        <li>
-          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M8 4v2M6 6c0 4 3 7 6 8M10 6c-1 3-3 6-6 8M13 20l4-9 4 9M14.500 17h5"/></svg><span>Translate</span></h3>
-          <div class="more">
-            <p data-name="Translate">Translates a page into 33 languages.</p>
-            <div class="shot" style="--at:0%"><picture><source type="image/avif" srcset="assets/screens/tool-translate-440.avif 440w, assets/screens/tool-translate-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-translate-440.webp" srcset="assets/screens/tool-translate-440.webp 440w, assets/screens/tool-translate-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="A German invitation with the English translation under each paragraph" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
@@ -306,16 +311,23 @@ html:not(.js) .kit .box{max-width:none;padding:0}
           </div>
         </li>
         <li>
+          <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/></svg><span>Paper</span></h3>
+          <div class="more">
+            <p data-name="Paper">Turns your scans into one clean document.</p>
+            <div class="shot" style="--at:0%"><picture><source type="image/avif" srcset="assets/screens/tool-paper-440.avif 440w, assets/screens/tool-paper-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-paper-440.webp" srcset="assets/screens/tool-paper-440.webp 440w, assets/screens/tool-paper-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="A scanned report, page 1 of 3, with its texts, table and formula framed" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </li>
+        <li>
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 6-.6 8 1 2-1.600 5-2 8-1v13c-3-1-6-.6-8 1-2-1.600-5-2-8-1zM12 6v13"/></svg><span>E-book</span></h3>
           <div class="more">
-            <p data-name="E-book">Opens EPUB, MOBI, AZW3 and FB2, with highlights and notes.</p>
+            <p data-name="E-book">Opens EPUB, MOBI, AZW3 and FB2.</p>
             <div class="shot" style="--at:0%"><picture><source type="image/avif" srcset="assets/screens/tool-book-440.avif 440w, assets/screens/tool-book-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-book-440.webp" srcset="assets/screens/tool-book-440.webp 440w, assets/screens/tool-book-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="A chapter of The Time Machine in the book reader" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13zM15.500 15.500L20 20"/></svg><span>Search</span></h3>
           <div class="more">
-            <p data-name="Search">Finds a word in all your documents, scans included.</p>
+            <p data-name="Search">Finds a word in all documents, scans included.</p>
             <div class="shot" style="--at:0%"><picture><source type="image/avif" srcset="assets/screens/tool-search-440.avif 440w, assets/screens/tool-search-720.avif 720w" sizes="(min-width:900px) 350px, 310px"><img src="assets/screens/tool-search-440.webp" srcset="assets/screens/tool-search-440.webp 440w, assets/screens/tool-search-720.webp 720w" sizes="(min-width:900px) 350px, 310px" width="720" height="1450" alt="Search for the word Birkental with hits in a card, a contract and a bill" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
@@ -373,9 +385,9 @@ html:not(.js) .kit .box{max-width:none;padding:0}
       <div class="ruler"><h2 id="h-all">What DocLab can do</h2><b><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg> done by the AI</b></div>
       <div class="parts">
           <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/></svg>Scan</h3><ul><li>Several pages in one go</li><li>Straighten a crooked photo</li><li>Clean, grey or black and white</li><li>Sort, turn and delete pages</li></ul></div>
-          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h4"/></svg>Read</h3><ul><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Text in 51 languages</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Tables</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Formulas and code</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Speech bubbles</li><li>Correct a word by hand</li></ul></div>
+          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h4"/></svg>Read</h3><ul><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Text in 51 languages</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Tables</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Formulas and code</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Speech bubbles</li><li>Correct a word by hand</li><li>Listen to it in VoiceLab</li></ul></div>
           <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M8 4v2M6 6c0 4 3 7 6 8M10 6c-1 3-3 6-6 8M13 20l4-9 4 9M14.500 17h5"/></svg>Translate</h3><ul><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>Between 33 languages</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.600z"/></svg>One page or all of them</li><li>Original and translation together</li></ul></div>
-          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13zM15.500 15.500L20 20"/></svg>Find</h3><ul><li>Search all documents at once</li><li>Folders</li><li>Merge documents</li><li>Highlights, notes and bookmarks</li></ul></div>
+          <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13zM15.500 15.500L20 20"/></svg>Find</h3><ul><li>Search all documents</li><li>Folders</li><li>Merge documents</li><li>Highlights, notes and bookmarks</li></ul></div>
           <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 15c2-6 4-10 5-9s-2 9-1 9 2-4 3-4 0 4 1 4 2-3 3-3 0 3 4 2"/></svg>Sign and black out</h3><ul><li>Sign with your finger</li><li>Signature from a photo</li><li>Date, text and ticks</li><li>Find account numbers and e-mails</li><li>Black out what you tap</li></ul></div>
           <div><h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/></svg>Save</h3><ul><li>PDF with searchable text</li><li>Word with editable formulas</li><li>Tables as CSV</li><li>Text or Markdown</li><li>Pages as pictures</li><li>Print</li></ul></div>
       </div>
@@ -397,7 +409,7 @@ html:not(.js) .kit .box{max-width:none;padding:0}
         <li><div class="shot"><picture><source type="image/avif" srcset="assets/screens/formula-440.avif 440w, assets/screens/formula-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="assets/screens/formula-440.webp" srcset="assets/screens/formula-440.webp 440w, assets/screens/formula-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="836" alt="Worksheet with the formula of a pendulum chosen and read" loading="lazy" decoding="async"></picture></div>
           <h3>Keep the formula</h3><p>Copy it or correct it.</p></li>
         <li><div class="shot"><picture><source type="image/avif" srcset="assets/screens/word-440.avif 440w, assets/screens/word-720.avif 720w" sizes="(min-width:900px) 330px, 300px"><img src="assets/screens/word-440.webp" srcset="assets/screens/word-440.webp 440w, assets/screens/word-720.webp 720w" sizes="(min-width:900px) 330px, 300px" width="720" height="836" alt="Sheet Save as Word with the switches Pictures and Editable formulas over a worksheet" loading="lazy" decoding="async"></picture></div>
-          <h3>Take the whole page</h3><p>Word gets text, tables and pictures.</p></li>
+          <h3>Take the whole page</h3><p>Save it as Word, with tables and pictures.</p></li>
       </ul>
     </div>
   </section>
@@ -409,28 +421,28 @@ html:not(.js) .kit .box{max-width:none;padding:0}
       <div class="stay">
         <h2 id="h-private">Your documents stay on your phone</h2>
         <p>DocLab reads them on the device. Your pages, texts and signatures are not uploaded.</p>
-        <p class="fine">Online only for model downloads, purchases, ads, and usage and crash reports. Google’s scanner on Android reports its speed and use to Google. <a href="privacy-policy.html">Privacy policy</a></p>
+        <p class="fine">Online only for model downloads, purchases, ads, and usage and crash reports. You can turn usage and crash reports off. Google’s scanner on Android reports its speed and use to Google. <a href="privacy-policy.html">Privacy policy</a></p>
       <dl>
         <div><dt>Included</dt><dd>Reading text in 47 languages</dd></div>
         <div><dt>To download</dt><dd>4 more languages, tables, formulas, translation</dd></div>
-        <div><dt>Protects</dt><dd>App lock and a backup file with your password</dd></div>
-        <div><dt>App in</dt><dd lang="en">English, <span lang="de">Deutsch</span>, <span lang="es">Español</span>, <span lang="tr">Türkçe</span>, <span lang="vi">Tiếng Việt</span>, <span lang="ko">한국어</span>, <span lang="zh">中文</span></dd></div>
+        <div><dt>Protection</dt><dd>App lock and a backup file with your password</dd></div>
+        <div><dt>App language</dt><dd lang="en">English, <span lang="de">Deutsch</span>, <span lang="es">Español</span>, <span lang="tr">Türkçe</span>, <span lang="vi">Tiếng Việt</span>, <span lang="ko">한국어</span>, <span lang="zh">中文</span></dd></div>
       </dl>
       </div>
     </div>
   </section>
 
-  <section class="plans" aria-labelledby="h-plans">
+  <section class="plans" id="pro" aria-labelledby="h-plans">
     <div class="box">
       <h2 id="h-plans">Every tool on Free, no limits on Pro</h2>
-      <table>
-        <thead><tr><th><span class="vh">What you get</span></th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Tools</th><td>All</td><td>All</td></tr>
-          <tr><th scope="row">Pages read a month</th><td>60</td><td>No limit</td></tr>
-          <tr><th scope="row">Pages in one go</th><td>10</td><td>No limit</td></tr>
-          <tr><th scope="row">Pages translated a month</th><td>20</td><td>No limit</td></tr>
-          <tr><th scope="row">Ads</th><td>In the document list</td><td>None</td></tr>
+      <table role="table">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader"><span class="vh">What you get</span></th><th scope="col" role="columnheader">Free</th><th scope="col" role="columnheader">Pro</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Tools</th><td role="cell">All</td><td role="cell">All</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Pages read a month</th><td role="cell">60</td><td role="cell">No limit</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Pages in one go</th><td role="cell">10</td><td role="cell">No limit</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Pages translated a month</th><td role="cell">20</td><td role="cell">No limit</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Ads</th><td role="cell">In the document list</td><td role="cell">None</td></tr>
         </tbody>
       </table>
     </div>
@@ -484,6 +496,8 @@ html:not(.js) .kit .box{max-width:none;padding:0}
   function fetchAll(){wake.forEach(function(t){(t==='scroll'?window:kit).removeEventListener(t,fetchAll)});
     held.forEach(function(e){e.srcset=e.dataset.set;if(e.dataset.src)e.src=e.dataset.src})}
   wake.forEach(function(t){(t==='scroll'?window:kit).addEventListener(t,fetchAll,{passive:true})});if(scrollY>0)fetchAll();
+  /* a tall window shows the list without scrolling */
+  var seen=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){seen.disconnect();fetchAll()}});seen.observe(kit);
 
   /* how far the row goes, where it is swiped */
   var ol=kit.querySelector('ol'),count=kit.querySelector('.count');

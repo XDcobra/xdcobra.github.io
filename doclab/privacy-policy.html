@@ -1,177 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DocLab - Privacy Policy</title>
-    <meta name="theme-color" content="#0B1E48">
-    <link rel="icon" href="favicon.ico" sizes="32x32">
-    <link rel="icon" href="assets/icon/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
-    <style>
-        @font-face { font-family: "Wix Madefor Display"; src: url(assets/fonts/wix-madefor-display.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
-        html { background: #0B1E48; scrollbar-color: #8DB6FF #0B1E48; }
-        ::selection { background: #FFD84D; color: #2B2200; }
-        :focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; border-radius: 4px; }
-        .home { display: inline-block; margin-bottom: 14px; }
-        .home img { display: block; width: 48px; height: 48px; }
-        :root {
-            color-scheme: dark;
-            --paper: #0B1E48;
-            --ink: #FFFFFF;
-            --muted: #BFD5FF;
-            --accent: #A9C8FF;
-            --panel: #142C60;
-        }
-        body {
-            font-family: "Wix Madefor Display", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-            line-height: 1.7;
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 28px 20px 60px;
-            color: var(--ink);
-            background: var(--paper);
-            overflow-wrap: anywhere;
-        }
-        h1 {
-            color: var(--ink);
-            border-bottom: 3px solid var(--accent);
-            padding-bottom: 12px;
-        }
-        h2 {
-            color: var(--accent);
-            margin-top: 30px;
-        }
-        h3 {
-            margin-top: 22px;
-        }
-        .last-updated {
-            color: var(--muted);
-            font-style: italic;
-            margin-bottom: 28px;
-        }
-        .contact {
-            background-color: var(--panel);
-            padding: 16px 18px;
-            border-radius: 10px;
-            margin-top: 30px;
-        }
-        a {
-            color: var(--accent);
-        }
-        ul {
-            padding-left: 20px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocLab - Privacy Policy</title>
+<meta name="theme-color" content="#1A5BD0">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Wix Madefor Display";src:url(assets/fonts/wix-madefor-display.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--blue:#1A5BD0;--navy:#0B1E48;--light:#DCE8FE;--word:#0B4FBE;--pad:clamp(20px,5vw,72px);--line:#A9C3F1;--focus:#0B4FBE}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--navy);scroll-padding-top:88px;-webkit-text-size-adjust:100%;scrollbar-color:#8DB6FF #0B1E48}
+body{margin:0;background:var(--light);color:var(--navy);font:450 1.0625rem/1.6 "Wix Madefor Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+::selection{background:#FFD84D;color:#2B2200}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.box{max-width:calc(1080px + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:12px;top:0;transform:translateY(-110%);z-index:20;background:#fff;color:var(--word);padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px;transform:none}
+
+.bar,.top{background:var(--blue);color:#fff;--focus:#fff}
+.bar{position:sticky;top:0;z-index:10}
+.bar .box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:700;font-size:1.1875rem;letter-spacing:-.02em;text-decoration:none}
+.brand img{display:block;border-radius:8px;box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+.bar .terms{display:flex;align-items:center;min-height:44px;font-weight:550;text-decoration:none}
+
+.top .box{padding-block:clamp(28px,6vh,64px) clamp(36px,7vh,72px)}
+h1{font-size:clamp(2.25rem,5.1vw,4rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.date{margin-top:14px;color:#E6EFFF}
+.short{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);margin-top:clamp(28px,5vh,48px)}
+.short li{border-top:1px solid #8DB6FF;padding:16px 0 20px;font-size:clamp(1.125rem,1.6vw,1.3125rem);font-weight:600;line-height:1.4}
+
+main{padding-block:clamp(20px,4vh,40px) clamp(56px,9vh,96px)}
+section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,11fr);gap:0 clamp(28px,5vw,64px);padding-block:clamp(28px,4.4vh,40px)}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.text{max-width:66ch}
+.text a{color:var(--word)}
+.text>*+*{margin-top:14px}
+.text ul{padding-left:1.15em}
+.text li+li{margin-top:8px}
+.text li::marker{color:var(--word)}
+.item{scroll-margin-top:96px}
+.text .item+.item{margin-top:30px}
+h3{font-size:1.125rem;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:6px}
+.item p+p{margin-top:12px}
+dl>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:2px 24px;padding-block:12px}
+dl>div:first-child{padding-top:0}
+dl>div:last-child{padding-bottom:0}
+.item strong{white-space:nowrap}
+dl>div+div{border-top:1px solid var(--line)}
+dt{font-weight:700}
+dd::first-letter{text-transform:uppercase}
+
+.foot{background:var(--navy);color:#BFD5FF;--focus:#fff}
+.foot .box{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:28px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:#5F8DE8}
+.foot span{margin-right:auto}
+
+@media (min-width:861px){section h2{position:sticky;top:92px;align-self:start}}
+@media (max-width:860px){section{grid-template-columns:minmax(0,1fr);gap:12px 0}}
+@media (max-width:340px){.item strong{white-space:normal}}
+@media (max-width:620px){.short{grid-template-columns:minmax(0,1fr)}dl>div{grid-template-columns:minmax(0,1fr)}.foot span{width:100%}}
+@media (hover:hover) and (pointer:fine){.bar .terms:hover{text-decoration:underline}.text a:hover,.foot a:hover{text-decoration-thickness:2px}}
+@media print{.bar,.foot,.skip{display:none}html,body,.top{background:#fff;color:#000}.date{color:#000}section{break-inside:avoid;grid-template-columns:1fr}section h2{position:static}}
+</style>
 </head>
 <body>
-    <a class="home" href="./"><img src="assets/icon/icon.svg" width="48" height="48" alt="DocLab"></a>
-    <h1>DocLab Privacy Policy</h1>
-    <p class="last-updated">Last updated: 30 December 2026</p>
-
-    <div class="contact">
-        <h2>In short</h2>
-        <ul>
-            <li>Your documents, pictures and texts stay on your device unless you share them yourself.</li>
-            <li>DocLab needs no account.</li>
-            <li>You decide about usage statistics and crash reports.</li>
-            <li>The free version shows ads from Google. Pro has none.</li>
-        </ul>
-    </div>
-
-    <h2>1. Who is responsible</h2>
-    <p><strong>Felix Krebs</strong><br>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<div class="box">
+<a class="brand" href="./"><img src="assets/icon/icon.svg" width="34" height="34" alt="">DocLab</a>
+<a class="terms" href="terms-of-use.html">Terms of use</a>
+</div>
+</header>
+<div class="top">
+<div class="box">
+<h1>DocLab Privacy Policy</h1>
+<p class="date">Last updated: 30 December 2026</p>
+<ul class="short" aria-label="In short">
+<li>Your documents, pictures and texts stay on your device unless you share them yourself.</li>
+<li>DocLab needs no account.</li>
+<li>You decide about usage statistics and crash reports.</li>
+<li>The free version shows ads from Google. Pro has none.</li>
+</ul>
+</div>
+</div>
+<main id="main" class="box">
+<section id="responsible">
+<h2>Who is responsible</h2>
+<div class="text">
+<p><strong>Felix Krebs</strong><br>
         Rotweg 38, 71686 Remseck am Neckar, Germany<br>
         Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
-
-    <h2>2. Your documents</h2>
-    <p>DocLab reads and translates your documents on your device. Documents, results, notes and
-        signatures are stored there until you delete them or remove the app. A copy leaves your device
-        only when you share, export or back it up, or send a text to our app
-        <a href="../voice-lab-offline-tools/privacy-policy.html">VoiceLab</a> to listen to it.</p>
-
-    <h2>3. What is sent, and why</h2>
-
-    <h3>Usage statistics and crash reports</h3>
-    <p>They show us which features are used, how fast they run and what goes wrong. They contain
-        technical details such as the feature, the AI model, the duration, your device type and an
-        installation ID. They never contain your documents, file names or texts. We use Google
-        Firebase for this.</p>
-    <p>In most countries DocLab asks you first and sends nothing until you agree. In the United States,
-        Australia, New Zealand, Japan, Singapore, Hong Kong, Macao and Taiwan both are on from the start.
-        DocLab goes by the time zone of your device. You can change both at any time under
-        <strong>Settings → Privacy</strong>.</p>
-
-    <h3>Ads in the free version</h3>
-    <p>Google AdMob shows a banner in the document list. Google processes your IP address, approximate
-        location, device information, identifiers such as the advertising ID on Android, and how you
-        interact with ads. In the EEA, the United Kingdom and Switzerland you are asked first. Elsewhere
-        ads may be personalised.</p>
-
-    <h3>Google’s document scanner on Android</h3>
-    <p>The scanner comes from Google and works on your device. It reports its speed and use to Google
-        with an installation ID, but not your pictures. This cannot be switched off. If you do not want
-        it, import a photo instead.</p>
-
-    <h3>Model downloads</h3>
-    <p>Extra AI models come from Hugging Face, GitHub or an address you enter. As with any download,
-        the provider sees your IP address and the file you request.</p>
-
-    <h3>Purchases</h3>
-    <p>Apple or Google handles your payment. We do not see your payment details. RevenueCat tells the
-        app whether Pro is active, using a random customer ID and your purchase history in DocLab.</p>
-
-    <h3>Emails to us</h3>
-    <p>If you write to us, we use your address and message to answer you.</p>
-
-    <h2>4. Legal basis</h2>
-    <p>Under the GDPR we rely on:</p>
-    <ul>
-        <li><strong>your consent</strong> (Art. 6(1)(a)) for statistics, crash reports and ads where we ask you first,</li>
-        <li><strong>our contract with you</strong> (Art. 6(1)(b)) for the features you use, downloads, purchases and support,</li>
-        <li><strong>our legitimate interest</strong> (Art. 6(1)(f)) in a reliable scanner and, where we do not have to ask,
-            in improving DocLab and paying for the free version with ads.</li>
-    </ul>
-    <p>You can withdraw your consent at any time. This does not affect what happened before.</p>
-
-    <h2>5. Who receives data</h2>
-    <p>Only the providers named above, and authorities if the law requires it. The providers’ own policies apply as well:
-        <a href="https://policies.google.com/privacy">Google</a>,
-        <a href="https://www.apple.com/legal/privacy/">Apple</a>,
-        <a href="https://www.revenuecat.com/privacy">RevenueCat</a>,
-        <a href="https://huggingface.co/privacy">Hugging Face</a> and
-        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub</a>.
-        We do not sell your data for money.</p>
-    <p>Some providers process data in the United States or other countries. Transfers from Europe rely on
-        an adequacy decision or the EU’s standard contractual clauses. Write to us if you want to know more.</p>
-
-    <h2>6. How long data is kept</h2>
-    <ul>
-        <li><strong>On your device:</strong> until you delete it. Deleted documents stay in “Recently deleted” for 30 days.</li>
-        <li><strong>Crash reports:</strong> 90 days at Google.</li>
-        <li><strong>Usage statistics:</strong> up to 14 months at Google, after that only as totals.</li>
-        <li><strong>Ads, purchases and downloads:</strong> as set by the provider.</li>
-        <li><strong>Emails:</strong> until your request is settled, or longer if the law requires it.</li>
-    </ul>
-
-    <h2>7. Your rights</h2>
-    <p>You can ask us for access to your data, a copy of it, and to correct, delete or restrict it. You can
-        object to processing based on our legitimate interest. Residents of some US states can also opt out of
-        targeted advertising and of the sharing of their data for it. An email is enough, and using your
-        rights has no disadvantages for you.</p>
-    <p>You can also complain to a data protection authority, for example
-        <a href="https://www.bfdi.bund.de/DE/Infothek/Anschriften_Links/anschriften_links-node.html">in Germany</a>
+</div>
+</section>
+<section id="documents">
+<h2>Your documents</h2>
+<div class="text">
+<p>DocLab reads and translates your documents on your device. Documents, results, notes and signatures are stored there until you delete them or remove the app. A copy leaves your device only when you share, export or back it up, or send a text to our app <a href="../voice-lab-offline-tools/privacy-policy.html">VoiceLab</a> to listen to it.</p>
+</div>
+</section>
+<section id="sent">
+<h2>What is sent, and why</h2>
+<div class="text">
+<div class="item" id="statistics"><h3>Usage statistics and crash reports</h3>
+<p>They show us which features are used, how fast they run and what goes wrong. They contain technical details such as the feature, the AI model, the duration, your device type and an installation ID. They never contain your documents, file names or texts. We use Google Firebase for this.</p> <p>In most countries DocLab asks you first and sends nothing until you agree. In the United States, Australia, New Zealand, Japan, Singapore, Hong Kong, Macao and Taiwan both are on from the start. DocLab goes by the time zone of your device. You can change both at any time under <strong>Settings → Privacy</strong>.</p></div>
+<div class="item" id="ads"><h3>Ads in the free version</h3>
+<p>Google AdMob shows a banner in the document list. Google processes your IP address, approximate location, device information, identifiers such as the advertising ID on Android, and how you interact with ads. In the EEA, the United Kingdom and Switzerland you are asked first. Elsewhere ads may be personalised.</p></div>
+<div class="item" id="scanner"><h3>Google’s document scanner on Android</h3>
+<p>The scanner comes from Google and works on your device. It reports its speed and use to Google with an installation ID, but not your pictures. This cannot be switched off. If you do not want it, import a photo instead.</p></div>
+<div class="item" id="downloads"><h3>Model downloads</h3>
+<p>Extra AI models come from Hugging Face, GitHub or an address you enter. As with any download, the provider sees your IP address and the file you request.</p></div>
+<div class="item" id="purchases"><h3>Purchases</h3>
+<p>Apple or Google handles your payment. We do not see your payment details. RevenueCat tells the app whether Pro is active, using a random customer ID and your purchase history in DocLab.</p></div>
+<div class="item" id="emails"><h3>Emails to us</h3>
+<p>If you write to us, we use your address and message to answer you.</p></div>
+</div>
+</section>
+<section id="legal-basis">
+<h2>Legal basis</h2>
+<div class="text">
+<p>Under the GDPR we rely on:</p>
+<ul>
+<li><strong>your consent</strong> (Art. 6(1)(a)) for statistics, crash reports and ads where we ask you first,</li>
+<li><strong>our contract with you</strong> (Art. 6(1)(b)) for the features you use, downloads, purchases and support,</li>
+<li><strong>our legitimate interest</strong> (Art. 6(1)(f)) in a reliable scanner and, where we do not have to ask, in improving DocLab and paying for the free version with ads.</li>
+</ul>
+<p>You can withdraw your consent at any time. This does not affect what happened before.</p>
+</div>
+</section>
+<section id="recipients">
+<h2>Who receives data</h2>
+<div class="text">
+<p>Only the providers named above, and authorities if the law requires it. The providers’ own policies apply as well: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://huggingface.co/privacy">Hugging Face</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub</a>. We do not sell your data for money.</p>
+<p>Some providers process data in the United States or other countries. Transfers from Europe rely on an adequacy decision or the EU’s standard contractual clauses. Write to us if you want to know more.</p>
+</div>
+</section>
+<section id="kept">
+<h2>How long data is kept</h2>
+<div class="text">
+<dl>
+<div><dt>On your device</dt><dd>until you delete it. Deleted documents stay in “Recently deleted” for 30 days.</dd></div>
+<div><dt>Crash reports</dt><dd>90 days at Google.</dd></div>
+<div><dt>Usage statistics</dt><dd>up to 14 months at Google, after that only as totals.</dd></div>
+<div><dt>Ads, purchases and downloads</dt><dd>as set by the provider.</dd></div>
+<div><dt>Emails</dt><dd>until your request is settled, or longer if the law requires it.</dd></div>
+</dl>
+</div>
+</section>
+<section id="rights">
+<h2>Your rights</h2>
+<div class="text">
+<p>You can ask us for access to your data, a copy of it, and to correct, delete or restrict it. You can object to processing based on our legitimate interest. Residents of some US states can also opt out of targeted advertising and of the sharing of their data for it. An email is enough, and using your rights has no disadvantages for you.</p>
+<p>You can also complain to a data protection authority, for example <a href="https://www.bfdi.bund.de/DE/Infothek/Anschriften_Links/anschriften_links-node.html">in Germany</a>
         or the Information Commissioner’s Office in the United Kingdom.</p>
-
-    <h2>8. Security</h2>
-    <p>You can lock DocLab with your device’s code, fingerprint or face. Backups are encrypted with your
-        password. We cannot recover a lost password.</p>
-
-    <h2>9. Children</h2>
-    <p>DocLab is not directed at children under 13, and we do not knowingly collect their data. If you believe
-        a child has sent us data, please write to us.</p>
-
-    <h2>10. Changes</h2>
-    <p>If DocLab or the law changes, we update this page and the date above.</p>
+</div>
+</section>
+<section id="security">
+<h2>Security</h2>
+<div class="text">
+<p>You can lock DocLab with your device’s code, fingerprint or face. Backups are encrypted with your password. We cannot recover a lost password.</p>
+</div>
+</section>
+<section id="children">
+<h2>Children</h2>
+<div class="text">
+<p>DocLab is not directed at children under 13, and we do not knowingly collect their data. If you believe a child has sent us data, please write to us.</p>
+</div>
+</section>
+<section id="changes">
+<h2>Changes</h2>
+<div class="text">
+<p>If DocLab or the law changes, we update this page and the date above.</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="box">
+<span>DocLab by XDcobra</span>
+<a href="./">DocLab</a>
+<a href="terms-of-use.html">Terms of use</a>
+<a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+</div>
+</footer>
 </body>
 </html>

@@ -96,8 +96,8 @@ main{overflow-x:clip}
 .spot{position:absolute;left:39%;top:75.8%;width:15.5%;aspect-ratio:1;border-radius:50%;cursor:pointer}
 .after{position:absolute;inset:0;opacity:0;transition:opacity .22s var(--ease)}
 .taken .gone,.taken .after{opacity:1}
-.press{position:absolute;left:6.3%;width:87.4%;top:79.4%;height:6.9%;border:0;border-radius:99px;color:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.press.on{top:85%}
+.press{position:absolute;left:4.83%;width:90.34%;top:77.6%;height:6.75%;border:0;border-radius:99px;color:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.press.on{top:83.2%}
 .press:active{background:rgba(43,5,22,.16)}
 .on>.do,.is-done .do{display:none}.on>.un,.is-done .un{display:inline}
 
@@ -188,7 +188,7 @@ main{overflow-x:clip}
   .js .kit .more{position:absolute;left:calc(var(--pad) + var(--list) + var(--gap));right:var(--pad);top:0;height:var(--high);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .24s var(--ease),visibility 0s .2s}
   .js .kit li.on .more{visibility:visible;opacity:1;transform:none;transition:opacity .22s var(--ease),transform .26s var(--ease),visibility 0s}
   .js .kit.key .more,.js .kit.key h3 button{transition:none!important}
-  .js .kit .more .shot{height:var(--high);width:auto;aspect-ratio:720/1565;border:1.5px solid var(--edge);border-radius:26px;order:-1;box-shadow:0 30px 44px -22px rgba(43,5,22,.5)}
+  .js .kit .more .shot{height:var(--high);width:auto;aspect-ratio:720/1482;border:1.5px solid var(--edge);border-radius:26px;order:-1;box-shadow:0 30px 44px -22px rgba(43,5,22,.5)}
   .js .kit .more p{padding:0;font-size:clamp(1.125rem,1.9vw,1.625rem);line-height:1.4;color:var(--ink);max-width:17em}
   .js .kit .more p::before{content:attr(data-name);content:attr(data-name)/"";display:block;margin-bottom:.3em;font-size:clamp(1.75rem,3vw,2.625rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
   .js .count{display:none}
@@ -385,7 +385,7 @@ html:lang(de) .tap{min-width:9.6em}
       </div>
       <div class="stage">
         <div class="pack"><picture><source type="image/avif" srcset="assets/art/pack.avif"><img src="assets/art/pack.webp" width="1000" height="1415" alt=""></picture><picture class=gone><source type="image/avif" srcset="assets/art/gone.avif"><img src="assets/art/gone.webp" width="185" height="185" alt=""></picture><i class="spot"></i></div>
-        <div class="phone"><picture><source type="image/avif" srcset="assets/screens/due-440.avif 440w, assets/screens/due-720.avif 720w" sizes="(min-width:900px) 380px, 60vw"><img src="assets/screens/due-440.webp" srcset="assets/screens/due-440.webp 440w, assets/screens/due-720.webp 720w" sizes="(min-width:900px) 380px, 60vw" width="720" height="1565" alt="Perluna at 08:12: pill 14 of 28 is due, the next reminder comes at 08:30" fetchpriority="high"></picture><div class="after"><picture><source type="image/avif" srcset="assets/screens/taken-440.avif 440w, assets/screens/taken-720.avif 720w" sizes="(min-width:900px) 380px, 60vw"><img src="assets/screens/taken-440.webp" srcset="assets/screens/taken-440.webp 440w, assets/screens/taken-720.webp 720w" sizes="(min-width:900px) 380px, 60vw" width="720" height="1565" alt="Perluna after the tap: taken at 08:12, done for today, and the question How are you feeling?" fetchpriority="high"></picture></div><button type="button" class="press" hidden><span class="do">Taken</span><span class="un">Undo</span></button></div>
+        <div class="phone"><picture><source type="image/avif" srcset="assets/screens/en/due-440.avif 440w, assets/screens/en/due-720.avif 720w" sizes="(min-width:900px) 380px, 60vw"><img src="assets/screens/en/due-440.webp" srcset="assets/screens/en/due-440.webp 440w, assets/screens/en/due-720.webp 720w" sizes="(min-width:900px) 380px, 60vw" width="720" height="1482" alt="Perluna at 08:12: pill 14 of 28 is due, the next reminder comes at 08:30" fetchpriority="high"></picture><div class="after"><picture><source type="image/avif" srcset="assets/screens/en/taken-440.avif 440w, assets/screens/en/taken-720.avif 720w" sizes="(min-width:900px) 380px, 60vw"><img src="assets/screens/en/taken-440.webp" srcset="assets/screens/en/taken-440.webp 440w, assets/screens/en/taken-720.webp 720w" sizes="(min-width:900px) 380px, 60vw" width="720" height="1482" alt="Perluna after the tap: taken at 08:12, done for today, and the question How are you feeling?" fetchpriority="high"></picture></div><button type="button" class="press" hidden><span class="do">Taken</span><span class="un">Undo</span></button></div>
       </div>
     </div>
   </section>
@@ -441,49 +441,49 @@ html:lang(de) .tap{min-width:9.6em}
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8.500 14.500l2 2 4-4"/></svg><span>Calendar</span></h3>
           <div class="more">
             <p data-name="Calendar">Shows your pack and when you took each pill.</p>
-            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/calendar-440.avif 440w, assets/screens/calendar-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="assets/screens/calendar-440.webp" srcset="assets/screens/calendar-440.webp 440w, assets/screens/calendar-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Calendar with a pack of 28 pills, 14 of them checked" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/en/calendar-440.avif 440w, assets/screens/en/calendar-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="assets/screens/en/calendar-440.webp" srcset="assets/screens/en/calendar-440.webp 440w, assets/screens/en/calendar-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1482" alt="Calendar with a pack of 28 pills, 14 of them checked" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 9h6M9 12h4"/></svg><span>Lock screen</span></h3>
           <div class="more">
             <p data-name="Lock screen">Can ask you to water the plant instead.</p>
-            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/plant-440.avif 440w, assets/screens/plant-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="assets/screens/plant-440.webp" srcset="assets/screens/plant-440.webp 440w, assets/screens/plant-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Choice of the text for the lock screen: a notification that says Water the plant" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/en/plant-440.avif 440w, assets/screens/en/plant-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="assets/screens/en/plant-440.webp" srcset="assets/screens/en/plant-440.webp 440w, assets/screens/en/plant-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1482" alt="Choice of the text for the lock screen: a notification that says Water the plant" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500a8.500 8.500 0 1 1 0 17 8.500 8.500 0 0 1 0-17zM8.500 14c.8 1.300 2 2 3.500 2s2.700-.7 3.500-2M9 9.800v.1M15 9.800v.1"/></svg><span>Mood</span></h3>
           <div class="more">
             <p data-name="Mood">Asks how you feel after the pill. Always optional.</p>
-            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/moodcal-440.avif 440w, assets/screens/moodcal-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="assets/screens/moodcal-440.webp" srcset="assets/screens/moodcal-440.webp 440w, assets/screens/moodcal-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="December with a face for each day: 10 days good, 3 okay, 1 not so good" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/en/moodcal-440.avif 440w, assets/screens/en/moodcal-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="assets/screens/en/moodcal-440.webp" srcset="assets/screens/en/moodcal-440.webp 440w, assets/screens/en/moodcal-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1482" alt="December with a face for each day: 10 days good, 3 okay, 1 not so good" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h16v7H4z"/></svg><span>Widget</span></h3>
           <div class="more">
             <p data-name="Widget">Shows if your pill is still open. One tap confirms it.</p>
-            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/home-440.avif 440w, assets/screens/home-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="assets/screens/home-440.webp" srcset="assets/screens/home-440.webp 440w, assets/screens/home-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Home screen with the Perluna widget on top: Time for your pill, open since 08:00, with the button Taken" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/en/home-440.avif 440w, assets/screens/en/home-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="assets/screens/en/home-440.webp" srcset="assets/screens/en/home-440.webp 440w, assets/screens/en/home-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1482" alt="Home screen with the Perluna widget on top: Time for your pill, open since 08:00, with the button Taken" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM12 9.500V13l2.500 1.500M4 6.500 7 4M20 6.500 17 4"/></svg><span>Alarm clock</span></h3>
           <div class="more">
             <p data-name="Alarm clock">Wakes you at a different time each weekday, if you like.</p>
-            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/alarm-440.avif 440w, assets/screens/alarm-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="assets/screens/alarm-440.webp" srcset="assets/screens/alarm-440.webp 440w, assets/screens/alarm-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Alarm for tomorrow at 06:45 with a time for each weekday" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/en/alarm-440.avif 440w, assets/screens/en/alarm-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="assets/screens/en/alarm-440.webp" srcset="assets/screens/en/alarm-440.webp 440w, assets/screens/en/alarm-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1482" alt="Alarm for tomorrow at 06:45 with a time for each weekday" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM8 10v.1M12 10v.1M16 10v.1M8 14v.1M12 14v.1M16 14v.1"/></svg><span>Schedule</span></h3>
           <div class="more">
             <p data-name="Schedule">Fits 21 + 7, 24 + 4, 28 days or your own plan.</p>
-            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/plan-440.avif 440w, assets/screens/plan-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="assets/screens/plan-440.webp" srcset="assets/screens/plan-440.webp 440w, assets/screens/plan-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Choice of the schedule, 24 + 4 is chosen" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/en/plan-440.avif 440w, assets/screens/en/plan-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="assets/screens/en/plan-440.webp" srcset="assets/screens/en/plan-440.webp 440w, assets/screens/en/plan-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1482" alt="Choice of the schedule, 24 + 4 is chosen" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg><span>Dark mode</span></h3>
           <div class="more">
             <p data-name="Dark mode">For the pill you take in bed.</p>
-            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/dark-440.avif 440w, assets/screens/dark-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="assets/screens/dark-440.webp" srcset="assets/screens/dark-440.webp 440w, assets/screens/dark-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Today in dark colours" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="assets/screens/en/dark-440.avif 440w, assets/screens/en/dark-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="assets/screens/en/dark-440.webp" srcset="assets/screens/en/dark-440.webp 440w, assets/screens/en/dark-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1482" alt="Today in dark colours" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
       </ol>
@@ -505,8 +505,8 @@ html:lang(de) .tap{min-width:9.6em}
         <p class="fine">Encrypted end to end, so we cannot read it. You can stop at any time.</p>
       </div>
       <div class="pair">
-        <figure><div class="phone"><picture><source type="image/avif" srcset="assets/screens/partner-440.avif 440w, assets/screens/partner-720.avif 720w" sizes="(min-width:900px) 290px, 42vw"><img src="assets/screens/partner-440.webp" srcset="assets/screens/partner-440.webp 440w, assets/screens/partner-720.webp 720w" sizes="(min-width:900px) 290px, 42vw" width="720" height="1565" alt="Ben’s phone: Mia has not confirmed yet, with the button Remind Mia" loading="lazy" decoding="async"></picture></div><figcaption>Ben sends a reminder.</figcaption></figure>
-        <figure><div class="phone"><picture><source type="image/avif" srcset="assets/screens/message-440.avif 440w, assets/screens/message-720.avif 720w" sizes="(min-width:900px) 290px, 42vw"><img src="assets/screens/message-440.webp" srcset="assets/screens/message-440.webp 440w, assets/screens/message-720.webp 720w" sizes="(min-width:900px) 290px, 42vw" width="720" height="1565" alt="Mia’s phone: a message from Ben, Your pill is waiting for you. Kisses!" loading="lazy" decoding="async"></picture></div><figcaption>It appears on Mia’s phone.</figcaption></figure>
+        <figure><div class="phone"><picture><source type="image/avif" srcset="assets/screens/en/partner-440.avif 440w, assets/screens/en/partner-720.avif 720w" sizes="(min-width:900px) 290px, 42vw"><img src="assets/screens/en/partner-440.webp" srcset="assets/screens/en/partner-440.webp 440w, assets/screens/en/partner-720.webp 720w" sizes="(min-width:900px) 290px, 42vw" width="720" height="1482" alt="Ben’s phone: Mia has not confirmed yet, with the button Remind Mia" loading="lazy" decoding="async"></picture></div><figcaption>Ben sends a reminder.</figcaption></figure>
+        <figure><div class="phone"><picture><source type="image/avif" srcset="assets/screens/en/message-440.avif 440w, assets/screens/en/message-720.avif 720w" sizes="(min-width:900px) 290px, 42vw"><img src="assets/screens/en/message-440.webp" srcset="assets/screens/en/message-440.webp 440w, assets/screens/en/message-720.webp 720w" sizes="(min-width:900px) 290px, 42vw" width="720" height="1482" alt="Mia’s phone: a message from Ben, Your pill is waiting for you. Kisses!" loading="lazy" decoding="async"></picture></div><figcaption>It appears on Mia’s phone.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -528,7 +528,7 @@ html:lang(de) .tap{min-width:9.6em}
 
   <section class="facts" id="private" aria-labelledby="h-private">
     <div class="box">
-      <div class="shot"><picture><source type="image/avif" srcset="assets/screens/nightcal-440.avif 440w, assets/screens/nightcal-720.avif 720w" sizes="(min-width:900px) 400px, 86vw"><img src="assets/screens/nightcal-440.webp" srcset="assets/screens/nightcal-440.webp 440w, assets/screens/nightcal-720.webp 720w" sizes="(min-width:900px) 400px, 86vw" width="720" height="1565" alt="The calendar in dark colours, with the times of the last pills" loading="lazy" decoding="async"></picture></div>
+      <div class="shot"><picture><source type="image/avif" srcset="assets/screens/en/nightcal-440.avif 440w, assets/screens/en/nightcal-720.avif 720w" sizes="(min-width:900px) 400px, 86vw"><img src="assets/screens/en/nightcal-440.webp" srcset="assets/screens/en/nightcal-440.webp 440w, assets/screens/en/nightcal-720.webp 720w" sizes="(min-width:900px) 400px, 86vw" width="720" height="1482" alt="The calendar in dark colours, with the times of the last pills" loading="lazy" decoding="async"></picture></div>
       <div class="stay">
         <h2 id="h-private">Your calendar stays on your phone</h2>
         <p>So do your pill, your mood and your alarms. We do not receive them.</p>

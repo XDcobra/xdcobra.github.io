@@ -96,8 +96,8 @@ main{overflow-x:clip}
 .spot{position:absolute;left:39%;top:75.8%;width:15.5%;aspect-ratio:1;border-radius:50%;cursor:pointer}
 .after{position:absolute;inset:0;opacity:0;transition:opacity .22s var(--ease)}
 .taken .gone,.taken .after{opacity:1}
-.press{position:absolute;left:6.3%;width:87.4%;top:79.4%;height:6.9%;border:0;border-radius:99px;color:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.press.on{top:85%}
+.press{position:absolute;left:4.83%;width:90.34%;top:77.6%;height:6.75%;border:0;border-radius:99px;color:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.press.on{top:83.2%}
 .press:active{background:rgba(43,5,22,.16)}
 .on>.do,.is-done .do{display:none}.on>.un,.is-done .un{display:inline}
 
@@ -188,7 +188,7 @@ main{overflow-x:clip}
   .js .kit .more{position:absolute;left:calc(var(--pad) + var(--list) + var(--gap));right:var(--pad);top:0;height:var(--high);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .24s var(--ease),visibility 0s .2s}
   .js .kit li.on .more{visibility:visible;opacity:1;transform:none;transition:opacity .22s var(--ease),transform .26s var(--ease),visibility 0s}
   .js .kit.key .more,.js .kit.key h3 button{transition:none!important}
-  .js .kit .more .shot{height:var(--high);width:auto;aspect-ratio:720/1565;border:1.5px solid var(--edge);border-radius:26px;order:-1;box-shadow:0 30px 44px -22px rgba(43,5,22,.5)}
+  .js .kit .more .shot{height:var(--high);width:auto;aspect-ratio:720/1482;border:1.5px solid var(--edge);border-radius:26px;order:-1;box-shadow:0 30px 44px -22px rgba(43,5,22,.5)}
   .js .kit .more p{padding:0;font-size:clamp(1.125rem,1.9vw,1.625rem);line-height:1.4;color:var(--ink);max-width:17em}
   .js .kit .more p::before{content:attr(data-name);content:attr(data-name)/"";display:block;margin-bottom:.3em;font-size:clamp(1.75rem,3vw,2.625rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
   .js .count{display:none}
@@ -385,7 +385,7 @@ html:lang(de) .tap{min-width:9.6em}
       </div>
       <div class="stage">
         <div class="pack"><picture><source type="image/avif" srcset="../assets/art/pack.avif"><img src="../assets/art/pack.webp" width="1000" height="1415" alt=""></picture><picture class=gone><source type="image/avif" srcset="../assets/art/gone.avif"><img src="../assets/art/gone.webp" width="185" height="185" alt=""></picture><i class="spot"></i></div>
-        <div class="phone"><picture><source type="image/avif" srcset="../assets/screens/due-vi-440.avif 440w, ../assets/screens/due-vi-720.avif 720w" sizes="(min-width:900px) 380px, 60vw"><img src="../assets/screens/due-vi-440.webp" srcset="../assets/screens/due-vi-440.webp 440w, ../assets/screens/due-vi-720.webp 720w" sizes="(min-width:900px) 380px, 60vw" width="720" height="1565" alt="Perluna lúc 08:12: đến viên 14 trên 28, lời nhắc tiếp theo lúc 08:30" fetchpriority="high"></picture><div class="after"><picture><source type="image/avif" srcset="../assets/screens/taken-vi-440.avif 440w, ../assets/screens/taken-vi-720.avif 720w" sizes="(min-width:900px) 380px, 60vw"><img src="../assets/screens/taken-vi-440.webp" srcset="../assets/screens/taken-vi-440.webp 440w, ../assets/screens/taken-vi-720.webp 720w" sizes="(min-width:900px) 380px, 60vw" width="720" height="1565" alt="Perluna sau khi chạm: đã uống lúc 08:12, xong cho hôm nay, và câu hỏi Bạn thấy thế nào?" fetchpriority="high"></picture></div><button type="button" class="press" hidden><span class="do">Đã uống</span><span class="un">Hoàn tác</span></button></div>
+        <div class="phone"><picture><source type="image/avif" srcset="../assets/screens/vi/due-440.avif 440w, ../assets/screens/vi/due-720.avif 720w" sizes="(min-width:900px) 380px, 60vw"><img src="../assets/screens/vi/due-440.webp" srcset="../assets/screens/vi/due-440.webp 440w, ../assets/screens/vi/due-720.webp 720w" sizes="(min-width:900px) 380px, 60vw" width="720" height="1482" alt="Perluna lúc 08:12: đến viên 14 trên 28, lời nhắc tiếp theo lúc 08:30" fetchpriority="high"></picture><div class="after"><picture><source type="image/avif" srcset="../assets/screens/vi/taken-440.avif 440w, ../assets/screens/vi/taken-720.avif 720w" sizes="(min-width:900px) 380px, 60vw"><img src="../assets/screens/vi/taken-440.webp" srcset="../assets/screens/vi/taken-440.webp 440w, ../assets/screens/vi/taken-720.webp 720w" sizes="(min-width:900px) 380px, 60vw" width="720" height="1482" alt="Perluna sau khi chạm: đã uống lúc 08:12, xong cho hôm nay, và câu hỏi Bạn thấy thế nào?" fetchpriority="high"></picture></div><button type="button" class="press" hidden><span class="do">Đã uống</span><span class="un">Hoàn tác</span></button></div>
       </div>
     </div>
   </section>
@@ -441,49 +441,49 @@ html:lang(de) .tap{min-width:9.6em}
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8.500 14.500l2 2 4-4"/></svg><span>Lịch</span></h3>
           <div class="more">
             <p data-name="Lịch">Cho thấy vỉ thuốc và giờ bạn đã uống từng viên.</p>
-            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/calendar-vi-440.avif 440w, ../assets/screens/calendar-vi-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/calendar-vi-440.webp" srcset="../assets/screens/calendar-vi-440.webp 440w, ../assets/screens/calendar-vi-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Lịch với vỉ 28 viên, 14 viên đã đánh dấu" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/vi/calendar-440.avif 440w, ../assets/screens/vi/calendar-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/vi/calendar-440.webp" srcset="../assets/screens/vi/calendar-440.webp 440w, ../assets/screens/vi/calendar-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1482" alt="Lịch với vỉ 28 viên, 14 viên đã đánh dấu" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 9h6M9 12h4"/></svg><span>Màn hình khóa</span></h3>
           <div class="more">
             <p data-name="Màn hình khóa">Nếu muốn, lời nhắc sẽ nói về việc tưới cây.</p>
-            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/plant-vi-440.avif 440w, ../assets/screens/plant-vi-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/plant-vi-440.webp" srcset="../assets/screens/plant-vi-440.webp 440w, ../assets/screens/plant-vi-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Chọn nội dung cho màn hình khóa: một thông báo ghi Tưới cây" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/vi/plant-440.avif 440w, ../assets/screens/vi/plant-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/vi/plant-440.webp" srcset="../assets/screens/vi/plant-440.webp 440w, ../assets/screens/vi/plant-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1482" alt="Chọn nội dung cho màn hình khóa: một thông báo ghi Tưới cây" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500a8.500 8.500 0 1 1 0 17 8.500 8.500 0 0 1 0-17zM8.500 14c.8 1.300 2 2 3.500 2s2.700-.7 3.500-2M9 9.800v.1M15 9.800v.1"/></svg><span>Tâm trạng</span></h3>
           <div class="more">
             <p data-name="Tâm trạng">Hỏi bạn thấy thế nào sau khi uống thuốc. Luôn là tùy chọn.</p>
-            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/moodcal-vi-440.avif 440w, ../assets/screens/moodcal-vi-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/moodcal-vi-440.webp" srcset="../assets/screens/moodcal-vi-440.webp 440w, ../assets/screens/moodcal-vi-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Tháng 12 với một khuôn mặt cho mỗi ngày: 10 ngày tốt, 3 ngày bình thường, 1 ngày không tốt lắm" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/vi/moodcal-440.avif 440w, ../assets/screens/vi/moodcal-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/vi/moodcal-440.webp" srcset="../assets/screens/vi/moodcal-440.webp 440w, ../assets/screens/vi/moodcal-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1482" alt="Tháng 12 với một khuôn mặt cho mỗi ngày: 10 ngày tốt, 3 ngày bình thường, 1 ngày không tốt lắm" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h16v7H4z"/></svg><span>Tiện ích</span></h3>
           <div class="more">
             <p data-name="Tiện ích">Cho biết bạn đã uống thuốc chưa. Chạm một lần để xác nhận.</p>
-            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/home-vi-440.avif 440w, ../assets/screens/home-vi-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/home-vi-440.webp" srcset="../assets/screens/home-vi-440.webp 440w, ../assets/screens/home-vi-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Màn hình chính với tiện ích Perluna ở trên cùng: Đến giờ uống thuốc, chưa xong từ 08:00, có nút Đã uống" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/vi/home-440.avif 440w, ../assets/screens/vi/home-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/vi/home-440.webp" srcset="../assets/screens/vi/home-440.webp 440w, ../assets/screens/vi/home-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1482" alt="Màn hình chính với tiện ích Perluna ở trên cùng: Đến giờ uống thuốc, chưa xong từ 08:00, có nút Đã uống" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM12 9.500V13l2.500 1.500M4 6.500 7 4M20 6.500 17 4"/></svg><span>Báo thức</span></h3>
           <div class="more">
             <p data-name="Báo thức">Có thể đánh thức bạn vào giờ khác nhau mỗi ngày trong tuần.</p>
-            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/alarm-vi-440.avif 440w, ../assets/screens/alarm-vi-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/alarm-vi-440.webp" srcset="../assets/screens/alarm-vi-440.webp 440w, ../assets/screens/alarm-vi-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Báo thức ngày mai lúc 06:45, mỗi ngày trong tuần một giờ" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/vi/alarm-440.avif 440w, ../assets/screens/vi/alarm-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/vi/alarm-440.webp" srcset="../assets/screens/vi/alarm-440.webp 440w, ../assets/screens/vi/alarm-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1482" alt="Báo thức ngày mai lúc 06:45, mỗi ngày trong tuần một giờ" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM8 10v.1M12 10v.1M16 10v.1M8 14v.1M12 14v.1M16 14v.1"/></svg><span>Lịch uống</span></h3>
           <div class="more">
             <p data-name="Lịch uống">Hợp với 21 + 7, 24 + 4, 28 ngày hoặc lịch riêng của bạn.</p>
-            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/plan-vi-440.avif 440w, ../assets/screens/plan-vi-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/plan-vi-440.webp" srcset="../assets/screens/plan-vi-440.webp 440w, ../assets/screens/plan-vi-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Chọn lịch uống, đang chọn 24 + 4" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/vi/plan-440.avif 440w, ../assets/screens/vi/plan-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/vi/plan-440.webp" srcset="../assets/screens/vi/plan-440.webp 440w, ../assets/screens/vi/plan-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1482" alt="Chọn lịch uống, đang chọn 24 + 4" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
         <li>
           <h3><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg><span>Giao diện tối</span></h3>
           <div class="more">
             <p data-name="Giao diện tối">Cho viên thuốc uống trên giường.</p>
-            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/dark-vi-440.avif 440w, ../assets/screens/dark-vi-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/dark-vi-440.webp" srcset="../assets/screens/dark-vi-440.webp 440w, ../assets/screens/dark-vi-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1565" alt="Trang Hôm nay với màu tối" loading="lazy" decoding="async"></picture></div>
+            <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/vi/dark-440.avif 440w, ../assets/screens/vi/dark-720.avif 720w" sizes="(min-width:900px) 330px, 310px"><img src="../assets/screens/vi/dark-440.webp" srcset="../assets/screens/vi/dark-440.webp 440w, ../assets/screens/vi/dark-720.webp 720w" sizes="(min-width:900px) 330px, 310px" width="720" height="1482" alt="Trang Hôm nay với màu tối" loading="lazy" decoding="async"></picture></div>
           </div>
         </li>
       </ol>
@@ -505,8 +505,8 @@ html:lang(de) .tap{min-width:9.6em}
         <p class="fine">Được mã hóa đầu cuối, chúng tôi không đọc được. Bạn có thể dừng bất cứ lúc nào.</p>
       </div>
       <div class="pair">
-        <figure><div class="phone"><picture><source type="image/avif" srcset="../assets/screens/partner-vi-440.avif 440w, ../assets/screens/partner-vi-720.avif 720w" sizes="(min-width:900px) 290px, 42vw"><img src="../assets/screens/partner-vi-440.webp" srcset="../assets/screens/partner-vi-440.webp 440w, ../assets/screens/partner-vi-720.webp 720w" sizes="(min-width:900px) 290px, 42vw" width="720" height="1565" alt="Điện thoại của Ben: Mia chưa xác nhận, có nút Nhắc Mia" loading="lazy" decoding="async"></picture></div><figcaption>Ben gửi lời nhắc.</figcaption></figure>
-        <figure><div class="phone"><picture><source type="image/avif" srcset="../assets/screens/message-vi-440.avif 440w, ../assets/screens/message-vi-720.avif 720w" sizes="(min-width:900px) 290px, 42vw"><img src="../assets/screens/message-vi-440.webp" srcset="../assets/screens/message-vi-440.webp 440w, ../assets/screens/message-vi-720.webp 720w" sizes="(min-width:900px) 290px, 42vw" width="720" height="1565" alt="Điện thoại của Mia: tin nhắn của Ben, Viên thuốc đang chờ bạn đó. Thương nhiều!" loading="lazy" decoding="async"></picture></div><figcaption>Lời nhắc hiện trên điện thoại của Mia.</figcaption></figure>
+        <figure><div class="phone"><picture><source type="image/avif" srcset="../assets/screens/vi/partner-440.avif 440w, ../assets/screens/vi/partner-720.avif 720w" sizes="(min-width:900px) 290px, 42vw"><img src="../assets/screens/vi/partner-440.webp" srcset="../assets/screens/vi/partner-440.webp 440w, ../assets/screens/vi/partner-720.webp 720w" sizes="(min-width:900px) 290px, 42vw" width="720" height="1482" alt="Điện thoại của Ben: Mia chưa xác nhận, có nút Nhắc Mia" loading="lazy" decoding="async"></picture></div><figcaption>Ben gửi lời nhắc.</figcaption></figure>
+        <figure><div class="phone"><picture><source type="image/avif" srcset="../assets/screens/vi/message-440.avif 440w, ../assets/screens/vi/message-720.avif 720w" sizes="(min-width:900px) 290px, 42vw"><img src="../assets/screens/vi/message-440.webp" srcset="../assets/screens/vi/message-440.webp 440w, ../assets/screens/vi/message-720.webp 720w" sizes="(min-width:900px) 290px, 42vw" width="720" height="1482" alt="Điện thoại của Mia: tin nhắn của Ben, Viên thuốc đang chờ bạn đó. Thương nhiều!" loading="lazy" decoding="async"></picture></div><figcaption>Lời nhắc hiện trên điện thoại của Mia.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -528,7 +528,7 @@ html:lang(de) .tap{min-width:9.6em}
 
   <section class="facts" id="private" aria-labelledby="h-private">
     <div class="box">
-      <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/nightcal-vi-440.avif 440w, ../assets/screens/nightcal-vi-720.avif 720w" sizes="(min-width:900px) 400px, 86vw"><img src="../assets/screens/nightcal-vi-440.webp" srcset="../assets/screens/nightcal-vi-440.webp 440w, ../assets/screens/nightcal-vi-720.webp 720w" sizes="(min-width:900px) 400px, 86vw" width="720" height="1565" alt="Lịch với màu tối, có giờ uống của những viên gần đây" loading="lazy" decoding="async"></picture></div>
+      <div class="shot"><picture><source type="image/avif" srcset="../assets/screens/vi/nightcal-440.avif 440w, ../assets/screens/vi/nightcal-720.avif 720w" sizes="(min-width:900px) 400px, 86vw"><img src="../assets/screens/vi/nightcal-440.webp" srcset="../assets/screens/vi/nightcal-440.webp 440w, ../assets/screens/vi/nightcal-720.webp 720w" sizes="(min-width:900px) 400px, 86vw" width="720" height="1482" alt="Lịch với màu tối, có giờ uống của những viên gần đây" loading="lazy" decoding="async"></picture></div>
       <div class="stay">
         <h2 id="h-private">Lịch của bạn ở lại trên điện thoại</h2>
         <p>Loại thuốc, tâm trạng và báo thức cũng vậy. Chúng tôi không nhận được.</p>

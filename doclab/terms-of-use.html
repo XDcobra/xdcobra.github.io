@@ -1,183 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DocLab - Terms of Use</title>
-    <meta name="theme-color" content="#0B1E48">
-    <link rel="icon" href="favicon.ico" sizes="32x32">
-    <link rel="icon" href="assets/icon/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
-    <style>
-        @font-face { font-family: "Wix Madefor Display"; src: url(assets/fonts/wix-madefor-display.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
-        html { background: #0B1E48; scrollbar-color: #8DB6FF #0B1E48; }
-        ::selection { background: #FFD84D; color: #2B2200; }
-        :focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; border-radius: 4px; }
-        .home { display: inline-block; margin-bottom: 14px; }
-        .home img { display: block; width: 48px; height: 48px; }
-        :root {
-            color-scheme: dark;
-            --paper: #0B1E48;
-            --ink: #FFFFFF;
-            --muted: #BFD5FF;
-            --accent: #A9C8FF;
-            --panel: #142C60;
-        }
-        body {
-            font-family: "Wix Madefor Display", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-            line-height: 1.7;
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 28px 20px 60px;
-            color: var(--ink);
-            background: var(--paper);
-            overflow-wrap: anywhere;
-        }
-        h1 {
-            color: var(--ink);
-            border-bottom: 3px solid var(--accent);
-            padding-bottom: 12px;
-        }
-        h2 {
-            color: var(--accent);
-            margin-top: 30px;
-        }
-        h3 {
-            margin-top: 22px;
-        }
-        .last-updated {
-            color: var(--muted);
-            font-style: italic;
-            margin-bottom: 28px;
-        }
-        .contact {
-            background-color: var(--panel);
-            padding: 16px 18px;
-            border-radius: 10px;
-            margin-top: 30px;
-        }
-        a {
-            color: var(--accent);
-        }
-        ul {
-            padding-left: 20px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocLab - Terms of Use</title>
+<meta name="theme-color" content="#1A5BD0">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Wix Madefor Display";src:url(assets/fonts/wix-madefor-display.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--blue:#1A5BD0;--navy:#0B1E48;--light:#DCE8FE;--word:#0B4FBE;--pad:clamp(20px,5vw,72px);--line:#A9C3F1;--focus:#0B4FBE}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--navy);scroll-padding-top:88px;-webkit-text-size-adjust:100%;scrollbar-color:#8DB6FF #0B1E48}
+body{margin:0;background:var(--light);color:var(--navy);font:450 1.0625rem/1.6 "Wix Madefor Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+::selection{background:#FFD84D;color:#2B2200}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.box{max-width:calc(1080px + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:12px;top:0;transform:translateY(-110%);z-index:20;background:#fff;color:var(--word);padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px;transform:none}
+
+.bar,.top{background:var(--blue);color:#fff;--focus:#fff}
+.bar{position:sticky;top:0;z-index:10}
+.bar .box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:700;font-size:1.1875rem;letter-spacing:-.02em;text-decoration:none}
+.brand img{display:block;border-radius:8px;box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+.bar .other{display:flex;align-items:center;min-height:44px;font-weight:550;text-decoration:none}
+
+.top .box{padding-block:clamp(28px,6vh,64px) clamp(36px,7vh,72px)}
+h1{font-size:clamp(2.25rem,5.1vw,4rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.date{margin-top:14px;color:#E6EFFF}
+.short{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);margin-top:clamp(28px,5vh,48px)}
+.short li{border-top:1px solid #8DB6FF;padding:16px 0 20px;font-size:clamp(1.125rem,1.6vw,1.3125rem);font-weight:600;line-height:1.4}
+
+main{padding-block:clamp(20px,4vh,40px) clamp(56px,9vh,96px)}
+section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,11fr);gap:0 clamp(28px,5vw,64px);padding-block:clamp(28px,4.4vh,40px)}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.text{max-width:66ch}
+.text a{color:var(--word)}
+.text>*+*{margin-top:14px}
+.text ul{padding-left:1.15em}
+.text li+li{margin-top:8px}
+.text li::marker{color:var(--word)}
+.item{scroll-margin-top:96px}
+.text .item+.item{margin-top:30px}
+h3{font-size:1.125rem;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:6px}
+.item p+p{margin-top:12px}
+dl>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:2px 24px;padding-block:12px}
+dl>div:first-child{padding-top:0}
+dl>div:last-child{padding-bottom:0}
+.item strong{white-space:nowrap}
+dl>div+div{border-top:1px solid var(--line)}
+dt{font-weight:700}
+
+.foot{background:var(--navy);color:#BFD5FF;--focus:#fff}
+.foot .box{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:28px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:#5F8DE8}
+.foot span{margin-right:auto}
+
+@media (min-width:861px){section h2{position:sticky;top:92px;align-self:start}}
+@media (max-width:860px){section{grid-template-columns:minmax(0,1fr);gap:12px 0}}
+@media (max-width:340px){.item strong{white-space:normal}}
+@media (max-width:620px){.short{grid-template-columns:minmax(0,1fr)}dl>div{grid-template-columns:minmax(0,1fr)}.foot span{width:100%}}
+@media (hover:hover) and (pointer:fine){.bar .other:hover{text-decoration:underline}.text a:hover,.foot a:hover{text-decoration-thickness:2px}}
+@media print{.bar,.foot,.skip{display:none}html,body,.top{background:#fff;color:#000}.date{color:#000}section{break-inside:avoid;grid-template-columns:1fr}section h2{position:static}}
+</style>
 </head>
 <body>
-    <a class="home" href="./"><img src="assets/icon/icon.svg" width="48" height="48" alt="DocLab"></a>
-    <h1>DocLab Terms of Use</h1>
-    <p class="last-updated">Last updated: 30 December 2026</p>
-
-    <h2>1. Acceptance of Terms</h2>
-    <p>By downloading, installing or using <strong>DocLab</strong>, you agree to these
-        Terms of Use and the applicable store terms. If you do not agree, please do
-        not use the app.</p>
-    <p>We give you a limited, non-exclusive licence to install and use DocLab on
-        devices you own or control, subject to these terms and the rules of the
-        store you use. For the App Store, these terms supplement
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple’s Standard EULA</a>.
-        For Google Play, the Google Play terms of service and applicable billing
-        terms also apply.</p>
-
-    <h2>2. Description of the App</h2>
-    <p>DocLab lets you scan paper, import documents and pictures, recognise text,
-        translate pages, edit results and export copies. It can also read tables
-        and formulas and work with books, comics and video slides. Features depend
-        on your device, models and plan.</p>
-    <p>DocLab processes documents on your device. You can use it without a DocLab
-        account. Model downloads, purchases, advertising and reporting can require
-        a connection. The <a href="privacy-policy.html">Privacy Policy</a>
-        explains what information these services receive.</p>
-
-    <h2>3. Acceptable Use</h2>
-    <p>You are responsible for the documents you add and what you do with them.
-        Use DocLab only as allowed by law. Make sure you have the right to scan,
-        copy, translate, edit, sign, export or share the material in question.
-        Copyright can apply to a translation or an extract as well as the original.</p>
-    <p>For a protected document, use a password only if you have authority to
-        open it. Being able to open a file does not give you permission to
-        distribute it. Respect confidentiality and the privacy of people whose
-        information appears in your documents.</p>
-    <p>You must not use DocLab to infringe rights, bypass access restrictions,
-        forge signatures, mislead others, commit fraud or interfere with the app
-        or its services.</p>
-
-    <h3>3.1 AI-generated results</h3>
-    <p>Models can misread a name, omit a line, put a number in the wrong column
-        or change the meaning of a sentence in translation. Check the results
-        against the original before relying on them or sharing them. If you black
-        out information, check the exported copy, including any searchable text,
-        before you send it.</p>
-
-    <h2>4. Third-party services</h2>
-    <p>DocLab uses Google Play services for scanning on Android, Google AdMob
-        for ads, Firebase for usage statistics and crash reports, and RevenueCat
-        for purchases. Models can come from GitHub, Hugging Face or a source
-        you choose. These providers have their own terms and privacy policies.</p>
-    <p>You can choose to pass text to VoiceLab for listening. VoiceLab is a
-        separate app with its own terms and Pro purchase.</p>
-
-    <h2>5. Paid plans, billing and renewals</h2>
-    <p>Free limits the number of pages you can read in one go and each month,
-        and the number you can translate each month. We may change these limits
-        without an app update. Pro removes these limits and ads.</p>
-    <ul>
-        <li>Pro is available as a monthly subscription or a one-time purchase
-            called Lifetime. The store may also offer a yearly subscription.
-            The one-time purchase does not renew.</li>
-        <li>Subscriptions renew automatically for each billing period until you
-            cancel. Manage or cancel through your Apple Account or Google Play
-            before the next renewal, following the store’s deadlines.</li>
-        <li>The App Store or Google Play handles payment and refund requests.
-            Contact the store you used to request a refund. Your statutory
-            rights still apply.</li>
-        <li>To restore an eligible purchase, sign in with the store account
-            you used and choose <strong>Restore purchases</strong> in DocLab.
-            Purchases do not transfer between the App Store and Google Play.</li>
-    </ul>
-
-    <h2>6. Intellectual property</h2>
-    <p>Rights in your documents stay with their respective owners. These terms
-        give us no ownership of your documents. DocLab’s software, design and
-        branding are protected by intellectual property laws. You may copy,
-        modify, distribute or reverse engineer the app only where a licence
-        or applicable law permits it.</p>
-    <p>Third-party models have their own licences. Check the terms for each
-        model, including any limits on commercial use or redistribution.
-        You are responsible for complying with them, including for models
-        you add yourself.</p>
-    <p>Open-source components remain subject to their own licences. See
-        <strong>Licences</strong> in the app for notices and licence texts.
-        These terms do not limit rights granted by those licences.</p>
-
-    <h2>7. Disclaimer of warranty</h2>
-    <p>To the extent permitted by law, we provide DocLab as available.
-        We cannot guarantee uninterrupted use, error-free results or
-        compatibility with every file, device or model. Keep a separate
-        copy of important documents and the password for any backup you make.
-        Your mandatory consumer rights and legal guarantees still apply.</p>
-
-    <h2>8. Limitation of liability</h2>
-    <p>Where the law allows, we are not liable for indirect losses resulting
-        from using DocLab or being unable to use it. This limitation does
-        not apply to intentional wrongdoing, gross negligence, death or
-        personal injury, or any liability that the law does not allow us
-        to exclude or limit.</p>
-
-    <h2>9. Changes to these Terms</h2>
-    <p>We may update these terms to reflect changes to DocLab or legal
-        requirements. We will publish the current version here with the
-        date of the change. Where the law requires notice or your agreement,
-        we will provide notice or ask for your agreement before the change applies.</p>
-
-    <div class="contact">
-        <h2>10. Contact</h2>
-        <p>For questions about these Terms of Use, contact<br>
-        <strong>Felix Krebs</strong><br>
-        Rotweg 38, 71686 Remseck am Neckar<br>
-        Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
-        </p>
-    </div>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<div class="box">
+<a class="brand" href="./"><img src="assets/icon/icon.svg" width="34" height="34" alt="">DocLab</a>
+<a class="other" href="privacy-policy.html">Privacy policy</a>
+</div>
+</header>
+<div class="top">
+<div class="box">
+<h1>DocLab Terms of Use</h1>
+<p class="date">Last updated: 30 December 2026</p>
+<ul class="short" aria-label="In short">
+<li>Your documents belong to you.</li>
+<li>AI makes mistakes. Check results before you rely on them.</li>
+<li>Subscriptions renew until you cancel them in the store. Lifetime is paid once.</li>
+<li>Your legal rights as a consumer always apply.</li>
+</ul>
+</div>
+</div>
+<main id="main" class="box">
+<section id="contract">
+<h2>Who these terms are between</h2>
+<div class="text">
+<p>These terms apply between you and the maker of DocLab:</p>
+<p><strong>Felix Krebs</strong><br>
+Rotweg 38, 71686 Remseck am Neckar, Germany<br>
+Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a></p>
+<p>The rules of the store you got DocLab from apply as well: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple’s Standard EULA</a> for the App Store and the <a href="https://play.google.com/about/play-terms/">Google Play terms</a> for Google Play. We are responsible for DocLab, not Apple or Google. If their rules and these terms differ, these terms apply between you and us.</p>
+</div>
+</section>
+<section id="use">
+<h2>Using DocLab</h2>
+<div class="text">
+<p>You may install and use DocLab on devices you own or control. You may not copy, change, sell or reverse engineer the app, unless the law or an open-source licence allows it.</p>
+<p>What DocLab can do depends on your device, the AI models you load and your plan. We cannot promise that every file, device or model works.</p>
+</div>
+</section>
+<section id="documents">
+<h2>Your documents</h2>
+<div class="text">
+<p>Your documents belong to you. We get no rights to them and cannot see them. The <a href="privacy-policy.html">privacy policy</a> explains what is sent and why.</p>
+<p>Only scan, copy, translate, sign or share what you are allowed to. Open protected documents only with permission. Do not use DocLab to forge signatures, deceive others or break the law.</p>
+<p>Your documents are stored only on your device, and its automatic backup leaves them out. Make a backup in DocLab and keep the password. We cannot restore either of them.</p>
+</div>
+</section>
+<section id="results">
+<h2>Check the results</h2>
+<div class="text">
+<ul>
+<li><strong>Reading and translating:</strong> AI can misread a name, skip a line, put a number in the wrong column or change the meaning of a sentence. Compare the result with the original before you rely on it.</li>
+<li><strong>Blacking out:</strong> check the exported copy, including its searchable text, before you send it.</li>
+<li><strong>Signing:</strong> a signature in DocLab is a picture on the page. Some contracts need a qualified electronic signature, which DocLab does not provide.</li>
+</ul>
+</div>
+</section>
+<section id="pro">
+<h2>Free and Pro</h2>
+<div class="text">
+<p>The free version limits how many pages you can read in one go and each month, and how many you can translate each month. The app shows what you have left. We may change these limits if our costs or ad income change. We tell you in the app before we lower them. Pro has no page limits and no ads.</p>
+<dl>
+<div><dt>Plans</dt><dd>A monthly subscription or a one-time purchase called Lifetime. The store may also offer a yearly subscription. The app shows price and period before you buy.</dd></div>
+<div><dt>Renewal</dt><dd>Subscriptions renew for the same period until you cancel. Lifetime is paid once and has no end date.</dd></div>
+<div><dt>Cancelling</dt><dd>In your Apple Account or in Google Play, before the next renewal. Deleting DocLab does not cancel a subscription.</dd></div>
+<div><dt>Refunds</dt><dd>Apple or Google handles payments and refunds. Your legal rights, including any right of withdrawal, still apply.</dd></div>
+<div><dt>New device</dt><dd>Sign in with the same store account and choose <strong>Restore purchases</strong>. Purchases do not move between the App Store and Google Play.</dd></div>
+</dl>
+</div>
+</section>
+<section id="others">
+<h2>Models and licences</h2>
+<div class="text">
+<p>AI models and open-source parts have their own licences. Some limit commercial use. Check the licence of a model before you use it for work, also for models you add yourself. The notices are under <strong>Licences</strong> in the app.</p>
+</div>
+</section>
+<section id="updates">
+<h2>Changes to DocLab</h2>
+<div class="text">
+<p>You get the updates the law requires. We may also change DocLab for a good reason: security, a change in the law, new devices and systems, technical progress, or a service we depend on that changes or ends. This costs you nothing extra, and we tell you clearly what changes.</p>
+<p>If a change makes DocLab more than slightly worse for you, we tell you in good time beforehand, and you can end the contract free of charge within 30 days.</p>
+</div>
+</section>
+<section id="liability">
+<h2>Liability</h2>
+<div class="text">
+<p>We are fully liable for intent and gross negligence, for injury to life, body or health, under product liability law, and where we have given a guarantee or concealed a defect.</p>
+<p>For slight negligence we are liable only if we breach an essential duty. That is a duty that makes the contract possible in the first place and that you can rely on. In this case our liability is limited to the damage that is typical and foreseeable for this kind of contract.</p>
+<p>Your legal rights if DocLab is faulty stay as they are.</p>
+</div>
+</section>
+<section id="ending">
+<h2>Ending</h2>
+<div class="text">
+<p>You can stop using DocLab at any time by deleting it. This also deletes the documents in it.</p>
+</div>
+</section>
+<section id="law">
+<h2>Law</h2>
+<div class="text">
+<p>German law applies. If you are a consumer in another country, you also keep the protection of the mandatory laws there, and you can go to court there.</p>
+</div>
+</section>
+<section id="changes">
+<h2>Changes to these terms</h2>
+<div class="text">
+<p>We publish new terms here with their date. They apply to an existing contract only if you agree.</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="box">
+<span>DocLab by XDcobra</span>
+<a href="./">DocLab</a>
+<a href="privacy-policy.html">Privacy policy</a>
+<a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+</div>
+</footer>
 </body>
 </html>

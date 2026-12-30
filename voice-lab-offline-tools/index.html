@@ -7,6 +7,7 @@
 <meta name="description" content="Edit video, sound and voices on your phone. VoiceLab writes captions, translates them, speaks them in a new voice and splits speech from music. The AI runs offline. 14 voice tools included.">
 <meta name="theme-color" content="#0B2118">
 <link rel="canonical" href="https://xdcobra.github.io/voice-lab-offline-tools/">
+<link rel="describedby" type="text/markdown" href="https://xdcobra.github.io/voice-lab-offline-tools/llms.txt">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/icon/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
@@ -20,6 +21,7 @@
 <meta property="og:image:alt" content="VoiceLab editor on a phone with captions, voice and music on the timeline">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/wix-madefor-display.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "VoiceLab", "url": "https://xdcobra.github.io/voice-lab-offline-tools/", "operatingSystem": "iOS, iPadOS, Android", "applicationCategory": "MultimediaApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "installUrl": ["https://apps.apple.com/app/id6761100598", "https://play.google.com/store/apps/details?id=com.xdcobra.voicelab"]}</script>
 <script>document.documentElement.className='js'</script>
 <style>
 @font-face{font-family:"Wix Madefor Display";src:url(assets/fonts/wix-madefor-display.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -146,6 +148,17 @@ header,main,footer{position:relative;z-index:1}
 .facts dt{font-weight:700}
 .facts dd{color:#CFE3D7}
 .facts dd span,.nb{white-space:nowrap}
+/* AI chip: bars to scale, --v is the share of the longest one */
+.speed{padding:clamp(60px,10vh,112px) 0 0;scroll-margin-top:-20px}
+.speed .bars{--n:8.6rem;display:grid;gap:18px;margin:clamp(28px,4.5vh,44px) 0 24px}
+.speed .bars li{display:grid;grid-template-columns:min(17rem,30%) minmax(0,1fr);gap:4px 28px;align-items:center;font-size:1.1875rem;font-weight:600;line-height:1.35;text-wrap:balance}
+.speed .bars div{display:flex;align-items:center;gap:16px;min-height:3.25rem}
+.speed .bars i{flex:none;width:max(3px,calc((100% - var(--n))*var(--v)));height:2.5rem;border-radius:min(9px,calc(var(--v)*200px));background:var(--green)}
+.speed .bars b{font-size:3.25rem;font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
+.speed .bars .cpu{color:var(--mute)}
+.speed .bars .cpu i{background:var(--mute)}
+.speed .bars .cpu b{color:var(--mute);font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+.speed .fine{color:var(--mute);font-size:.9375rem;max-width:74ch}
 .plans{padding:clamp(60px,10vh,112px) 0 0}
 .plans table{width:100%;border-collapse:collapse;margin-top:28px;background:var(--deep)}
 .plans th,.plans td{text-align:left;padding:13px 18px;border-top:1px solid var(--line);vertical-align:top}
@@ -162,6 +175,8 @@ header,main,footer{position:relative;z-index:1}
 .foot .box{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding-block:14px;font-size:1rem;color:var(--mute)}
 .foot a{display:inline-flex;align-items:center;min-height:44px}
 .foot span{margin-right:auto}
+.foot nav{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:0 26px;align-items:center}
+.foot nav b{font-weight:450}
 
 @media (min-width:900px){
   .js .kit{--rh:clamp(33px,4.6vh,43px);--fan:clamp(84px,calc(84px + (100vw - 1024px)*.33),190px);--list:clamp(256px,22vw,280px);--gap:clamp(28px,5vw,84px)}
@@ -206,6 +221,12 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
   .stage{--pw:min(64vw,300px);justify-self:center}
 }
 @media (max-width:560px){
+  .speed .bars{--n:5.6rem;gap:14px}
+  .speed .bars li{grid-template-columns:minmax(0,1fr);font-size:1.0625rem}
+  .speed .bars div{gap:12px;min-height:0}
+  .speed .bars i{height:2rem}
+  .speed .bars b{font-size:2.25rem}
+  .speed .bars .cpu b{font-size:1.25rem}
   .parts{gap:30px 22px;margin-top:22px;font-size:.9375rem;line-height:1.4}
   .parts h4{margin-bottom:8px;padding-bottom:10px;gap:9px;font-size:1.0625rem}
   .parts h4 svg{width:21px;height:21px}
@@ -213,19 +234,32 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
   .parts li .star{left:3px;top:.62em;width:13px;height:13px}
   .bar nav{display:none}
   .stores img{height:46px}
+  .foot nav{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:0 28px;padding-bottom:6px}
+  .foot nav b{grid-column:1/-1;padding-top:8px}
   .facts dl>div{grid-template-columns:100px minmax(0,1fr);gap:12px}
   .plans th,.plans td{padding:11px 8px}
   .plans tbody th{width:28%}
   .plans thead th:first-child,.plans tbody th{padding-left:0}
 }
+@media (max-width:359px){.foot nav{gap:0 12px;font-size:.9375rem}}
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
+  .speed .bars i{clip-path:inset(0 0 0 0 round 9px);transition:clip-path .9s var(--ease)}
+  .speed .bars.wait i{clip-path:inset(0 100% 0 0 round 9px)}
   .js .out>div{animation:out .9s var(--ease) backwards;animation-delay:calc(.45s + var(--n)*70ms)}
   @keyframes out{from{transform:translateX(-420px)}}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
 
 @media (min-width:900px){.js #tools{scroll-margin-top:-60px}}
+/* only for a larger default font: at 16px each of these is off or changes nothing */
+@media (min-width:900px){.js .kit li h3{font-size:min(1.0625rem,20px)}.js .kit h3 small{font-size:min(.875rem,14px)}}
+@media (min-width:900px) and (max-width:48rem){.js .kit .more p{font-size:min(.9375rem,19px);hyphens:auto;-webkit-hyphens:auto}}
+@media (max-width:26rem){.bar nav{display:none}}
+@media (max-width:21.5rem),(min-width:400px) and (max-width:22.9rem){.points{grid-template-columns:max-content}}
+@media (max-width:19.9rem){.plans table{font-size:1rem}.plans th,.plans td{padding-inline:5px}}
+@media (max-width:18.6rem){.brand img{display:none}.btn{padding:0 12px;font-size:.8125rem}}
+@media (max-width:15.9rem){.plans table{font-size:.8125rem}}
 </style>
 </head>
 <body>
@@ -430,6 +464,25 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
     </div>
   </section>
 
+  <!-- ai-chip:start, filled from speeds.json by website-guides/gen_guides.py -->
+  <section class="speed" id="ai-chip" aria-labelledby="h-speed">
+    <div class="box">
+      <div class="head">
+        <h2 id="h-speed">Offline AI at up to 81× the speed</h2>
+        <p class="lead">The AI chip in newer Snapdragon phones can take over from the processor.</p>
+      </div>
+      <ul class="bars" role="list">
+        <li class="cpu" style="--v:0.0123">Processor <div><i></i><b>1×</b></div></li>
+        <li style="--v:1.0000">Who spoke when <div><i></i><b>81×</b></div></li>
+        <li style="--v:0.4457">Source separation <div><i></i><b>36×</b></div></li>
+        <li style="--v:0.2405">Transcribe, Translate, Language ID <div><i></i><b>19×</b></div></li>
+        <li style="--v:0.0773">Audio tagging <div><i></i><b>6.3×</b></div></li>
+      </ul>
+      <p class="fine">Measured for the fastest AI step of each tool, on a Galaxy S22+ with NPU Turbo against its processor. On iPhone and iPad you can choose Core ML. Everything also works without an AI chip.</p>
+    </div>
+  </section>
+  <!-- ai-chip:end -->
+
   <section class="plans" aria-labelledby="h-plans">
     <div class="box">
       <h2 id="h-plans" data-wave="-40 60 80 0">Free to start, Pro without limits</h2>
@@ -459,6 +512,7 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
 </main>
 <footer class="foot">
   <div class="box">
+    <nav aria-label="Guides"><b>Guides</b><a href="add-captions-to-video-offline/">Add captions offline</a><a href="translate-video-offline/">Translate a video</a><a href="separate-vocals-and-music-on-phone/">Separate vocals</a><a href="clone-voice-on-phone/">Clone a voice</a><a href="transcribe-audio-offline/">Transcribe audio</a><a href="text-to-speech-offline/">Text to speech</a></nav>
     <span>VoiceLab by XDcobra</span>
     <a href="privacy-policy.html">Privacy policy</a>
     <a href="terms-of-use.html">Terms of use</a>
@@ -492,6 +546,14 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
   var side=[].slice.call(d.querySelectorAll('.hang,.kit ol'));
   function reach(){side.forEach(function(s){if(getComputedStyle(s).overflowX==='auto'&&s.scrollWidth>s.clientWidth+2)s.tabIndex=0;else s.removeAttribute('tabindex')})}
   reach();addEventListener('resize',reach);
+
+  /* speed bars grow once when they come into view; without this they are complete */
+  var bars=d.querySelector('.bars');
+  if(bars&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&bars.getBoundingClientRect().top>innerHeight){
+    bars.classList.add('wait');
+    var grow=new IntersectionObserver(function(es){if(es[0].isIntersecting){grow.disconnect();bars.classList.remove('wait')}},{threshold:.4});grow.observe(bars);
+    addEventListener('beforeprint',function(){bars.classList.remove('wait')});
+  }
 
   /* The wave. One path through the page, set by data-wave="x y width light; ..." on
      elements (x in % of the window, or of the element with an e; y in % of the

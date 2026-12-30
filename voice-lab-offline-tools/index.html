@@ -105,19 +105,16 @@ header,main,footer{position:relative;z-index:1}
 
 /* everything the editor does, on a timeline */
 .line{margin-top:clamp(40px,6vh,60px);background:var(--deep);border-block:1px solid var(--line);position:relative;overflow:hidden}
-.line .box{position:relative;padding-block:0 30px}
-.slide:focus-visible{outline-offset:-3px}
-.ruler{height:52px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--mute);font-size:.9375rem;padding-left:140px}
-.line h3{font-size:1.1875rem;color:var(--ink)}
-.ruler b{display:inline-flex;align-items:center;gap:8px;font-weight:550}
-.tracks{display:grid;gap:7px}
-.tracks>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px;align-items:start}
-.tracks dt{display:flex;align-items:center;gap:11px;min-height:42px;font-weight:650}
-.tracks dt svg{flex:none;width:22px;height:22px;color:var(--mute)}
-.tracks dd ul{display:flex;flex-wrap:wrap;gap:4px}
-.tracks li{flex:0 1 auto;display:flex;align-items:center;gap:8px;min-height:40px;padding:5px 12px;border-radius:8px;background:var(--c);color:var(--t,#fff);font-size:.9375rem;font-weight:550}
+.line .box{position:relative;padding-block:clamp(36px,5vh,52px)}
+.ruler{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;color:var(--mute)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,5vw,72px);margin-top:32px}
+.parts h4{margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;font-size:1.1875rem;font-weight:700;letter-spacing:-.01em}
+.parts h4 svg{flex:none;width:24px;height:24px;color:var(--c)}
+.parts li{position:relative;padding:4px 0 4px 35px;color:#CFE3D7;text-wrap:balance}
+.parts li .star{position:absolute;left:5px;top:.72em;width:14px;height:14px;color:var(--c)}
+.line h3{font-size:clamp(1.5rem,2.3vw,2rem);color:var(--ink)}
 .star{width:15px;height:15px;flex:none}
-.pro{font-size:.8125rem;font-weight:700;border:1.5px solid currentColor;border-radius:6px;padding:0 6px;line-height:1.45}
+.pro{font-size:.8125rem;font-weight:700;border:1.5px solid currentColor;border-radius:6px;padding:0 6px;line-height:1.45;margin-left:4px;white-space:nowrap}
 
 /* 14 tools: a row to swipe; with a script and room, a list beside its screen */
 .tools{padding:clamp(56px,9vh,96px) 0 0}
@@ -192,16 +189,9 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
   .hang{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding:4px var(--pad) 18px;scroll-padding-inline:var(--pad);gap:18px;scrollbar-width:thin}
   .hang li{flex:0 0 min(74vw,300px);scroll-snap-align:start;margin-top:0!important}
   .hang .shot{aspect-ratio:720/900}
-  .ruler{padding-left:0}
-  .slide{overflow-x:auto;margin-inline:calc(-1*var(--pad));padding:0 var(--pad) 14px 0;scrollbar-width:thin;overscroll-behavior-x:contain}
-  .tracks{width:max-content;gap:5px}
-  .tracks>div{grid-template-columns:max-content max-content;justify-content:start;gap:0}
-  .tracks dt{position:sticky;left:0;z-index:1;width:calc(var(--pad) + 36px);padding-left:var(--pad);min-height:44px;background:var(--deep)}
-  .tracks dt span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .tracks dd ul{flex-wrap:nowrap}
-  .tracks li{min-height:44px;white-space:nowrap}
   .kit .box{padding:0}
   .facts{padding-top:112px}
+  .parts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts .box{gap:30px}
   .facts .box{grid-template-columns:1fr}
 }
@@ -210,9 +200,12 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
   .stage{--pw:min(64vw,300px);justify-self:center}
 }
 @media (max-width:560px){
+  .parts{gap:30px 22px;margin-top:22px;font-size:.9375rem;line-height:1.4}
+  .parts h4{margin-bottom:8px;padding-bottom:10px;gap:9px;font-size:1.0625rem}
+  .parts h4 svg{width:21px;height:21px}
+  .parts li{padding:5px 0 5px 22px}
+  .parts li .star{left:3px;top:.62em;width:13px;height:13px}
   .bar nav{display:none}
-  .ruler{height:auto;padding-block:16px 12px}
-  .ruler b{font-size:.875rem;white-space:nowrap}
   .stores img{height:46px}
   .facts dl>div{grid-template-columns:100px minmax(0,1fr);gap:12px}
   .plans th,.plans td{padding:11px 8px}
@@ -288,15 +281,15 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
     </div>
     <div class="line" data-wave="-34 50 40 0">
       <div class="box">
-        <div class="ruler"><h3>All functions</h3><b><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg> runs with AI</b></div>
-        <div class="slide"><dl class="tracks">
-          <div><dt><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM7 13h4M13 13h4"/></svg><span>Captions</span></dt><dd><ul style="--c:var(--cap)"><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Auto captions</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Captions from a script</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Translate</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Fix punctuation</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Detect languages</li><li>Word highlight</li><li>Two languages</li></ul></dd></div>
-          <div><dt><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/></svg><span>Picture</span></dt><dd><ul style="--c:var(--pic)"><li>Split and trim</li><li>Layers</li><li>Picture in picture</li><li>Side by side, grid</li><li>Speed 0.25× to 4×</li><li>Crop</li><li>9:16, 1:1, 4:5, 16:9</li><li>Blurred background</li><li>Text on the video</li><li>Save a frame</li></ul></dd></div>
-          <div><dt><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM16 6.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5M13.5 15c3 0 5 1.5 6 4"/></svg><span>Speakers</span></dt><dd><ul style="--c:#64D2FF;--t:#06222E"><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Find speakers</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Extract one speaker</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Replace voice</li><li>Names on the video</li><li>Frame by speaker</li></ul></dd></div>
-          <div><dt><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>Voice</span></dt><dd><ul style="--c:var(--voice)"><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Voice-over from text</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Cloned voice</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Dialogue voice-over</li><li>Record your own</li><li>Fit lines to their time</li></ul></dd></div>
-          <div><dt><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-2.5-2.5M19 16a2.5 2.5 0 1 1-2.5-2.5"/></svg><span>Sound</span></dt><dd><ul style="--c:var(--music)"><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Clean up the voice</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Split voice and music</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Remove pauses</li><li><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Find sounds</li><li>Volume points</li><li>Fades and crossfade</li><li>Quieter while someone speaks</li></ul></dd></div>
-          <div><dt><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/></svg><span>Export</span></dt><dd><ul style="--c:var(--snd)"><li>MP4 and MOV</li><li>MKV, WebM <span class="pro">Pro</span></li><li>Original quality up to 4K, HDR <span class="pro">Pro</span></li><li>Sound only</li><li>SRT, VTT, ASS, TXT</li><li>Burned-in captions</li><li>Switchable captions <span class="pro">Pro</span></li></ul></dd></div>
-        </dl></div>
+        <div class="ruler"><h3>What the editor can do</h3><b><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg> done by the AI</b></div>
+        <div class="parts">
+          <div style="--c:#B99BFF"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM7 13h4M13 13h4"/></svg>Captions</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Auto captions</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Captions from a script</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Translate</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Fix punctuation</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Detect languages</li><li>Two languages at once</li></ul></div>
+          <div style="--c:#64D2FF"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM16 6.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5M13.5 15c3 0 5 1.5 6 4"/></svg>Speakers</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Find speakers</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Extract one speaker</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Replace a voice</li><li>Names on the video</li><li>Frame by speaker</li></ul></div>
+          <div style="--c:#3BD879"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>Voice</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Voice-over from text</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Cloned voice</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Dialogue voice-over</li><li>Record your own</li><li>Fit lines to their time</li></ul></div>
+          <div style="--c:#F2B45C"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-2.5-2.5M19 16a2.5 2.5 0 1 1-2.5-2.5"/></svg>Sound</h4><ul><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Clean up the voice</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Split voice and music</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Remove pauses</li><li class="ai"><svg class="star" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="AI"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg>Find sounds</li><li>Fades and volume points</li><li>Quieter while someone speaks</li></ul></div>
+          <div style="--c:#8FD3B4"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/></svg>Picture</h4><ul><li>Split, trim and crop</li><li>Layers, picture in picture, grid</li><li>Speed 0.25× to 4×</li><li>9:16, 1:1, 4:5 and 16:9</li><li>Blurred background</li><li>Text on the video</li></ul></div>
+          <div style="--c:#7FB6DC"><h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/></svg>Export</h4><ul><li>MP4 and MOV</li><li>Sound only or text only</li><li>SRT, VTT, ASS and TXT</li><li>MKV and WebM <span class="pro">Pro</span></li><li>Up to 4K, HDR <span class="pro">Pro</span></li><li>Switchable captions <span class="pro">Pro</span></li></ul></div>
+        </div>
       </div>
     </div>
   </section>
@@ -492,7 +485,7 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
   shape();wide.addEventListener('change',shape);
 
   /* rows that scroll sideways can be reached with the keyboard */
-  var side=[].slice.call(d.querySelectorAll('.hang,.kit ol,.slide'));
+  var side=[].slice.call(d.querySelectorAll('.hang,.kit ol'));
   function reach(){side.forEach(function(s){if(getComputedStyle(s).overflowX==='auto'&&s.scrollWidth>s.clientWidth+2)s.tabIndex=0;else s.removeAttribute('tabindex')})}
   reach();addEventListener('resize',reach);
 

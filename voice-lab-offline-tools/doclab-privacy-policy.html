@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocLab - Privacy Policy</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --paper: #ffffff;
+            --ink: #101524;
+            --muted: #586076;
+            --accent: #0075aa;
+            --panel: #f5f7fb;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 28px 20px 60px;
+            color: var(--ink);
+            background: var(--paper);
+            overflow-wrap: anywhere;
+        }
+        h1 {
+            color: var(--ink);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 12px;
+        }
+        h2 {
+            color: var(--accent);
+            margin-top: 30px;
+        }
+        h3 {
+            margin-top: 22px;
+        }
+        .last-updated {
+            color: var(--muted);
+            font-style: italic;
+            margin-bottom: 28px;
+        }
+        .contact {
+            background-color: var(--panel);
+            padding: 16px 18px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        a {
+            color: var(--accent);
+        }
+        ul {
+            padding-left: 20px;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --paper: #101524;
+                --ink: #f5f7fb;
+                --muted: #b9c3d7;
+                --accent: #6bd0ff;
+                --panel: #1d263b;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>DocLab Privacy Policy</h1>
+    <p class="last-updated">Last updated: 30 December 2026</p>
+
+    <h2>1. Controller</h2>
+    <p>The controller responsible for processing personal data in connection with DocLab is<br>
+        <strong>Felix Krebs</strong><br>
+        Rotweg 38, 71686 Remseck am Neckar<br>
+        Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+    </p>
+
+    <h2>2. Overview</h2>
+    <p>DocLab lets you scan documents, read text from images, translate pages and export the results.
+        You can use it without a DocLab account. Your documents, pictures, text and translations stay
+        on your phone or tablet. DocLab runs the models there. If you share a file or save a copy
+        elsewhere, the destination you choose can receive that content.</p>
+    <p>Some services receive technical data. These include Google’s Android scanner, Firebase,
+        advertising, model hosts and the services that handle purchases. The two switches on
+        the Privacy page control Firebase usage statistics and crash reports separately.</p>
+
+    <h2>3. Data collection and processing</h2>
+
+    <h3>3.1 Documents and results on your device</h3>
+    <p>DocLab keeps the files you add, including scans, photos, PDFs, books, comics and videos,
+        and the results of reading and translating them. It also stores titles, corrections,
+        notes, highlights, signatures, model files, settings and page counts for the Free limits.
+        It holds passwords for protected PDFs in memory and asks again when needed.</p>
+    <p>We use this information to provide the features you request (Art. 6(1)(b) GDPR).
+        You can export or share a copy, for example as a PDF or a text file. A storage provider
+        or another app that you choose may keep or sync that copy.</p>
+
+    <h3>3.2 Google’s document scanner on Android</h3>
+    <p>Google Play services downloads the ML Kit document scanner when needed. The scanner
+        processes pictures on the device. It sends Google usage and performance data, including
+        how fast scanning runs, with an installation identifier. It does not send the pictures
+        or scan results.</p>
+    <p>There is no switch for this reporting. Turning off both Firebase switches leaves it
+        active when you use the scanner. We rely on our legitimate interest in providing
+        a reliable scanning feature (Art. 6(1)(f) GDPR). You can import an existing image
+        instead of using the scanner.</p>
+
+    <h3>3.3 Usage statistics and crash reports (Google Firebase)</h3>
+    <p>Both switches start off if your device reports a country in the European Economic Area
+        (EEA), the United Kingdom or Switzerland, or if it reports no country. Elsewhere they
+        start on. You can change either setting under <strong>Settings → Privacy</strong>.
+        Where consent is required, we rely on your consent (Art. 6(1)(a) GDPR). Elsewhere,
+        where permitted, we rely on our legitimate interest in improving performance and fixing
+        faults (Art. 6(1)(f) GDPR).</p>
+    <p>Firebase may process installation identifiers, device and operating system information,
+        app version and network information such as your IP address. We use Analytics to
+        understand how features perform and Crashlytics to find and fix errors.</p>
+    <p><strong>Usage statistics (Firebase Analytics).</strong> DocLab sends the following
+        information about actions in the app. Page counts are reported in ranges. For a model
+        from the catalogue we send its identifier. For your own model we use the label
+        “own” instead of its name or address.</p>
+    <ul>
+        <li>Adding a document records the source type and page range. Exporting records the format.</li>
+        <li>Reading pages records the source type, outcome, page range, number of parts,
+            model, processing backend, memory class, total time and time per page.
+            It also records whether the app created an engine, fell back to another backend
+            and, on failure, an error code.</li>
+        <li>Reading a part records its type, such as a table or formula, the model,
+            duration and outcome. Translating pages records the page range, duration and outcome.</li>
+        <li>Downloading a model records the model and outcome.</li>
+        <li>Reaching a Free limit records which limit. Opening Pro records where you opened it from.</li>
+    </ul>
+    <p>These events leave out document names, file paths, pictures and text.
+        Turning off <strong>Usage statistics</strong> stops collection and clears the local
+        Analytics data and app instance ID.</p>
+    <p><strong>Crash reports (Firebase Crashlytics).</strong> Reports can include crashes,
+        errors the app catches, error classes or codes, and the functions, files and lines
+        involved. DocLab can add the memory class, available memory, model and current step
+        (loading, reading, translating or idle). DocLab leaves free-form error messages out
+        of the JavaScript reports it prepares.</p>
+    <p>Turning off <strong>Crash reports</strong> stops the app from handing over new reports.
+        DocLab clears unsent reports, including those waiting for a connection, by the next
+        start at the latest. Crashlytics may still record a crash locally while statistics
+        are on. DocLab clears those reports before turning reporting back on.
+        Neither switch deletes data already sent to Google.</p>
+    <p><a href="https://firebase.google.com/support/privacy">Firebase privacy information</a></p>
+
+    <h3>3.4 Advertising (Google AdMob)</h3>
+    <p>Free can show a banner in the document list. Pro has no ads. Google may process your
+        IP address, approximate location, device and app information, identifiers, ad views
+        and taps, performance data and crashes to deliver and measure ads and prevent fraud.
+        On Android this can include the advertising ID. On iOS DocLab does not ask for
+        tracking permission or give ads the advertising ID. Google can use an installation ID.</p>
+    <p>In the EEA, UK and Switzerland, Google’s consent form asks for your choices before
+        ads are requested. We rely on consent where required (Art. 6(1)(a) GDPR).
+        Depending on your choices, Google may show non-personalised ads or no ads.
+        Elsewhere Google may personalise ads. Where permitted, we rely on our legitimate
+        interest in funding Free through advertising (Art. 6(1)(f) GDPR).</p>
+    <p>When Google makes privacy choices available, you can change them under
+        <strong>Settings → Privacy → Ads</strong>. The row is hidden with Pro.
+        You can also contact us about your choices, including US opt-out requests.
+        <a href="https://policies.google.com/privacy">Google’s privacy policy</a> and
+        <a href="https://policies.google.com/technologies/partner-sites">information about Google services in apps</a>
+        explain Google’s processing.</p>
+
+    <h3>3.5 Model downloads and your own models</h3>
+    <p>To find and download models, DocLab can request catalogues, file information and
+        model files from Hugging Face (huggingface.co), GitHub (api.github.com and github.com),
+        GitHub’s file servers (raw.githubusercontent.com and media.githubusercontent.com)
+        and their delivery partners. If you supply an address, DocLab can also contact that
+        host and destinations it redirects to. Checking a pasted or shared link can start
+        requests before you confirm a download. DocLab may search Hugging Face for related models.</p>
+    <p>These hosts can see your IP address, the requested address, search terms, file or
+        repository identifiers and request details such as timing and byte ranges.
+        The requests do not upload your documents. Use trusted addresses. A link can
+        contain private information, including in the part after a question mark.
+        If you supply an access token, DocLab
+        stores it in the device’s secure key store and sends it only to the host it belongs to.
+        You can remove it in the app. Removing the last model from that host also removes its token.</p>
+    <p>We use these requests to provide the models you choose (Art. 6(1)(b) GDPR).
+        See <a href="https://huggingface.co/privacy">Hugging Face’s privacy information</a>
+        and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub’s privacy statement</a>.</p>
+
+    <h3>3.6 Listening with VoiceLab</h3>
+    <p>DocLab hands text to VoiceLab only when you tap a listening or VoiceLab action.
+        It can pass the text, title, language and a reference to the original PDF on the
+        same device. Longer texts use a file. On iOS, if the apps cannot share a folder,
+        you may be offered the system share sheet. If VoiceLab is unavailable, DocLab
+        can open the store. We do this at your request (Art. 6(1)(b) GDPR).
+        <a href="privacy-policy.html">VoiceLab has its own privacy policy.</a></p>
+
+    <h3>3.7 Email</h3>
+    <p>If you contact us, we use your address, message and any attachments to respond
+        and handle your request. We rely on contract performance for support relating to
+        your use of DocLab, our legitimate interest in answering other enquiries, or a legal
+        obligation where applicable (Art. 6(1)(b), (f) or (c) GDPR).</p>
+
+    <h2>4. Permissions</h2>
+    <ul>
+        <li>Internet access and network status support downloads, purchases, reporting and ads.</li>
+        <li>On iOS, DocLab can ask for camera access to scan paper and Face ID to unlock the app.
+            On Android, the scanner or camera app handles capture without a DocLab camera permission.</li>
+        <li>The system file and photo pickers give DocLab access to the items you choose.</li>
+        <li>On Android, DocLab can use biometric authentication, a foreground service for
+            background work and notifications to show progress. The ads library uses the
+            advertising ID permission. Google Play handles billing.</li>
+    </ul>
+    <p>You can review the permissions your device offers in its settings.</p>
+
+    <h2>5. Disclosure of data to third parties</h2>
+    <p>Google receives the scanner, Firebase and advertising data described above.
+        Model hosts receive download and lookup requests. Apple, Google Play and RevenueCat
+        handle purchases. You choose the recipients of exports and backups. We may disclose
+        information when required by law (Art. 6(1)(c) GDPR).</p>
+    <p>Providers may process data outside your country, including in the United States.
+        Where European or UK transfer rules apply, transfers require a recognised basis,
+        such as an adequacy decision or appropriate contractual safeguards. Contact us
+        for information about the safeguards for a particular transfer.</p>
+
+    <h2>6. In-app purchases and subscriptions</h2>
+    <p>Apple’s App Store or Google Play handles payment. DocLab uses RevenueCat to show
+        offers, check Pro access and restore purchases. This can involve a RevenueCat
+        customer identifier, product and transaction information, receipt data, purchase
+        and expiry dates, renewal status and access rights. DocLab can check offers and
+        access even if you have not bought Pro. It disables RevenueCat’s automatic
+        collection of device identifiers.</p>
+    <p>We use these data to provide and verify purchases (Art. 6(1)(b) GDPR) and,
+        where applicable, to protect billing against misuse (Art. 6(1)(f) GDPR).
+        <a href="https://www.revenuecat.com/privacy">RevenueCat’s privacy policy</a></p>
+
+    <h2>7. Storage periods</h2>
+    <ul>
+        <li>DocLab keeps your library on the device until you delete it or remove the app
+            and its data. Recently deleted keeps documents for 30 days. You can delete
+            them permanently sooner. Cleanup runs when the app is available to do it.</li>
+        <li>Models and settings remain locally until removed. Copies you export, share or
+            back up can remain after you delete the original. You control those copies separately.</li>
+        <li>Google’s retention periods apply to scanner, advertising and Firebase data.
+            Section 3.3 explains what the switches clear locally. Model hosts, stores
+            and RevenueCat retain request and purchase data under their own policies.</li>
+        <li>We keep email correspondence as long as needed to handle your request
+            and meet any legal retention duties.</li>
+    </ul>
+
+    <h2>8. Your rights</h2>
+    <p>Under the GDPR and UK GDPR, where applicable, you can ask for access (Art. 15),
+        correction (Art. 16), erasure (Art. 17), restriction (Art. 18) and portability
+        (Art. 20). You can object to processing based on legitimate interests (Art. 21)
+        and complain to a supervisory authority (Art. 77). You can withdraw consent at any
+        time without affecting the lawfulness of earlier processing. Use the controls in
+        section 3 or contact us.</p>
+    <p>Depending on your US state, you may have rights to know what data we collect and
+        disclose, access or obtain a copy, correct or delete data, and opt out of sale,
+        sharing or targeted advertising. You may also have a right to limit certain uses
+        of sensitive data or appeal a decision. Email us to exercise these rights or appeal.
+        We may need to verify your request. We will not discriminate against you for
+        exercising your rights.</p>
+    <p>You can also contact the relevant provider directly about information it holds.
+        For documents on your device, use the library’s deletion controls.</p>
+
+    <h2>9. Data security</h2>
+    <p>The optional app lock uses your device’s code or biometric authentication.
+        Removing the device code can open the lock. The lock controls access to the app.
+        Model tokens use the iOS Keychain or encryption with a key in the Android Keystore.</p>
+    <p>DocLab excludes its documents from system backups. You can make a separate
+        password-encrypted <code>.doclab</code> backup and choose where to save it.
+        It includes your library, results, signatures, selected settings, device name
+        and creation date, excluding recently deleted documents, PDF passwords, model files,
+        tokens, purchases and the lock and reporting settings. Keep the password safe.
+        We cannot recover it for you.</p>
+
+    <h2>10. Children</h2>
+    <p>DocLab is not directed at children under 13. We do not knowingly collect personal
+        data from children under 13. If you are a parent or guardian and believe your child
+        has provided personal data, please contact us so we can review your request.</p>
+
+    <h2>11. Changes to this privacy policy</h2>
+    <p>We may update this policy when DocLab or legal requirements change.
+        We will publish the updated policy here and revise the date above.</p>
+
+    <div class="contact">
+        <h2>12. Contact &amp; supervisory authority</h2>
+        <p>For privacy questions, requests and appeals, contact<br>
+        <strong>Felix Krebs</strong><br>
+        Rotweg 38, 71686 Remseck am Neckar<br>
+        Email: <a href="mailto:xdcobra11@gmail.com">xdcobra11@gmail.com</a>
+        </p>
+        <p>You can complain to your local data protection authority. In Germany,
+            see the <a href="https://www.bfdi.bund.de/DE/Infothek/Anschriften_Links/anschriften_links-node.html">directory of supervisory authorities</a>.
+            In the UK, you can contact the Information Commissioner’s Office.</p>
+    </div>
+</body>
+</html>

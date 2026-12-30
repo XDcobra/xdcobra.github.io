@@ -25,7 +25,7 @@ Your projects and results are stored only on your device. Backups of your device
 CLONED AND AI VOICES
 - Permission: clone a voice only if it is yours or its owner has agreed to it.
 - No deception: do not use VoiceLab to pose as someone else, for fraud or for misleading deepfakes.
-- Openness: when you publish an AI voice, say that it is one wherever the law requires it.
+- Transparency: when you publish an AI voice, say that it is one wherever the law requires it.
 
 CHECK THE RESULTS
 AI makes mistakes. A transcript can miss words, a translation can change the meaning, and a speaker can be mixed up with another one. Check the result before you rely on it or publish it.

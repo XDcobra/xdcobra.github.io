@@ -252,6 +252,14 @@ html:not(.js) .hero{background:url(assets/wave-still.svg) 0 calc(100% - 20px)/10
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
 
 @media (min-width:900px){.js #tools{scroll-margin-top:-60px}}
+/* only for a larger default font: at 16px each of these is off or changes nothing */
+@media (min-width:900px){.js .kit li h3{font-size:min(1.0625rem,20px)}.js .kit h3 small{font-size:min(.875rem,14px)}}
+@media (min-width:900px) and (max-width:48rem){.js .kit .more p{font-size:min(.9375rem,19px);hyphens:auto;-webkit-hyphens:auto}}
+@media (max-width:26rem){.bar nav{display:none}}
+@media (max-width:21.5rem),(min-width:400px) and (max-width:22.9rem){.points{grid-template-columns:max-content}}
+@media (max-width:19.9rem){.plans table{font-size:1rem}.plans th,.plans td{padding-inline:5px}}
+@media (max-width:18.6rem){.brand img{display:none}.btn{padding:0 12px;font-size:.8125rem}}
+@media (max-width:15.9rem){.plans table{font-size:.8125rem}}
 </style>
 </head>
 <body>
